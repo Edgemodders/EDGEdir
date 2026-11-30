@@ -46,7 +46,7 @@ export interface CueSheet {
   /**
    * Where an actor's clip ends with no clip starting there: a gap on the lane, or the end of the last
    * clip. From there the actor holds that clip's last pose until their next clip. Absent in sheets
-   * from before EDGE Director 0.6.0, which played a clip again and again through a gap.
+   * from before EDGEdirector 0.6.0, which played a clip again and again through a gap.
    */
   ends?: { t: number; track: string }[];
   /** D6a: the weather to hold from a moment, or to give back (`reset`). Absent when the scene has none. */

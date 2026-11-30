@@ -1,4 +1,4 @@
-// EDGE Director (DR1): a play from a moment, going to a moment, the loop (director/play.mjs), and
+// EDGEdirector (DR1): a play from a moment, going to a moment, the loop (director/play.mjs), and
 // the Desk as the game's side reads it (director/floor.ts). Made-up names; nothing from the game.
 import { test } from "node:test";
 import * as assert from "node:assert/strict";

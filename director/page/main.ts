@@ -1,4 +1,4 @@
-// EDGE Director's window (DR1): the Desk's scenes, and one scene with its transport, its strip,
+// EDGEdirector's window (DR1): the Desk's scenes, and one scene with its transport, its strip,
 // its cast and what the game will not match. The page asks the Node mod over REDnode's `channel`
 // and draws the state it answers with (protocol.ts). It keeps nothing the mod does not have,
 // except where the playhead was put while nothing plays.
@@ -214,7 +214,7 @@ function drawStatus(s: Snapshot) {
           : s.play.text + (Active.includes(s.play.state) && s.from === "editor" ? " (from VS Code)" : "");
   $("statusText").textContent = text || "Ready";
   $("status").classList.toggle("bad", !!s.error || s.play.state === "failed" || (s.play.state === "playing" && late > 0));
-  $("version").textContent = `EDGE Director ${s.version}`;
+  $("version").textContent = `EDGEdirector ${s.version}`;
 }
 
 function tick() {

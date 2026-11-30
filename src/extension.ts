@@ -279,9 +279,9 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
     },
   };
 
-  // ---- Play in game (D5d): EDGE Director is the REDnode package under director/, reached through a folder (src/play.ts) ----
+  // ---- Play in game (D5d): EDGEdirector is the REDnode package under director/, reached through a folder (src/play.ts) ----
   const warn = (text: string) => void vscode.window.showWarningMessage(`EDGEdir: ${text}`);
-  const SwitchOn = "Start the game with a save loaded. In REDnode's Mod Manager (F10), switch EDGE Director on and allow its two permissions, bridge and archives.";
+  const SwitchOn = "Start the game with a save loaded. In REDnode's Mod Manager (F10), switch EDGEdirector on and allow its two permissions, bridge and archives.";
   /** The notes each scene's play was agreed with: not asked again until they change. */
   const agreed = new Map<string, string>();
   let watching: ReturnType<typeof setInterval> | undefined;
@@ -327,15 +327,15 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
       if (go === "Open the Download") void vscode.env.openExternal(vscode.Uri.parse(DirectorDownload));
       return false;
     };
-    const How = `EDGE Director is its own download, EDGE-Director-${DirectorVersion}.zip, beside EDGEdir's on its release page. Install it with your mod manager (EDGEdeck or Vortex), or extract it into the game's folder.`;
-    if (running) return get(`The EDGE Director running in the game is ${running}. This EDGEdir needs ${DirectorVersion} or later.`, How);
+    const How = `EDGEdirector is its own download, EDGEdirector-${DirectorVersion}.zip, beside EDGEdir's on its release page. Install it with your mod manager (EDGEdeck or Vortex), or extract it into the game's folder.`;
+    if (running) return get(`The EDGEdirector running in the game is ${running}. This EDGEdir needs ${DirectorVersion} or later.`, How);
     const gamePath = await game.gameFolder();
     if (!gamePath) return warn("no Cyberpunk 2077 folder is set (the setting edgedir.gamePath, or REDcode's)."), false;
     const state = installState(DirectorVersion, gamePath);
     if (state === "noRednode") return warn("REDnode is not in the game's folder (red4ext\\plugins\\REDnode). Play in game needs REDnode 0.67.2 or later, with REDbridge beside it."), false;
-    if (state === "none") return get("Play in game needs EDGE Director, EDGEdir's app in the game.", How);
-    if (state === "older") return get(`The EDGE Director in the game's folder is older than this EDGEdir needs (${DirectorVersion}).`, How);
-    return warn(`EDGE Director is in the game's folder and is not running. ${SwitchOn}`), false;
+    if (state === "none") return get("Play in game needs EDGEdirector, EDGEdir's app in the game.", How);
+    if (state === "older") return get(`The EDGEdirector in the game's folder is older than this EDGEdir needs (${DirectorVersion}).`, How);
+    return warn(`EDGEdirector is in the game's folder and is not running. ${SwitchOn}`), false;
   };
   // For work on EDGEdir itself: puts this repo's built Director (dist/director) into the game.
   context.subscriptions.push(
@@ -347,13 +347,13 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
         const source = path.join(context.extensionPath, "dist", "director");
         const to = path.join(appsDir(gamePath), PlayerId);
         const go = await vscode.window.showWarningMessage(
-          `Copy the development build of EDGE Director ${playerVersion(source) ?? "(not built)"} into the game?`,
-          { modal: true, detail: `${to}\nFor work on EDGEdir itself. Your mod manager does not know files copied this way: a player installs EDGE Director's zip instead.` },
+          `Copy the development build of EDGEdirector ${playerVersion(source) ?? "(not built)"} into the game?`,
+          { modal: true, detail: `${to}\nFor work on EDGEdir itself. Your mod manager does not know files copied this way: a player installs EDGEdirector's zip instead.` },
           "Copy",
         );
         if (go !== "Copy") return;
         install(source, gamePath);
-        void vscode.window.showInformationMessage(`EDGEdir: the development EDGE Director is in ${to}. ${SwitchOn}`);
+        void vscode.window.showInformationMessage(`EDGEdir: the development EDGEdirector is in ${to}. ${SwitchOn}`);
       } catch (e) {
         fail("Copy the Development Director", e);
       }

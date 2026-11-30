@@ -1,4 +1,4 @@
-// Pins (EDGE Director, DR3): named places in the world that a scene's marks and its own place can
+// Pins (EDGEdirector, DR3): named places in the world that a scene's marks and its own place can
 // follow. A pin is REDnode's world pin: a title and a place, kept in a `.pins.json` file
 // (`"format": "rednode-pins"`, version 1). A scene links one such file and keeps a copy of its
 // pins, so it still opens when the file is gone.

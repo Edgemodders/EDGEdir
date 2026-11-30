@@ -1,4 +1,4 @@
-// EDGE Director: EDGEdir's app in the game. This is its Node mod: it plays scenes (play.mjs has the
+// EDGEdirector: EDGEdir's app in the game. This is its Node mod: it plays scenes (play.mjs has the
 // steps), reads the Desk (floor.ts), and does what the window asks (stage.ts). The window is
 // index.html with page/main.ts; the two talk over REDnode's `channel` (protocol.ts).
 // EDGEdir in VS Code reaches it through a folder in the player's own Windows profile (inbox.mjs):
@@ -50,16 +50,16 @@ const player = new Player({
       await person.SetIndividualTimeDilation("EDGEDirector", value, -1, "None", "None");
       const reads = await person.GetTimeDilationValue().catch(() => "?");
       const has = await person.HasIndividualTimeDilation("EDGEDirector").catch(() => "?");
-      console.log(`EDGE Director: held ${key} at ${value}; the game reads ${reads}, has its own dilation: ${has}`);
+      console.log(`EDGEdirector: held ${key} at ${value}; the game reads ${reads}, has its own dilation: ${has}`);
     } else {
       await person.UnsetIndividualTimeDilation("None");
       const reads = await person.GetTimeDilationValue().catch(() => "?");
-      console.log(`EDGE Director: released ${key}; the game reads ${reads}`);
+      console.log(`EDGEdirector: released ${key}; the game reads ${reads}`);
     }
   },
   report: (state: PlayNow) => {
     put(playDir(), "state.json", { ...state, version });
-    console.log(`EDGE Director: ${state.state}${state.text ? `, ${state.text}` : ""}`);
+    console.log(`EDGEdirector: ${state.state}${state.text ? `, ${state.text}` : ""}`);
     stage?.publish();
   },
 }) as unknown as PlayerLike & { respawned(before: { hash: string }, after: { hash: string }): void };
@@ -100,4 +100,4 @@ setInterval(() => {
 }, 2000);
 
 fs.mkdirSync(playDir(), { recursive: true });
-console.log(`EDGE Director ${version} ready; the Desk is ${deskDir()}, and EDGEdir is heard in ${playDir()}`);
+console.log(`EDGEdirector ${version} ready; the Desk is ${deskDir()}, and EDGEdir is heard in ${playDir()}`);

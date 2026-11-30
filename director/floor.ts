@@ -1,4 +1,4 @@
-// EDGE Director's floor (DR1): the Desk's scenes as the game's side reads them, and a scene as the
+// EDGEdirector's floor (DR1): the Desk's scenes as the game's side reads them, and a scene as the
 // window shows it. It is built from EDGEdir's own code (the document, the cue sheet, the set's
 // rules), so a scene opened in the game obeys the rules the editor has. No `rednode` in here and no
 // VS Code: the steps run in a unit test against a scratch Desk. docs/edge-director.md.

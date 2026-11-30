@@ -271,6 +271,6 @@ test("a sound that cannot be played is said in the play's notes, and the play go
   // An older Director's mod, with no sound at all, says so once for each file.
   const bare = new Player({ world, player: async () => null, leadMs: 0 });
   const st = await bare.play({ id: "p4", sheet: sounds, sounds: { "audio/line.wav": "line.wav" } });
-  assert.ok(st.notes!.some((n) => /"audio\/line.wav" is left out: this EDGE Director has no sound/.test(n)));
+  assert.ok(st.notes!.some((n) => /"audio\/line.wav" is left out: this EDGEdirector has no sound/.test(n)));
   await bare.stop();
 });

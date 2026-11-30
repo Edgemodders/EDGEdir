@@ -627,7 +627,7 @@ export function setMark(doc: SceneDoc, trackId: string, change: Partial<Mark>): 
 }
 
 /**
- * Where the scene plays (EDGE Director, DR2). A place puts its origin at a spot in the world, with
+ * Where the scene plays (EDGEdirector, DR2). A place puts its origin at a spot in the world, with
  * the way its Forward points as a turn (0 is north): `anchor: { mode: "world", at: [x, y, z], yaw }`.
  * No place puts it back in front of V. A scene on a set plays where the set is.
  */

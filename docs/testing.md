@@ -13,13 +13,13 @@ Last updated 2026-11-17.
 | Test | Kind | Phase | Last run | Result |
 |---|---|---|---|---|
 | [Type check, build and unit tests](#type-check-build-and-unit-tests) | Automated, also on GitHub (Check) | Scaffold, D1, D2 | 2026-11-26 | Pass, 97 tests |
-| [D6b Audio](#d6b-audio) | Hand, in VS Code, and a stand-in for the game | D6b | 2026-11-26 | By script: round 1, 14 of 14 (0.0.33, EDGE Director 0.7.0); nobody listened. Round 2: its four small fixes pass on 0.0.34 with EDGE Director 0.7.1 |
+| [D6b Audio](#d6b-audio) | Hand, in VS Code, and a stand-in for the game | D6b | 2026-11-26 | By script: round 1, 14 of 14 (0.0.33, EDGEdirector 0.7.0); nobody listened. Round 2: its four small fixes pass on 0.0.34 with EDGEdirector 0.7.1 |
 | [The owner's tests, A to J](#the-owners-tests) | By hand, the owner: A to D in VS Code, E to I in the game, J the camera spike in the game | D1 to D5, DR1 to DR3, D6a, D6b | 2026-11-20 | Test E partly run: E1, E2, E3 and E5 pass, in the game for the first time. The rest not run |
 | [D6a Weather](#d6a-weather) | Hand, in VS Code with the game's files, and a stand-in for the game | D6a | 2026-11-21 | By script: round 1, 8 of 11 (0.0.29); the fixes of 0.0.30 passed their rerun. 0.0.31's small changes and 0.0.32's fixes passed by script; the game path warning's own text was read on 2026-11-26 |
-| [DR3 Pins](#dr3-pins) | Hand, in a browser, with a stand-in for the game; no game | DR3, part 1 | 2026-11-21 | By script: round 1, 10 of 10 (0.0.29, EDGE Director 0.6.0) |
+| [DR3 Pins](#dr3-pins) | Hand, in a browser, with a stand-in for the game; no game | DR3, part 1 | 2026-11-21 | By script: round 1, 10 of 10 (0.0.29, EDGEdirector 0.6.0) |
 | [DR3 Pins in the editor](#dr3-pins-in-the-editor) | Hand, in VS Code; no game | DR3, part 2 | 2026-11-21 | By script: round 1, 10 of 10 (0.0.29); round 2, 10 of 10 with 0.0.30's change |
-| [DR2 Adjust](#dr2-adjust) | Hand, in a browser and in VS Code, with a stand-in for the game; no game | DR2 | 2026-11-21 | By script: round 1, 12 of 12 (0.0.29, EDGE Director 0.6.0); step 10's new words passed on 0.6.1 |
-| [DR1 The Director's window](#dr1-the-directors-window) | Hand, in a browser and in VS Code, with a stand-in for the game; no game | DR1 | 2026-11-21 | By script: round 1, 12 of 13 (0.0.29, EDGE Director 0.6.0); the fixes of EDGE Director 0.6.1 passed their rerun |
+| [DR2 Adjust](#dr2-adjust) | Hand, in a browser and in VS Code, with a stand-in for the game; no game | DR2 | 2026-11-21 | By script: round 1, 12 of 12 (0.0.29, EDGEdirector 0.6.0); step 10's new words passed on 0.6.1 |
+| [DR1 The Director's window](#dr1-the-directors-window) | Hand, in a browser and in VS Code, with a stand-in for the game; no game | DR1 | 2026-11-21 | By script: round 1, 12 of 13 (0.0.29, EDGEdirector 0.6.0); the fixes of EDGEdirector 0.6.1 passed their rerun |
 | [D5d Play in game, in VS Code](#d5d-play-in-game-in-vs-code) | Hand, in VS Code, with a stand-in for the player; no game | D5d, D5c | 2026-11-17 | By script: round 1, 13 of 13 (0.0.22); round 2, the fix of 0.0.23 passes. Step 3 as changed in 0.0.24: both cases passed on 2026-11-21 (Open the Download was not pressed) |
 | [D5a Sets](#d5a-sets) | Hand, in VS Code, with the game's files, REDbridge 0.14.0 and an EDGE Library | D5a | 2026-11-17 | By script: round 1, 11 of 14 (0.0.18: steps 2, 7 and 9 each missed one expectation); round 2, those and step 11 pass on 0.0.19. Every step has passed |
 | [D5b The cue sheet](#d5b-the-cue-sheet) | Hand, in VS Code, with the game's files and REDbridge 0.14.0 | D5b | 2026-11-17 | By script: 10 of 10 pass (0.0.16); the two changes of 0.0.18 from its notes pass too |
@@ -50,10 +50,10 @@ Every hand test (D1, D2, D3) has passed a round run by script in another session
 - **D5b The cue sheet** passed its round by script (10 of 10), and the two changes of 0.0.18 from its notes passed with D5a's round.
 - **D5a Sets** passed: its three misses of round 1 were fixed in 0.0.19 and passed their rerun. 0.0.20's small change from the rerun's notes (the Sets view is read again when a scene is saved) passed with D5d's round. One thing seen once is open: a message about unsaved changes put back with no window reload (D5a's round 2).
 - **D5d Play in game, in VS Code** passed its round by script (13 of 13, with a stand-in for the player). The fix of 0.0.23 from its notes (a tab whose scene's play was taken over by another scene says so) passed its rerun. The copy of the player into the game's folder has not run: the round chose Cancel there.
-- **The owner's Tests E to H**, in the game with EDGE Director's window (E: 14 steps, play; F: 10 steps, adjust; G: 8 steps, pins; H: 8 steps, weather): Test E was partly run on 2026-11-20 (E1, E2, E3 and E5 pass, EDGEdir's first run in the game); the rest of E, and F to H, are not run yet.
-- **DR1, DR2, DR3 Pins, DR3 Pins in the editor and D6a Weather** have each passed by script (2026-11-21): their rounds on 0.0.29, and the fixes of 0.0.30 with EDGE Director 0.6.1 in a rerun. D5d's step 3 passed in both its cases; Open the Download itself was not pressed.
+- **The owner's Tests E to H**, in the game with EDGEdirector's window (E: 14 steps, play; F: 10 steps, adjust; G: 8 steps, pins; H: 8 steps, weather): Test E was partly run on 2026-11-20 (E1, E2, E3 and E5 pass, EDGEdir's first run in the game); the rest of E, and F to H, are not run yet.
+- **DR1, DR2, DR3 Pins, DR3 Pins in the editor and D6a Weather** have each passed by script (2026-11-21): their rounds on 0.0.29, and the fixes of 0.0.30 with EDGEdirector 0.6.1 in a rerun. D5d's step 3 passed in both its cases; Open the Download itself was not pressed.
 - **0.0.31's three small changes** ran by script on 2026-11-25: the last weather clip's sentence passes; the warning for an `edgedir.gamePath` that is no game folder passes with its path misprinted; the weather list coming by itself missed. 0.0.32's fix for the list passed its rerun. The corrected warning's own text was read in the Notifications centre on 2026-11-26, backslashes in place.
-- **D6b Audio** passed its round by script on 2026-11-26 (14 of 14 on 0.0.33; nobody listened, so that sound is heard is the owner's to say). The four small fixes of 0.0.34 with EDGE Director 0.7.1 from its notes passed their rerun the same day. The owner's Test I (9 steps, in the editor and the game) has not run.
+- **D6b Audio** passed its round by script on 2026-11-26 (14 of 14 on 0.0.33; nobody listened, so that sound is heard is the owner's to say). The four small fixes of 0.0.34 with EDGEdirector 0.7.1 from its notes passed their rerun the same day. The owner's Test I (9 steps, in the editor and the game) has not run.
 - **The owner's Tests A to D** (the spot tests S1 to S12): none run yet.
 - The fix of 0.0.8 (a change the inspector refuses puts its box back) passed in D3's round.
 
@@ -67,14 +67,14 @@ What the owner tests by hand, in lettered sections: **Test A**, **Test B** and s
 | [B](#test-b-cast-and-animations) | Actors and animations | VS Code, the game's files | 15 minutes, after the first read of the game | Not run yet |
 | [C](#test-c-preview-transitions-and-sequences) | The 3D preview, transitions, sequences | As B | 10 minutes | Not run yet |
 | [D](#test-d-sets-and-what-the-game-will-not-match) | Sets, what the game will not match, and pins in the editor (its last spot, S15, is best done after Test G) | As B, and an EDGEbuilder scene in the Library | 10 minutes | Not run yet |
-| [E](#test-e-edge-director-in-the-game-play) | EDGE Director in the game: open and play a scene | The game running, REDnode, EDGE Director | 30 minutes | Partly run 2026-11-20: E1, E2, E3, E5 pass |
-| [F](#test-f-edge-director-in-the-game-adjust) | EDGE Director in the game: adjust a scene | As E | 15 minutes | Not run yet |
-| [G](#test-g-edge-director-in-the-game-pins) | EDGE Director in the game: pins | As E | 10 minutes | Not run yet |
+| [E](#test-e-edge-director-in-the-game-play) | EDGEdirector in the game: open and play a scene | The game running, REDnode, EDGEdirector | 30 minutes | Partly run 2026-11-20: E1, E2, E3, E5 pass |
+| [F](#test-f-edge-director-in-the-game-adjust) | EDGEdirector in the game: adjust a scene | As E | 15 minutes | Not run yet |
+| [G](#test-g-edge-director-in-the-game-pins) | EDGEdirector in the game: pins | As E | 10 minutes | Not run yet |
 | [H](#test-h-weather) | Weather: in the editor, then in the game | As E, with REDnode 0.67.2 or later | 10 minutes | Not run yet |
-| [I](#test-i-sound) | Sound: in the editor, then in the game | As E, with EDGE Director 0.7.0, and a sound file of your own (a spoken line is best) | 15 minutes | Not run yet |
+| [I](#test-i-sound) | Sound: in the editor, then in the game | As E, with EDGEdirector 0.7.0, and a sound file of your own (a spoken line is best) | 15 minutes | Not run yet |
 | [J](#test-j-the-camera-spike) | The camera spike, before D6c Camera is built: cuts, the lens, V during a shot, the scene tier. Needs none of the tests before it | The game with REDnode 0.70.0 or later, and the spike package copied in | 15 minutes | Not run yet |
 
-Tests A to D are the spot tests S1 to S12 and S15, one short test for each major feature; each names the full test it is drawn from, which has the detail. S13 and S14 (play in game, EDGE Director) are Test E now.
+Tests A to D are the spot tests S1 to S12 and S15, one short test for each major feature; each names the full test it is drawn from, which has the detail. S13 and S14 (play in game, EDGEdirector) are Test E now.
 
 **Before Tests A to D:** the game installed (not running) and REDbridge 0.14.0 or later (REDcode's **Install REDbridge** fetches the latest, 0.15.0 on 2026-11-18). Open the EDGEdir folder in VS Code, run `npm run build`, press F5 (**Run EDGEdir**). The first **Read the Game** takes a few minutes, once.
 
@@ -127,15 +127,15 @@ Tests A to D are the spot tests S1 to S12 and S15, one short test for each major
 |---|---|---|
 | 1 | | Not run yet |
 
-### Test E: EDGE Director in the game: play
+### Test E: EDGEdirector in the game: play
 
-EDGEdir 0.0.29 with EDGE Director 0.6.0. The in-game test of D5c, D5d and DR1, run with EDGE Director's window. It answers D5's questions G1 to G7. Say what you see at each step; the Director's own record of the play is `%LOCALAPPDATA%\EDGEdir\play\state.json` (each jump's lateness in ms is under `late`).
+EDGEdir 0.0.29 with EDGEdirector 0.6.0. The in-game test of D5c, D5d and DR1, run with EDGEdirector's window. It answers D5's questions G1 to G7. Say what you see at each step; the Director's own record of the play is `%LOCALAPPDATA%\EDGEdir\play\state.json` (each jump's lateness in ms is under `late`).
 
-**Before Tests E to I:** REDnode 0.67.2 or later with REDbridge and Codeware. EDGE Director in the game: in the EDGEdir folder run `npm run build`, then `npm run director-zip -- --draft`, and install `dist/EDGE-Director-0.6.0-draft.zip` with EDGEdeck or Vortex. The game running with a save loaded, V standing somewhere open, outside combat. On the Desk, the scene of Test C, saved: two actors (two different people of the game, not V), each with two animation clips joined by a transition, and one of them with a sequence block; the first actor at Right -1 and the second at Right 1, both Turn 180.
+**Before Tests E to I:** REDnode 0.67.2 or later with REDbridge and Codeware. EDGEdirector in the game: in the EDGEdir folder run `npm run build`, then `npm run director-zip -- --draft`, and install `dist/EDGEdirector-0.6.0-draft.zip` with EDGEdeck or Vortex. The game running with a save loaded, V standing somewhere open, outside combat. On the Desk, the scene of Test C, saved: two actors (two different people of the game, not V), each with two animation clips joined by a transition, and one of them with a sequence block; the first actor at Right -1 and the second at Right 1, both Turn 180.
 
 | Step | Do | Expect, and say |
 |---|---|---|
-| E1 | In the game press F10, open the Mod Manager, switch **EDGE Director** on, allow **bridge** and **archives**, and pin it to the launcher | Its window opens at the right. **Scenes** lists the Desk's scenes, the last changed first. The line at the bottom reads Ready and EDGE Director 0.6.0 |
+| E1 | In the game press F10, open the Mod Manager, switch **EDGEdirector** on, allow **bridge** and **archives**, and pin it to the launcher | Its window opens at the right. **Scenes** lists the Desk's scenes, the last changed first. The line at the bottom reads Ready and EDGEdirector 0.6.0 |
 | E2 | Click the scene of Test C | Its name, "in front of V", a strip with a lane for each track and the clips' names, and under **In the game** what the game will not match. Say how the window sits over the game, and whether its size suits watching a scene |
 | E3 | Press **Play** | The line reads Writing 2 workspots (the first time about half a minute), Spawning, Starting the cast, Playing. Two people stand about 3 m in front of V and play. **G1:** are they at their marks, and in time with each other and with the playhead on the strip? **G7:** how long from the click to the first movement? |
 | E4 | The same play, at its start | **G2:** does either person show a T pose before the scene starts? |
@@ -150,11 +150,11 @@ EDGEdir 0.0.29 with EDGE Director 0.6.0. The in-game test of D5c, D5d and DR1, r
 | E11 | Press **Stop**, then **Play** | **G6:** is everybody gone after Stop, and does the second play start clean, with two people only? |
 | E12 | In VS Code click **Play in Game**, then **Play Anyway** | The scene plays as from the window. VS Code's playhead runs; the Director's line reads Playing (from VS Code), and its list marks the scene In the game. **Stop in Game** in VS Code removes the people |
 | E13 | Open a scene made on a set near V (D5a), with clips on its people, and press **Play** | The header reads "on" and the set's name. The set's props and its other people appear where the set has them, and the directed people play at their places. **Stop** removes all of it |
-| E14 | While a scene plays from VS Code, switch **EDGE Director** off in the Mod Manager | Its people are gone. In VS Code, within about 7 s, the line says the player stopped and the button reads Play in Game |
+| E14 | While a scene plays from VS Code, switch **EDGEdirector** off in the Mod Manager | Its people are gone. In VS Code, within about 7 s, the line says the player stopped and the button reads Play in Game |
 
 | Round | Date | Result |
 |---|---|---|
-| 1 | 2026-11-20 | **Partly run, by the owner, on EDGE Director 0.5.0 with REDnode 0.68.1** (the first time anything of EDGEdir ran in the game; Claude read the Director's log, its window's text and `state.json` through REDnode's tools beside it). The scene was "Test E", made by Claude on the Desk: Judy and Panam, each with two clips and a transition, at Right -1 and Right 1, Turn 180. **E1 pass:** the Director started cleanly and its window listed the Desk's two scenes. **E2 pass** by the window's text (the strip, "in front of V", two notes). **E3 pass:** the first Play failed at once with "Allow EDGE Director to use REDbridge in the Mod Manager first" (the permission was not allowed yet); the second wrote 2 workspots in 2 s, spawned 2 people in 2 s, and played; from click to playing 5 s (**G7**), not the half minute expected. All four jumps landed, 3 to 9 ms late. The playhead moved through the scene (**G1**, in part: timing against the playhead was not judged closely). **E5 pass (G3):** Judy stood on V's left and Panam on V's right. Facing was not judged: Panam's clip gets up off the ground, so she did not look at V. **Not answered yet:** E4 (a T pose at the start, G2), E6 (the blend at the joins, G4). E7 to E14 not run. REDnode refreshed what V wears when the workspots were swapped in (its log says so): to be asked whether it was seen |
+| 1 | 2026-11-20 | **Partly run, by the owner, on EDGEdirector 0.5.0 with REDnode 0.68.1** (the first time anything of EDGEdir ran in the game; Claude read the Director's log, its window's text and `state.json` through REDnode's tools beside it). The scene was "Test E", made by Claude on the Desk: Judy and Panam, each with two clips and a transition, at Right -1 and Right 1, Turn 180. **E1 pass:** the Director started cleanly and its window listed the Desk's two scenes. **E2 pass** by the window's text (the strip, "in front of V", two notes). **E3 pass:** the first Play failed at once with "Allow EDGEdirector to use REDbridge in the Mod Manager first" (the permission was not allowed yet); the second wrote 2 workspots in 2 s, spawned 2 people in 2 s, and played; from click to playing 5 s (**G7**), not the half minute expected. All four jumps landed, 3 to 9 ms late. The playhead moved through the scene (**G1**, in part: timing against the playhead was not judged closely). **E5 pass (G3):** Judy stood on V's left and Panam on V's right. Facing was not judged: Panam's clip gets up off the ground, so she did not look at V. **Not answered yet:** E4 (a T pose at the start, G2), E6 (the blend at the joins, G4). E7 to E14 not run. REDnode refreshed what V wears when the workspots were swapped in (its log says so): to be asked whether it was seen |
 
 What round 1 found, and what was done:
 
@@ -166,9 +166,9 @@ What round 1 found, and what was done:
 | A Pause button that reads Resume when pressed would be useful | 0.6.0: **Pause** holds everybody still the same way and stops the cues; **Resume** goes on from there. Step E8b. Unverified in the game |
 | The first Play fails when the bridge permission is not allowed | As meant, and the line says what to do. The wiki's install page says to allow both permissions first |
 
-### Test F: EDGE Director in the game: adjust
+### Test F: EDGEdirector in the game: adjust
 
-EDGEdir 0.0.26 with EDGE Director 0.4.0. The in-game test of DR2. Go on from Test E, with its scene open in EDGE Director's window, and the same scene open and saved in VS Code beside the game.
+EDGEdir 0.0.26 with EDGEdirector 0.4.0. The in-game test of DR2. Go on from Test E, with its scene open in EDGEdirector's window, and the same scene open and saved in VS Code beside the game.
 
 **Known before the first run (REDnode's scene spike, 2026-11-27):** `world.move` moves nobody who is playing a workspot. So in F2, F3 and F10 expect the actor to stay where they are while the scene plays; the numbers and the scene's file still change, and the next Play has them. F7 (moved while stopped) is not touched by this. The player is to be changed to stop, move and play again once REDnode has tried that route.
 
@@ -190,9 +190,9 @@ EDGEdir 0.0.26 with EDGE Director 0.4.0. The in-game test of DR2. Go on from Tes
 |---|---|---|
 | 1 | | Not run yet |
 
-### Test G: EDGE Director in the game: pins
+### Test G: EDGEdirector in the game: pins
 
-EDGEdir 0.0.26 with EDGE Director 0.4.0. The in-game test of DR3's first part. Go on from Test F, with the scene open in EDGE Director's window and nothing playing.
+EDGEdir 0.0.26 with EDGEdirector 0.4.0. The in-game test of DR3's first part. Go on from Test F, with the scene open in EDGEdirector's window and nothing playing.
 
 | Step | Do | Expect, and say |
 |---|---|---|
@@ -203,7 +203,7 @@ EDGEdir 0.0.26 with EDGE Director 0.4.0. The in-game test of DR3's first part. G
 | G5 | Press **Play** | The scene plays at the first pin, with that actor standing on the second pin |
 | G6 | While it plays, walk V somewhere else and press **Drop Again** on the second pin | The pin in the world moves to V, and the actor moves there at once and plays on |
 | G7 | Press **Go There** on the first pin | V stands at that pin |
-| G8 | Open REDnode's own **Pins** window. Then press **Stop**, go back to **Scenes** in EDGE Director | Say whether the scene's pins are listed in REDnode's Pins window, and under what name. Back at Scenes, the scene's pins are gone from the world |
+| G8 | Open REDnode's own **Pins** window. Then press **Stop**, go back to **Scenes** in EDGEdirector | Say whether the scene's pins are listed in REDnode's Pins window, and under what name. Back at Scenes, the scene's pins are gone from the world |
 
 | Round | Date | Result |
 |---|---|---|
@@ -211,14 +211,14 @@ EDGEdir 0.0.26 with EDGE Director 0.4.0. The in-game test of DR3's first part. G
 
 ### Test H: Weather
 
-EDGEdir 0.0.28 with EDGE Director 0.5.0. D6a, in the editor and then in the game. The game needs REDnode 0.67.2 or later. Use the scene of Test C.
+EDGEdir 0.0.28 with EDGEdirector 0.5.0. D6a, in the editor and then in the game. The game needs REDnode 0.67.2 or later. Use the scene of Test C.
 
 | Step | Do | Expect, and say |
 |---|---|---|
 | H1 | In VS Code open the scene, **Add Track**, Weather. Try to add a second Weather track | One Weather lane. The second is refused with a message |
 | H2 | Add a clip to the Weather lane from 2 s, about 6 s long. Select it and choose **Rain** under **Weather**; set **Blend (s)** to 3 | The list has the game's weathers by plain name. The clip reads Rain on the lane. Under **In the game** it says the change starts at the clip's start and that the weather goes back at its end |
 | H3 | Drag the playhead through the clip | Inside the clip the view is tinted grey and the line over it starts with "Weather: Rain"; outside, neither |
-| H4 | Save. In the game, in EDGE Director, open the scene | The strip has the Weather lane with the Rain clip, lit |
+| H4 | Save. In the game, in EDGEdirector, open the scene | The strip has the Weather lane with the Rain clip, lit |
 | H5 | Press **Play** and watch the sky | At 2 s the weather starts to change to rain. Say how long the change takes, and whether it looks like the game's own rain |
 | H6 | Let it play past the clip's end | At 8 s the weather starts back to what it was before the scene, over about 10 s |
 | H7 | Press **Start Again**; when it rains press **Stop** | The weather goes back after Stop too |
@@ -230,7 +230,7 @@ EDGEdir 0.0.28 with EDGE Director 0.5.0. D6a, in the editor and then in the game
 
 ### Test I: Sound
 
-EDGEdir 0.0.33 with EDGE Director 0.7.0. D6b, in the editor and then in the game. Use the scene of Test C, and a sound file of your own a few seconds long (WAV, OGG, MP3 or FLAC; a spoken line shows the timing best).
+EDGEdir 0.0.33 with EDGEdirector 0.7.0. D6b, in the editor and then in the game. Use the scene of Test C, and a sound file of your own a few seconds long (WAV, OGG, MP3 or FLAC; a spoken line shows the timing best).
 
 | Step | Do | Expect, and say |
 |---|---|---|
@@ -239,7 +239,7 @@ EDGEdir 0.0.33 with EDGE Director 0.7.0. D6b, in the editor and then in the game
 | I3 | Drag the clip's start edge to the right by about a second, and play again | The waveform loses its first second, and the sound starts a second into the file |
 | I4 | Select the clip, set **Fade out (s)** to 1 and **Follows** to Dialogue volume, and play | The sound dies away over its last second |
 | I5 | Click **Add Game Sound** and pick a sound (with EDGEwave installed it is a list to search; else type a name such as `ui_menu_onpress`). Click **Hear** | A second clip, hatched, that says it is silent here. With EDGEwave, Hear plays one recording |
-| I6 | Save. In the game, in EDGE Director, open the scene | The strip has the Audio lane with both clips, lit |
+| I6 | Save. In the game, in EDGEdirector, open the scene | The strip has the Audio lane with both clips, lit |
 | I7 | Press **Play** | Your file is heard at its clip, from the point you trimmed it to, and fades out. Say whether it is in time with the actors, and whether the game's Dialogue volume slider changes it. Say whether the game sound is heard at its clip |
 | I8 | While the file plays press **Pause**, then **Resume** | The sound stops with the actors and goes on from where the scene stands. Say how clean the join is |
 | I9 | Play again and press **Stop** while the file plays; then drag the playhead into the file's clip | Stop fades the sound out. From the playhead the sound starts part way in |
@@ -250,7 +250,7 @@ EDGEdir 0.0.33 with EDGE Director 0.7.0. D6b, in the editor and then in the game
 
 ### Test J: The camera spike
 
-EDGEdir camera spike 0.1.0 (`spikes/camera-spike`, a small REDnode package of its own; not EDGE Director, and not part of a release). It comes before D6c Camera is built, and answers what the plan asks: does the view cut cleanly, what does the lens do at a cut, what can V do during a shot, and what is V's view when the package is ended with its camera on. It does not need Tests E to I first. Needs REDnode 0.70.0 or later. Claude copies the package into the game when you ask; then open **EDGEdir camera spike (D6c)** from REDnode's list. Load a save on open ground, with room around V. Each button writes what it did to the window's log; the answers wanted are what you see.
+EDGEdir camera spike 0.1.0 (`spikes/camera-spike`, a small REDnode package of its own; not EDGEdirector, and not part of a release). It comes before D6c Camera is built, and answers what the plan asks: does the view cut cleanly, what does the lens do at a cut, what can V do during a shot, and what is V's view when the package is ended with its camera on. It does not need Tests E to I first. Needs REDnode 0.70.0 or later. Claude copies the package into the game when you ask; then open **EDGEdir camera spike (D6c)** from REDnode's list. Load a save on open ground, with room around V. Each button writes what it did to the window's log; the answers wanted are what you see.
 
 | Step | Do | Say |
 |---|---|---|
@@ -648,7 +648,7 @@ What round 2 found, and what was done:
 
 ## D5d Play in game, in VS Code
 
-EDGEdir 0.0.23 (first built as 0.0.21, 2026-11-17). It covers D5d's part in VS Code, and D5c's steps against a stand-in: the button, the list before the play, the ask before the player is copied, the line, the playhead, Stop. Nothing plays in the game: a stand-in for EDGE Director (`node dist/director-standin.mjs`, after `npm run build`) runs the Director's own steps and prints each call it would make. Since 0.0.24 the player is EDGE Director, its own download: EDGEdir copies nothing into the game's folder, so step 3 changed; steps 3 and 4 as they are now have not run.
+EDGEdir 0.0.23 (first built as 0.0.21, 2026-11-17). It covers D5d's part in VS Code, and D5c's steps against a stand-in: the button, the list before the play, the ask before the player is copied, the line, the playhead, Stop. Nothing plays in the game: a stand-in for EDGEdirector (`node dist/director-standin.mjs`, after `npm run build`) runs the Director's own steps and prints each call it would make. Since 0.0.24 the player is EDGEdirector, its own download: EDGEdir copies nothing into the game's folder, so step 3 changed; steps 3 and 4 as they are now have not run.
 
 **Before you start:** as for D5b The cue sheet, with its scene (Judy with two animation clips end to end, V with one clip), and D5a's scene on a set. The game is not running. A terminal in the repo's folder for the stand-in, with the same `LOCALAPPDATA` as the VS Code window.
 
@@ -656,7 +656,7 @@ EDGEdir 0.0.23 (first built as 0.0.21, 2026-11-17). It covers D5d's part in VS C
 |---|---|---|
 | 1 | Open the scene. Then open a sequence from the Desk | The scene's toolbar has **Play in Game** after the transport's buttons. The sequence's tab has none |
 | 2 | With no stand-in running, click **Play in Game** | A question: the game will not match the preview in 2 places, listing that the game blends where the preview cuts and that V does not play in the game yet. **Cancel**: nothing happens |
-| 3 | Click it again and choose **Play Anyway** | When the game's folder has no EDGE Director: a message that Play in game needs EDGE Director, EDGEdir's app in the game, naming its zip and how to install it, with **Open the Download**. **Cancel**: nothing is opened and nothing is copied, the button still reads Play in Game. (When the Director is in the game's folder: a warning that it is not running, with what to do. When it is older than EDGEdir needs: the message says so. Without REDnode in the game's folder: a warning that says so) |
+| 3 | Click it again and choose **Play Anyway** | When the game's folder has no EDGEdirector: a message that Play in game needs EDGEdirector, EDGEdir's app in the game, naming its zip and how to install it, with **Open the Download**. **Cancel**: nothing is opened and nothing is copied, the button still reads Play in Game. (When the Director is in the game's folder: a warning that it is not running, with what to do. When it is older than EDGEdir needs: the message says so. Without REDnode in the game's folder: a warning that says so) |
 | 4 | Start the stand-in: `node dist/director-standin.mjs`. Click **Play in Game** | No question this time. The line at the right of the toolbar reads Writing 1 workspot, Spawning 1 person, Starting the cast, then **Playing in the game**. The button reads **Stop in Game**. The playhead runs from the scene's start. The stand-in prints one `write` with Judy's two clips, one `spawn` of Judy's record 3 m north of 0, 0, one `use`, and a `jump` at each clip's start |
 | 5 | Press Space while it plays | The status says the game is playing this scene; the preview's own play does not start |
 | 6 | Wait for the scene's end | The playhead stays at the end. The line says the scene has ended and the cast holds its last clips until Stop. The button still reads Stop in Game |
@@ -672,7 +672,7 @@ EDGEdir 0.0.23 (first built as 0.0.21, 2026-11-17). It covers D5d's part in VS C
 |---|---|---|---|
 | 1 | 2026-11-17 | 1 to 13, on 0.0.22 at `62ce1c3` | **Pass, 13 of 13.** Run by the EDGEweb session by script at the owner's request (real mouse and key events in a trial EDGEkit 1.140.6 window, scratch Desk, cache and Library, REDbridge 0.14.0, the real game folder read only, the stand-in at player 0.1.0; judged from the button, the line and its colour, the time, the status, the questions' text and the stand-in's output, the page sampled about every 120 ms; nobody watched it live). Step 3 met the no-player case: the question named the game's REDnode apps folder, Cancel was chosen, and nothing was written into the game's folder. In step 11 the set was loaded without the directed person, who was spawned at the set's place for her. In step 13 the line turned red 2.8 s after the stand-in was killed. With it, 0.0.20's change passed: a scene is listed under its set right after it is saved |
 | 2 | 2026-11-17 | 9, on 0.0.23 at `ee1f349` | **Pass.** By script in the EDGEweb session, as before. The first tab's button reads Play in Game and its line says another scene plays in the game now, not in red; the second tab plays and stops as it should. Nothing was written to the game's folder |
-| 3 | 2026-11-21 | 3, as changed in 0.0.24, on 0.0.30 | **Pass, both cases.** By script in the EDGEweb session. With EDGE Director in the game's folder and not running: a warning that says to start the game and switch it on; no question. With no EDGE Director (`edgedir.gamePath` at a scratch folder with an empty `Cyberpunk2077.exe` and an empty REDnode apps folder): the message that Play in game needs EDGE Director, naming `EDGE-Director-0.6.1.zip`, with **Open the Download** and Cancel. Cancel: nothing opened, nothing copied. Open the Download was not pressed |
+| 3 | 2026-11-21 | 3, as changed in 0.0.24, on 0.0.30 | **Pass, both cases.** By script in the EDGEweb session. With EDGEdirector in the game's folder and not running: a warning that says to start the game and switch it on; no question. With no EDGEdirector (`edgedir.gamePath` at a scratch folder with an empty `Cyberpunk2077.exe` and an empty REDnode apps folder): the message that Play in game needs EDGEdirector, naming `EDGEdirector-0.6.1.zip`, with **Open the Download** and Cancel. Cancel: nothing opened, nothing copied. Open the Download was not pressed |
 
 What round 1 found, and what was done:
 
@@ -690,13 +690,13 @@ The in-game test of D5c, D5d and DR1 is the owner's [Test E](#test-e-edge-direct
 
 ## DR1 The Director's window
 
-EDGEdir 0.0.24 with EDGE Director 0.2.0 (2026-11-18). The window and its steps with no game: `node dist/director-standin.mjs` (after `npm run build`) runs the Director's own code against a made-up world that prints every call, and serves the window's page at `http://127.0.0.1:4173/` to a browser on this PC only. The page there has no REDnode kit, so it is plain: this test is about what it shows and does, not how it looks. `window.edgeDirector.state()` in the page gives what it shows, for rounds by script.
+EDGEdir 0.0.24 with EDGEdirector 0.2.0 (2026-11-18). The window and its steps with no game: `node dist/director-standin.mjs` (after `npm run build`) runs the Director's own code against a made-up world that prints every call, and serves the window's page at `http://127.0.0.1:4173/` to a browser on this PC only. The page there has no REDnode kit, so it is plain: this test is about what it shows and does, not how it looks. `window.edgeDirector.state()` in the page gives what it shows, for rounds by script.
 
 **Before you start:** a scratch `LOCALAPPDATA` shared by the stand-in and a VS Code window (F5, **Run EDGEdir**). On the Desk: a scene "Talk" with two actors of the game, the first with three animation clips end to end, the second with two and a gap between them; an empty scene; a sequence. The stand-in running, and its page open in a browser.
 
 | Step | Do | Expect |
 |---|---|---|
-| 1 | Look at the page | **Scenes** lists Talk and the empty scene, the last changed first, with how long ago; the sequence is not listed. The line reads Ready, and EDGE Director 0.2.0 at its right |
+| 1 | Look at the page | **Scenes** lists Talk and the empty scene, the last changed first, with how long ago; the sequence is not listed. The line reads Ready, and EDGEdirector 0.2.0 at its right |
 | 2 | Click Talk | The scene's name, "in front of V", **Play** and **Start Again** on and **Stop** off, the time 0:00.0 of the scene's length. The strip has a lane for each track with its clips' names at their places; the actors' clips are lit. **In the game** lists a cut for each join |
 | 3 | Click **Play** | The line reads Writing 2 workspots, Spawning 2 people, Starting the cast, Playing. Play is off and Stop on. The playhead and the time run. The stand-in prints two `write`, two `spawn`, two `use` and a `jump` at each clip's start |
 | 4 | Look at **Cast** while it plays | Each actor with the clip they play now, which changes at each clip's start, and a distance in metres |
@@ -712,21 +712,21 @@ EDGEdir 0.0.24 with EDGE Director 0.2.0 (2026-11-18). The window and its steps w
 
 | Round | Date | Steps | Result |
 |---|---|---|---|
-| 1 | 2026-11-21 | 1 to 13 | **12 of 13; step 12 missed one expectation.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGE Director 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live). The scene: Judy with three clips end to end, Panam with two and a gap before each; the stand-in printed a hold in each gap and at Panam's wait before her first clip. In step 12 the strip showed VS Code's saved change after 1.3 s, and the play from VS Code ran in both; the scene's row had no In the game tag |
+| 1 | 2026-11-21 | 1 to 13 | **12 of 13; step 12 missed one expectation.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGEdirector 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live). The scene: Judy with three clips end to end, Panam with two and a gap before each; the stand-in printed a hold in each gap and at Panam's wait before her first clip. In step 12 the strip showed VS Code's saved change after 1.3 s, and the play from VS Code ran in both; the scene's row had no In the game tag |
 
 What round 1 found, and what was done:
 
 | Found | Done |
 |---|---|
-| Step 12: the scene's row in Scenes had no In the game tag for a play from VS Code. VS Code names the file with a small drive letter and the Desk's list with a capital, and the two were compared as text | Fixed in EDGE Director 0.6.1: a play from VS Code takes the Desk's own spelling of the file. Passed its rerun by script on 2026-11-21 (EDGEweb session, 0.0.30 at `4905e85`, stand-in 0.6.1) |
-| Start Again and the loop's start printed a waiting actor's first jump twice | Fixed in EDGE Director 0.6.1: after a seek the actor is at the clip's start already and is only held. Passed by script on 2026-11-21 (EDGEweb session, stand-in 0.6.1): one jump, then hold, at Start Again and at the loop's start |
+| Step 12: the scene's row in Scenes had no In the game tag for a play from VS Code. VS Code names the file with a small drive letter and the Desk's list with a capital, and the two were compared as text | Fixed in EDGEdirector 0.6.1: a play from VS Code takes the Desk's own spelling of the file. Passed its rerun by script on 2026-11-21 (EDGEweb session, 0.0.30 at `4905e85`, stand-in 0.6.1) |
+| Start Again and the loop's start printed a waiting actor's first jump twice | Fixed in EDGEdirector 0.6.1: after a seek the actor is at the clip's start already and is only held. Passed by script on 2026-11-21 (EDGEweb session, stand-in 0.6.1): one jump, then hold, at Start Again and at the loop's start |
 | Step 10: for a moment the clock showed about 0.3 s before the chosen moment | Left: the play starts a short lead after the cast is ready, and the clock counts up to it |
 | Step 7: the line says the cast holds its last pose; the step said last clips | The step's text follows the line now |
 | Step 1: without the stand-in's `--kit`, Loop's switch fires no change in a plain browser | Left: run the stand-in with `--kit` for this test |
 
 ## DR2 Adjust
 
-EDGEdir 0.0.25 with EDGE Director 0.3.0 (2026-11-18). Adjust with no game, as [DR1's test](#dr1-the-directors-window) is run: the stand-in (`node dist/director-standin.mjs`), its page in a browser, and a VS Code window (F5) on the same scratch `LOCALAPPDATA`. In the stand-in V stands at 0, 0 facing north, and **Go There** moves V.
+EDGEdir 0.0.25 with EDGEdirector 0.3.0 (2026-11-18). Adjust with no game, as [DR1's test](#dr1-the-directors-window) is run: the stand-in (`node dist/director-standin.mjs`), its page in a browser, and a VS Code window (F5) on the same scratch `LOCALAPPDATA`. In the stand-in V stands at 0, 0 facing north, and **Go There** moves V.
 
 **Before you start:** DR1's Desk. Talk is saved and open in VS Code. A scene on a set with one of the set's people directed (D5a's), saved.
 
@@ -747,17 +747,17 @@ EDGEdir 0.0.25 with EDGE Director 0.3.0 (2026-11-18). Adjust with no game, as [D
 
 | Round | Date | Steps | Result |
 |---|---|---|---|
-| 1 | 2026-11-21 | 1 to 12 | **Pass, 12 of 12.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGE Director 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live). VS Code showed an Adjust change in the open scene with no click (under 100 ms at the first look), the tab not unsaved, and Ctrl+Z took it back: this supersedes "unverified" for both. The yellow box came 0.87 s after an unsaved change and went 0.76 s after the save |
+| 1 | 2026-11-21 | 1 to 12 | **Pass, 12 of 12.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGEdirector 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live). VS Code showed an Adjust change in the open scene with no click (under 100 ms at the first look), the tab not unsaved, and Ctrl+Z took it back: this supersedes "unverified" for both. The yellow box came 0.87 s after an unsaved change and went 0.76 s after the save |
 
 What round 1 found, and what was done:
 
 | Found | Done |
 |---|---|
-| Step 10: with unsaved changes in VS Code, Play in the window plays the saved file, not VS Code's version; the step read as if the unsaved version played | As meant: the window reads the file. The box now says "It plays here as it was last saved" (EDGE Director 0.6.1), and the step's text follows. Passed its rerun by script on 2026-11-21 (EDGEweb session, 0.0.30 at `4905e85`, stand-in 0.6.1): the saved file played |
+| Step 10: with unsaved changes in VS Code, Play in the window plays the saved file, not VS Code's version; the step read as if the unsaved version played | As meant: the window reads the file. The box now says "It plays here as it was last saved" (EDGEdirector 0.6.1), and the step's text follows. Passed its rerun by script on 2026-11-21 (EDGEweb session, 0.0.30 at `4905e85`, stand-in 0.6.1): the saved file played |
 
 ## DR3 Pins
 
-EDGEdir 0.0.26 with EDGE Director 0.4.0 (2026-11-18). The Director's pins with no game, as [DR1's test](#dr1-the-directors-window) is run: the stand-in and its page in a browser. V stands at 0, 0 until **Go There** moves V. The stand-in prints a `pin` for each pin it would draw and an `unpin` for each it takes away.
+EDGEdir 0.0.26 with EDGEdirector 0.4.0 (2026-11-18). The Director's pins with no game, as [DR1's test](#dr1-the-directors-window) is run: the stand-in and its page in a browser. V stands at 0, 0 until **Go There** moves V. The stand-in prints a `pin` for each pin it would draw and an `unpin` for each it takes away.
 
 **Before you start:** DR1's Desk, with Talk saved, in front of V, with no pins. Nothing playing.
 
@@ -776,7 +776,7 @@ EDGEdir 0.0.26 with EDGE Director 0.4.0 (2026-11-18). The Director's pins with n
 
 | Round | Date | Steps | Result |
 |---|---|---|---|
-| 1 | 2026-11-21 | 1 to 10 | **Pass, 10 of 10.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGE Director 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live). Run twice from a reset scene (the first run clicked a wrong button). In step 7 the mark followed the pin file 1.3 s after it changed, with no click |
+| 1 | 2026-11-21 | 1 to 10 | **Pass, 10 of 10.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGEdirector 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live). Run twice from a reset scene (the first run clicked a wrong button). In step 7 the mark followed the pin file 1.3 s after it changed, with no click |
 
 ## DR3 Pins in the editor
 
@@ -799,7 +799,7 @@ EDGEdir 0.0.27 (2026-11-18). Pins in VS Code: the inspector's Pins section, a pi
 
 | Round | Date | Steps | Result |
 |---|---|---|---|
-| 1 | 2026-11-21 | 1 to 10 | **Pass, 10 of 10.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGE Director 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live), steps 4, 5 and 7 by sight too. The pins folder was a scratch `%APPDATA%\@rednode\overlay\pins`, not the owner's. In step 7 the inspector followed the pin file 0.44 s after it changed |
+| 1 | 2026-11-21 | 1 to 10 | **Pass, 10 of 10.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGEdirector 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live), steps 4, 5 and 7 by sight too. The pins folder was a scratch `%APPDATA%\@rednode\overlay\pins`, not the owner's. In step 7 the inspector followed the pin file 0.44 s after it changed |
 
 What round 1 found, and what was done:
 
@@ -809,7 +809,7 @@ What round 1 found, and what was done:
 
 ## D6a Weather
 
-EDGEdir 0.0.28 with EDGE Director 0.5.0 (2026-11-18). The weather track in VS Code, and the calls the Director would make, with the stand-in (`node dist/director-standin.mjs`). The stand-in prints `weather` with the state and the blend for a weather set, and `weather-back` when it is given back.
+EDGEdir 0.0.28 with EDGEdirector 0.5.0 (2026-11-18). The weather track in VS Code, and the calls the Director would make, with the stand-in (`node dist/director-standin.mjs`). The stand-in prints `weather` with the state and the blend for a weather set, and `weather-back` when it is given back.
 
 **Before you start:** F5 (**Run EDGEdir**) with the game's files and REDbridge 0.14.0, as for D5b. A saved scene with one actor of the game with a clip 10 s long. The stand-in running on the same `LOCALAPPDATA`.
 
@@ -829,14 +829,14 @@ EDGEdir 0.0.28 with EDGE Director 0.5.0 (2026-11-18). The weather track in VS Co
 
 | Round | Date | Steps | Result |
 |---|---|---|---|
-| 1 | 2026-11-21 | 1 to 11 | **8 of 11; steps 3, 4 and 6 each missed the inspector's In the game lines.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGE Director 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live), step 5 by sight too. The list had the game's 15 weathers at once. In the stand-in the weather was set at each clip's start and given back at the last clip's end, at Stop, and not at all with the track muted; a scene with only weather played with no write and no spawn |
+| 1 | 2026-11-21 | 1 to 11 | **8 of 11; steps 3, 4 and 6 each missed the inspector's In the game lines.** Run by the EDGEweb session by script at the owner's request, on 0.0.29 at `355bd66` with the stand-in at EDGEdirector 0.6.0 (a trial EDGEkit 1.143.1 window, scratch Desk, cache, Library and `%APPDATA%`, REDbridge 0.14.0, the real game folder read only; the Director's page in a headless Edge with the stand-in's `--kit`, real pointer events, judged from the page, `edgeDirector.state()` and the stand-in's output; nobody watched it live), step 5 by sight too. The list had the game's 15 weathers at once. In the stand-in the weather was set at each clip's start and given back at the last clip's end, at Stop, and not at all with the track muted; a scene with only weather played with no write and no spawn |
 
 What round 1 found, and what was done:
 
 | Found | Done |
 |---|---|
 | Steps 3, 4 and 6: a weather clip's inspector had no In the game heading and none of its lines (the change and its blend, going back at the end, a blend longer than the clip). The lines were in Play in Game's question and in the Director's window | Fixed in 0.0.30: the inspector shows In the game for a weather clip as for an actor's. Passed its rerun by script on 2026-11-21 (EDGEweb session, 0.0.30 at `4905e85`, stand-in 0.6.1): steps 3, 4 and 6 |
-| Step 11: the weather lane's name in the Director's window had the tooltip "weather tracks do not play in the game yet" | Fixed in EDGE Director 0.6.1: it says each clip holds its weather in the game. Passed by script on 2026-11-21 (EDGEweb session, stand-in 0.6.1) |
+| Step 11: the weather lane's name in the Director's window had the tooltip "weather tracks do not play in the game yet" | Fixed in EDGEdirector 0.6.1: it says each clip holds its weather in the game. Passed by script on 2026-11-21 (EDGEweb session, stand-in 0.6.1) |
 | Step 2: the text box of before the list was not seen | Left: the game had been read earlier in that window, so the list was there at once |
 | Rerun: in a freshly started window the first scene with a weather track kept the text box ("not read yet") for 25 s; opened again, it had the list. A failed read was asked again only when the scene was next sent to the page | Changed in 0.0.31: asked again by itself every 5 s, six times. By script on 2026-11-25 (EDGEweb session, 0.0.31 at `63cdcef`, REDbridge 0.19.0, a trial EDGEkit window on a scratch profile; nobody watched): **missed.** A scene opened while the game's records were still loading kept the text box for 3 minutes; opened again it had the list. Found: the list did arrive, and the page did not draw the inspector again for it (it draws again only when the scene changes). Fixed in 0.0.32: the page draws again when the list comes, and an empty answer is asked for again. **Passed its rerun** (EDGEweb session, by script on 2026-11-25, 0.0.32 at `f1994ac`): the text box became the list of 15 by itself 11.5 s after the clip was selected, nothing touched, as the game's records finished loading |
 | Rerun: on a scene's last weather clip a long blend said "the next change starts before this one is done", where the next change is the going back | Changed in 0.0.31: there it says the weather starts to go back before this one is done. By script on 2026-11-25 (EDGEweb session, 0.0.31 at `63cdcef`, REDbridge 0.19.0, a trial EDGEkit window on a scratch profile; nobody watched): **pass**, on a scene of one clip and on a last clip; a clip with another touching its end keeps "the next change starts" |
@@ -847,7 +847,7 @@ What round 1 found, and what was done:
 
 ## D6b Audio
 
-EDGEdir 0.0.33 with EDGE Director 0.7.0 (2026-11-26). The audio track in VS Code, and the calls the Director would make, with the stand-in (`node dist/director-standin.mjs`). The stand-in prints `sound` with the copied file's name and its settings, `sound-stop` with the fade, and `game-sound` and `game-sound-stop` with the name.
+EDGEdir 0.0.33 with EDGEdirector 0.7.0 (2026-11-26). The audio track in VS Code, and the calls the Director would make, with the stand-in (`node dist/director-standin.mjs`). The stand-in prints `sound` with the copied file's name and its settings, `sound-stop` with the fade, and `game-sound` and `game-sound-stop` with the name.
 
 **Before you start:** F5 (**Run EDGEdir**). A saved scene on the Desk with one actor of the game with a clip 10 s long. Two sound files of a few seconds, one a WAV (any made-up tone will do) and one an MP3 or OGG. The stand-in running on the same `LOCALAPPDATA`. In the page's developer tools, `edgedirSound.state()` says which files are read, and what play started.
 
@@ -870,7 +870,7 @@ EDGEdir 0.0.33 with EDGE Director 0.7.0 (2026-11-26). The audio track in VS Code
 
 | Round | Date | Steps | Result |
 |---|---|---|---|
-| 1 | 2026-11-26 | 1 to 14 | **14 of 14, with four small findings.** Run by the EDGEweb session by script, on 0.0.33 at `61074f9` with the stand-in at EDGE Director 0.7.0 (a trial EDGEkit 1.143.1 on a scratch profile, real mouse and key events; window A with no EDGEwave and no REDcode, window B with both; a scene with one actor and three clips to 10.9 s; a 3 s WAV tone and a 2.892 s OGG; the Director's page in a headless Edge). Nobody watched and nobody listened: screenshots timed out, so the lane was read from the canvas's pixels, and whether sound came out of the speakers is **not checked**. The page read the WAV and the OGG from the scene's `audio` folder inside VS Code (step 2, 3: `loaded` has both, `failed` is empty, the clips' pixels vary as a waveform); MP3 and FLAC were not tried. Step 8 passed in both windows (an input box without EDGEwave; with it a list, where a picked sound of 1.42 s gave a clip 1.4 s long). Step 9: without EDGEwave the message; with it, Hear gave no refusal in 8 s, and **that a recording played is not confirmed**; Hear on a name the game does not have was answered with EDGEwave's reason. Not read: the words "game sound, silent here" on the clip (canvas text) |
+| 1 | 2026-11-26 | 1 to 14 | **14 of 14, with four small findings.** Run by the EDGEweb session by script, on 0.0.33 at `61074f9` with the stand-in at EDGEdirector 0.7.0 (a trial EDGEkit 1.143.1 on a scratch profile, real mouse and key events; window A with no EDGEwave and no REDcode, window B with both; a scene with one actor and three clips to 10.9 s; a 3 s WAV tone and a 2.892 s OGG; the Director's page in a headless Edge). Nobody watched and nobody listened: screenshots timed out, so the lane was read from the canvas's pixels, and whether sound came out of the speakers is **not checked**. The page read the WAV and the OGG from the scene's `audio` folder inside VS Code (step 2, 3: `loaded` has both, `failed` is empty, the clips' pixels vary as a waveform); MP3 and FLAC were not tried. Step 8 passed in both windows (an input box without EDGEwave; with it a list, where a picked sound of 1.42 s gave a clip 1.4 s long). Step 9: without EDGEwave the message; with it, Hear gave no refusal in 8 s, and **that a recording played is not confirmed**; Hear on a name the game does not have was answered with EDGEwave's reason. Not read: the words "game sound, silent here" on the clip (canvas text) |
 | 2 | 2026-11-26 | 4, 10, 13, 14, on 0.0.34 at `38b3193` with the stand-in at 0.7.1 | **Pass: the four fixes hold.** By script in the EDGEweb session, on the same rig, in the window without EDGEwave. Still no pictures and nothing heard |
 | 3 | 2026-11-26 | 3, with an MP3 and a FLAC, on 0.0.34 at `ad3faae` | **Pass.** By script in the EDGEweb session (its nightly round, a trial EDGEkit). A 4 s MP3 and a 5 s FLAC were each copied into the scene's `audio` folder, each clip as long as its file with a waveform, the inspector's File, length and Plays right, and `edgedirSound.state()` listed both as read with none failed. Nothing heard |
 
@@ -879,7 +879,7 @@ What round 1 found, and what was done:
 | Found | Done |
 |---|---|
 | Step 4: after the start edge was dragged right (to 2.8667, a snap to another clip's edge) and then far left, the clip started at 1.9997, not 2: the start point was kept to a thousandth of a second, the lane's times finer | Fixed in 0.0.34: the start point is kept as fine as the lane's times, and a unit test drags in and out again. **Passed its rerun** (round 2): in to the snapped edge and far left gave 2 s and 3 s long; in by 0.73 s with Snap off, the same |
-| Numbers went to the Director unrounded (`"end":2.8919999999999995`, `"start":1.1999999999999993`), and so did `edgedirSound.state().started` | Fixed in EDGE Director 0.7.1 and 0.0.34: rounded to a tenth of a millisecond. **Passed its rerun**: no number with more than 4 decimals in a whole play's sound lines |
+| Numbers went to the Director unrounded (`"end":2.8919999999999995`, `"start":1.1999999999999993`), and so did `edgedirSound.state().started` | Fixed in EDGEdirector 0.7.1 and 0.0.34: rounded to a tenth of a millisecond. **Passed its rerun**: no number with more than 4 decimals in a whole play's sound lines |
 | Step 13: with a file missing, the Play Anyway question still listed the notes of that file's clips, though they are left out of the play | Fixed in 0.0.34: their notes are left out of the question; the warning says the file is left out. **Passed its rerun**: 8 places with the file away (12 with it there), none of them the missing file's, and the warning still comes |
 | Step 14: the stand-in's page logged one 404 at load | Probably the browser's own request for an icon: the stand-in answers it with nothing since 0.7.1. **Passed its rerun**: no console error at load or during a play, so it was the icon |
 | Step 2: the clip's Name box is empty | As meant: the lane labels the clip with the file's name until it is given a name of its own. The step's words changed |

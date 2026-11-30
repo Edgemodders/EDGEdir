@@ -1,4 +1,4 @@
-// EDGE Director's player (D5c): plays a cue sheet on people in the game. No `rednode` import in here:
+// EDGEdirector's player (D5c): plays a cue sheet on people in the game. No `rednode` import in here:
 // the world's calls are handed in, so the steps run in a unit test against a stand-in world.
 // The cue sheet is src/cues.ts's; the steps are docs/d5-play-in-game.md, "The player (D5c)".
 
@@ -273,7 +273,7 @@ export class Player {
     const lasts = cue.end - cue.t - offset;
     const what = cue.file ?? cue.event;
     try {
-      if (!audio) throw new Error("this EDGE Director has no sound");
+      if (!audio) throw new Error("this EDGEdirector has no sound");
       let handle;
       let fade = 0;
       if (cue.file) {
@@ -474,7 +474,7 @@ export class Player {
         try {
           const from = request.sounds?.[f];
           if (!from) throw new Error("it is not in the scene's folder");
-          if (!this.deps.soundFile) throw new Error("this EDGE Director has no sound");
+          if (!this.deps.soundFile) throw new Error("this EDGEdirector has no sound");
           ctx.files[f] = await this.deps.soundFile(from);
         } catch (e) {
           lost.push(`The sound file "${f}" is left out: ${e.message}`);

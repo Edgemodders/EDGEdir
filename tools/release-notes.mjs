@@ -37,7 +37,7 @@ if (!section.some((line) => line.trim())) {
 // GitHub and the docs site hide. Nexus shows each line as one entry, as plain text, and a posted
 // changelog cannot be edited, so EDGErepo's Nexus tool refuses anything else (EDGEdir #1):
 //   <!-- nexus
-//   New: EDGE Director, an app in the game that plays EDGEdir's scenes
+//   New: EDGEdirector, an app in the game that plays EDGEdir's scenes
 //   Fixed: ...
 //   -->
 const open = section.findIndex((line) => line.trim() === "<!-- nexus");
@@ -63,7 +63,7 @@ if (nexus) {
   const notes = open >= 0 && close >= 0 ? [...section.slice(0, open), ...section.slice(close + 1)] : section;
   write(`${notes.join("\n").trim()}
 
-**Install:** from the VS Code Marketplace or Open VSX (search for EDGEdir), or the \`.vsix\` below with Extensions > ... > Install from VSIX... EDGE Director, the app in the game, is the EDGE-Director zip below: install it with your mod manager. Docs: https://edgemodders.github.io/EDGEdir/ (changelog: ${Link})`);
+**Install:** from the VS Code Marketplace or Open VSX (search for EDGEdir), or the \`.vsix\` below with Extensions > ... > Install from VSIX... EDGEdirector, the app in the game, is the EDGEdirector zip below: install it with your mod manager. Docs: https://edgemodders.github.io/EDGEdir/ (changelog: ${Link})`);
 }
 
 function write(text) {

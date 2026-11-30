@@ -1,5 +1,5 @@
 // Bundles the extension (CommonJS, VS Code's module loader), the scene editor's page (a browser
-// script) and EDGE Director's package (dist/director). `node esbuild.mjs --watch` rebuilds on change; `--tests` bundles test/*.test.ts for `node --test "dist-test/*.test.cjs"`; `--production`
+// script) and EDGEdirector's package (dist/director). `node esbuild.mjs --watch` rebuilds on change; `--tests` bundles test/*.test.ts for `node --test "dist-test/*.test.cjs"`; `--production`
 // (vsce's prepublish) minifies, with no source maps.
 import * as esbuild from "esbuild";
 import * as fs from "node:fs";
@@ -40,7 +40,7 @@ const page = {
   outfile: "dist/editor.js",
 };
 
-// EDGE Director, EDGEdir's app in the game (director/): its Node mod and its window's page, with
+// EDGEdirector, EDGEdir's app in the game (director/): its Node mod and its window's page, with
 // EDGEdir's own scene code bundled in. `rednode` stays outside: the REDnode host gives it to both.
 // The package is dist/director, zipped as its own release file by tools/release/director-zip.mjs.
 const directorVersion = JSON.parse(fs.readFileSync("director/rednode-app.json", "utf8")).version;

@@ -172,7 +172,7 @@ test("EDGEdir reaches the player through a folder, and copies the player into th
     const manifest = path.join(to, "rednode-app.json");
     fs.writeFileSync(manifest, JSON.stringify({ ...JSON.parse(fs.readFileSync(manifest, "utf8")), version: "0.0.1" }));
     assert.equal(installState(shipped, gamePath), "older");
-    assert.throws(() => install(path.join(root, "nothing"), gamePath), /No built EDGE Director/);
+    assert.throws(() => install(path.join(root, "nothing"), gamePath), /No built EDGEdirector/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

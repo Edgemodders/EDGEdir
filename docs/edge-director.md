@@ -1,16 +1,16 @@
 ---
-title: EDGE Director
+title: EDGEdirector
 ---
 
 # <span class="y">EDGE</span> Director
 
-**Status: agreed by the owner on 2026-11-18, all twelve questions as recommended. DR1 The window, DR2 Adjust and DR3 Pins are built (EDGEdir 0.0.27, EDGE Director 0.4.0): not run in the game, and their hand tests have not run. See [What is built](#what-is-built).**
+**Status: agreed by the owner on 2026-11-18, all twelve questions as recommended. DR1 The window, DR2 Adjust and DR3 Pins are built (EDGEdir 0.0.27, EDGEdirector 0.4.0): not run in the game, and their hand tests have not run. See [What is built](#what-is-built).**
 
-The owner's words: an "EDGE Director" REDnode app that is part of the EDGEdir tool set. It can place and manage pins if it needs to, but its main purpose is to carry the workflow of directing, playing and adjusting a scene over to inside the game.
+The owner's words: an "EDGEdirector" REDnode app that is part of the EDGEdir tool set. It can place and manage pins if it needs to, but its main purpose is to carry the workflow of directing, playing and adjusting a scene over to inside the game.
 
 ## What it is
 
-| | EDGEdir in VS Code | EDGE Director in the game |
+| | EDGEdir in VS Code | EDGEdirector in the game |
 |---|---|---|
 | Is | The editor: the timeline, the clips, the preview on grey bodies | The floor: the same scene, on real people, in its real place |
 | Best at | Building a scene: choosing animations, timing, transitions, sequences | Seeing it, and putting things right where they stand: places, facings, the scene's spot on the map, shots |
@@ -59,7 +59,7 @@ It ends the split of today, where the scene can be played in the game only by a 
 
 | Part | Builds | Needs |
 |---|---|---|
-| **DR1 The window** | The package becomes EDGE Director: Scenes, Transport, the strip to read, Cast with Go There, In the game, Status. Play, Stop, Start Again and start from a moment, with VS Code closed or open | Nothing new from REDnode |
+| **DR1 The window** | The package becomes EDGEdirector: Scenes, Transport, the strip to read, Cast with Go There, In the game, Status. Play, Stop, Start Again and start from a moment, with VS Code closed or open | Nothing new from REDnode |
 | **DR2 Adjust** | Move to V, nudge, turn, The Scene Is Here; saved to the file; the editor in VS Code follows; the unsaved rule | Nothing new. "The Scene Is Here" on a scene with no set needs the scene's place as a world position, which the [design's pins section](design.html#pins-named-places-from-rednode) also needs |
 | **DR3 Pins** | The Pins part, and the document side of pins (a mark at a pin, the link to a pin file) in the editor too | REDnode's answer on #50 part 1, given. An id on a pin would help (#50 part 3) |
 | **DR4 Clips in the game** | Move and trim a clip on the strip, change a transition, add an animation from a search of EDGEdir's index | The index is on disk already (EDGEdir's cache). To plan when DR1 to DR3 are used |
@@ -72,12 +72,12 @@ The owner's rule (2026-11-18): the Director is a REDnode app that is built and g
 
 How REDnode does it (its `packs/`, `tools/release/pack-zip.mjs` and Release workflow), and the same for EDGEdir:
 
-| Thing | REDnode's packs | EDGE Director |
+| Thing | REDnode's packs | EDGEdirector |
 |---|---|---|
 | Source | `packs/<pack>/` in REDnode's repo | `director/` in this repo (today's `player/`, renamed) |
 | Version | The pack's own, in `pack.json` | Its own, in `director/rednode-app.json`. Not EDGEdir's |
 | Changelog | The pack's own `changelog.md`; a release stops when something is left under Unreleased | `director/changelog.md`, with the same check |
-| The file | `<Pack-Name>-<version>.zip`, laid out like the game folder | `EDGE-Director-<version>.zip`: `red4ext/plugins/REDnode/apps/edge-director/`, with the licence. Installed with Vortex or EDGEdeck, or extracted into the game folder |
+| The file | `<Pack-Name>-<version>.zip`, laid out like the game folder | `EDGEdirector-<version>.zip`: `red4ext/plugins/REDnode/apps/edge-director/`, with the licence. Installed with Vortex or EDGEdeck, or extracted into the game folder |
 | Where | Attached to each REDnode release on GitHub, and its own Nexus page | Attached to each EDGEdir release on GitHub beside the `.vsix`. On Nexus: question R11 |
 | Needs | The REDnode named in `pack.json` and in the app's `requires` | The same: the app's `requires` names REDnode, Codeware and REDbridge, so the Mod Manager says when one is too old |
 
@@ -93,7 +93,7 @@ How REDnode does it (its `packs/`, `tools/release/pack-zip.mjs` and Release work
 
 | Thing | Change |
 |---|---|
-| The package | `player/` becomes `director/`: id `edge-director`, name **EDGE Director**, with `entry`, `main` and `service`, its own version and changelog. EDGEdir Player 0.1.0 was never released or run in the game, so nothing is left behind (question R2) |
+| The package | `player/` becomes `director/`: id `edge-director`, name **EDGEdirector**, with `entry`, `main` and `service`, its own version and changelog. EDGEdir Player 0.1.0 was never released or run in the game, so nothing is left behind (question R2) |
 | The build | A second bundle: the page and the mod, with EDGEdir's pure code in them, zipped as its own release file. The `.vsix` no longer carries the package, and the question that offers to copy it goes (D5d's steps 3 and 4 change) |
 | `player/play.mjs` | Stays the steps of a play. New: start from a moment, loop, move a person while playing |
 | A mod a player installs (D7) | Needs a player with no window. D7's plan decides whether that is the Director's own mod part or a small package of its own, built from the same `play.mjs` |
@@ -101,7 +101,7 @@ How REDnode does it (its `packs/`, `tools/release/pack-zip.mjs` and Release work
 
 ## What is built
 
-**DR1 The window, EDGEdir 0.0.24 with EDGE Director 0.2.0 (2026-11-18). Not run in the game. Its hand test with a stand-in ([Tests](testing.html), "DR1 The Director's window") has not run.**
+**DR1 The window, EDGEdir 0.0.24 with EDGEdirector 0.2.0 (2026-11-18). Not run in the game. Its hand test with a stand-in ([Tests](testing.html), "DR1 The Director's window") has not run.**
 
 | Part | Where | What it does |
 |---|---|---|
@@ -112,7 +112,7 @@ How REDnode does it (its `packs/`, `tools/release/pack-zip.mjs` and Release work
 | The mod | `director/mod.ts` | Wires REDnode's `world`, `game`, `api` and `channel` to the above; the play folder as before; looks at the Desk and the open scene's file every 2 s |
 | The window | `director/index.html`, `director/page/main.ts`, `director/protocol.ts` | REDnode's kit window with Scenes, the transport, the strip with a ruler to drag the playhead on, Cast, In the game, and the line. It asks over `channel` and draws the state the mod answers with |
 | The build | `esbuild.mjs` | `dist/director` (`mod.mjs`, `app.js`, with `rednode` left outside) and `dist/director-standin.mjs` |
-| The release file | `tools/release/director-zip.mjs`, the Release workflow | `dist/EDGE-Director-<version>.zip`, laid out like the game folder, on each EDGEdir release beside the `.vsix`. A release stops when `director/changelog.md` has no section for the version or has lines under Unreleased; other runs make a draft zip |
+| The release file | `tools/release/director-zip.mjs`, the Release workflow | `dist/EDGEdirector-<version>.zip`, laid out like the game folder, on each EDGEdir release beside the `.vsix`. A release stops when `director/changelog.md` has no section for the version or has lines under Unreleased; other runs make a draft zip |
 | In the extension | `src/play.ts`, `src/extension.ts` | `DirectorVersion` (the manifest's, built in). EDGEdir copies nothing into the game's folder: when the Director is missing or older it says so and offers **Open the Download**. The developer's command **Copy the Development Director into the Game** copies `dist/director`. The `.vsix` no longer carries the package |
 | The stand-in | `director/standin.ts` (`node dist/director-standin.mjs`) | The Director's own code against a made-up world that prints each call, the play folder, and the window's page for a browser on 127.0.0.1 only (requests from another site's page are refused by their Origin). It replaces `tools/player-standin.mjs` |
 
@@ -125,7 +125,7 @@ Left out of DR1, against the plan:
 | VS Code following a play started in the Director | VS Code's line and playhead follow only plays it sent. With DR2, when the editor learns of the Director's changes |
 | The kit's look, checked | The page was only seen in a plain browser, without REDnode's kit. How it looks in the game is for the in-game test |
 
-**DR2 Adjust, EDGEdir 0.0.25 with EDGE Director 0.3.0 (2026-11-18). Not run in the game or with VS Code. Its hand test with a stand-in ([Tests](testing.html), "DR2 Adjust") has not run; the owner's is Test F.**
+**DR2 Adjust, EDGEdir 0.0.25 with EDGEdirector 0.3.0 (2026-11-18). Not run in the game or with VS Code. Its hand test with a stand-in ([Tests](testing.html), "DR2 Adjust") has not run; the owner's is Test F.**
 
 | Part | Where | What it does |
 |---|---|---|
@@ -145,7 +145,7 @@ How DR2 differs from the plan:
 | The numbers, typed | Shown, not typed: the window has no number boxes yet. The stage manager takes typed numbers (`mark`); VS Code's inspector is where they are typed |
 | A change to clips takes effect at Start Again | Not in DR2: the Director changes no clips yet (DR4) |
 
-**DR3 Pins, part 1: the document and the Director. EDGEdir 0.0.26 with EDGE Director 0.4.0 (2026-11-18). Not run in the game. Its hand test with a stand-in ([Tests](testing.html), "DR3 Pins") has not run; the owner's is Test G.**
+**DR3 Pins, part 1: the document and the Director. EDGEdir 0.0.26 with EDGEdirector 0.4.0 (2026-11-18). Not run in the game. Its hand test with a stand-in ([Tests](testing.html), "DR3 Pins") has not run; the owner's is Test G.**
 
 | Part | Where | What it does |
 |---|---|---|
@@ -178,7 +178,7 @@ How it differs from the design's pins section, and what is left for part 2:
 
 Left out: a rename button for a pin, in either tool; a pin's own second line of text shown anywhere; pins further than 150 m from the origin in the preview (they are listed in the inspector).
 
-**First run in the game, 2026-11-20 (the owner's Test E, round 1, on 0.5.0; [Tests](testing.html)):** EDGE Director started, its window listed the Desk, and a scene of two people played through: workspots written in 2 s, people spawned in 2 s, every jump on time (3 to 9 ms late), the actors on the sides their marks give. So these are no longer unverified: that the window and its mod hear each other over `channel`, the play's steps, and left and right of the marks. From that round, **EDGE Director 0.6.0** (EDGEdir 0.0.29): **Pause** and **Resume** (`pause`, `resume` in `director/play.mjs`; state `paused`, `pausedAt`); an actor holds the last pose of their last clip (`sheet.ends` from `src/cues.ts`; `still` in the player; `deps.freeze`, which in `director/mod.ts` is the game's `SetIndividualTimeDilation` on that one person, **unverified in the game**); the strip's taller lanes, the bar that sizes it, and the playhead kept in sight at the end.
+**First run in the game, 2026-11-20 (the owner's Test E, round 1, on 0.5.0; [Tests](testing.html)):** EDGEdirector started, its window listed the Desk, and a scene of two people played through: workspots written in 2 s, people spawned in 2 s, every jump on time (3 to 9 ms late), the actors on the sides their marks give. So these are no longer unverified: that the window and its mod hear each other over `channel`, the play's steps, and left and right of the marks. From that round, **EDGEdirector 0.6.0** (EDGEdir 0.0.29): **Pause** and **Resume** (`pause`, `resume` in `director/play.mjs`; state `paused`, `pausedAt`); an actor holds the last pose of their last clip (`sheet.ends` from `src/cues.ts`; `still` in the player; `deps.freeze`, which in `director/mod.ts` is the game's `SetIndividualTimeDilation` on that one person, **unverified in the game**); the strip's taller lanes, the bar that sizes it, and the playhead kept in sight at the end.
 
 Unverified until the game, beside the list below: that a page and its mod of one package hear each other over `channel` as EDGEbuilder's do (read from EDGEbuilder's source, not run here); `world.pin` on a spawned person and `game.player.teleport` from this mod; a jump to a clip the actor already plays (Start Again with one clip).
 
@@ -208,14 +208,14 @@ All agreed as recommended on 2026-11-18.
 | # | Question | Agreed |
 |---|---|---|
 | R1 | Is this the shape: one scene file, opened by either tool, with the Director able to work with VS Code closed? | Yes |
-| R2 | The player package becomes EDGE Director (id `edge-director`), one package with a window, rather than a second package beside the player? | Yes: the player was never released, and one package is one thing to install and keep current |
+| R2 | The player package becomes EDGEdirector (id `edge-director`), one package with a window, rather than a second package beside the player? | Yes: the player was never released, and one package is one thing to install and keep current |
 | R3 | The window's parts as listed (Scenes, Transport, strip, Cast, Adjust, Pins, In the game, Status)? | Yes |
 | R4 | While VS Code has unsaved changes to a scene, the Director may play it but not change it? | Yes: it keeps two tools from overwriting each other |
 | R5 | The Director keeps pins in REDnode's pin files and through REDnode's calls, and drops a scene's pins into a pin file of the scene's own? | Yes. This settles N1 to N3 of the design's pins section |
 | R6 | "D5 in the game" is run with the Director's window, after DR1, instead of with the button in VS Code first? | Yes: fewer steps for you, and the test then covers what will be used |
 | R7 | The order: DR1, DR2, DR3, then D6, with DR4 planned after the first three are used? | Yes |
 | R8 | Clip editing in the game (DR4) is wanted, though later? Or is the game side for playing and placing only, with clips always edited in VS Code? | Wanted, later, and small: move, trim, swap an animation |
-| R9 | The name in the game's Mod Manager and launcher is **EDGE Director**, and the docs call the whole tool EDGEdir? | Yes |
+| R9 | The name in the game's Mod Manager and launcher is **EDGEdirector**, and the docs call the whole tool EDGEdir? | Yes |
 | R10 | The zip is the only way a player installs the Director: the extension says when it is missing or too old and opens the download, and copies nothing into the game folder (a developer command aside)? | Yes: the mod manager then knows the files |
 | R11 | On Nexus, is the Director a second file on EDGEdir's page, or a page of its own as REDnode's packs have? | A second file on EDGEdir's page: it is no use without EDGEdir's scenes. EDGEdir has no Nexus page yet |
 | R12 | The Director has its own version and changelog, released in the same run as the extension? | Yes |

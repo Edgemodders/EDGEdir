@@ -1,4 +1,4 @@
-// EDGE Director's stage manager: what the window asks, done with the Desk (floor.ts) and the
+// EDGEdirector's stage manager: what the window asks, done with the Desk (floor.ts) and the
 // player (play.mjs), and the state the window shows. DR1: open, play, go to a moment, stop, the
 // cast. DR2: adjust, each one a change to the scene's file made with EDGEdir's own edits, and
 // shown at once on the people in the game. The game's calls are handed in, so this runs in a unit

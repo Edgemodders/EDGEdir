@@ -1,4 +1,4 @@
-// Play in game (D5d): how EDGEdir reaches its app in the game, EDGE Director, and which one it needs.
+// Play in game (D5d): how EDGEdir reaches its app in the game, EDGEdirector, and which one it needs.
 // The Director is the REDnode package under director/ (edge-director), its own release file: a
 // player installs its zip with their mod manager, and EDGEdir copies nothing into the game's folder
 // (a developer's command aside). EDGEdir writes request.json
@@ -194,7 +194,7 @@ export function installState(need: string, gamePath: string): "noRednode" | "non
  * REDnode apps folder, over the one there. A player installs the release's zip instead. Answers the folder.
  */
 export function install(source: string, gamePath: string): string {
-  if (!playerVersion(source)) throw new Error(`No built EDGE Director is in ${source}: run npm run build in EDGEdir's repo first`);
+  if (!playerVersion(source)) throw new Error(`No built EDGEdirector is in ${source}: run npm run build in EDGEdir's repo first`);
   const to = path.join(appsDir(gamePath), PlayerId);
   fs.mkdirSync(to, { recursive: true });
   // The Director is a handful of files in one folder: its own are replaced, nothing else is touched.

@@ -1,4 +1,4 @@
-// A stand-in for EDGE Director with no game running, for hand tests and rounds by script
+// A stand-in for EDGEdirector with no game running, for hand tests and rounds by script
 // (docs/testing.md). It runs the Director's own steps (play.mjs, stage.ts, floor.ts, inbox.mjs)
 // against a made-up world that prints every call instead of making it, and serves the window's
 // page to a browser on this PC only (127.0.0.1), with a small stand-in for REDnode's `channel`.
@@ -158,4 +158,4 @@ if (port) {
     })
     .listen(port, "127.0.0.1", () => console.log(`The window's page: http://127.0.0.1:${port}/ (this PC only)`));
 }
-console.log(`EDGE Director stand-in ${version}; the Desk is ${deskDir()}; EDGEdir is heard in ${playDir()}. Ctrl+C stops it.`);
+console.log(`EDGEdirector stand-in ${version}; the Desk is ${deskDir()}; EDGEdir is heard in ${playDir()}. Ctrl+C stops it.`);

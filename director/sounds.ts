@@ -1,4 +1,4 @@
-// EDGE Director's sound files (D6b). REDnode plays a file only from the package's own folder or its
+// EDGEdirector's sound files (D6b). REDnode plays a file only from the package's own folder or its
 // data folder, so a scene's sound is copied into the data folder before it is played. No `rednode`
 // in here: the folder is handed in, so the copy runs in a unit test.
 import * as crypto from "node:crypto";

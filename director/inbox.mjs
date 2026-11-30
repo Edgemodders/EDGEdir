@@ -15,7 +15,7 @@ export function put(dir, name, value) {
     fs.writeFileSync(tmp, JSON.stringify(value));
     fs.renameSync(tmp, path.join(dir, name));
   } catch (e) {
-    console.log(`EDGE Director: could not write ${name}: ${e.message}`);
+    console.log(`EDGEdirector: could not write ${name}: ${e.message}`);
   }
 }
 

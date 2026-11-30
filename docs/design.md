@@ -347,7 +347,7 @@ All agreed as recommended on 2026-11-17.
 
 ## Pins: named places from REDnode
 
-**Proposed on 2026-11-18, from the owner's note of the same day. N1 to N3 were agreed that day with [EDGE Director](edge-director.html)'s plan (its R5), and pins are built as its part DR3: the first part is built (the document's side and the Director's, EDGEdir 0.0.26), described under that plan's "What is built", which is the truth where it differs from this section. N4 to N6 were agreed as recommended on 2026-11-18.** The owner's idea: pins are named places a scene's timeline can use, for example to spawn at, to walk to, and to trigger when V is near.
+**Proposed on 2026-11-18, from the owner's note of the same day. N1 to N3 were agreed that day with [EDGEdirector](edge-director.html)'s plan (its R5), and pins are built as its part DR3: the first part is built (the document's side and the Director's, EDGEdir 0.0.26), described under that plan's "What is built", which is the truth where it differs from this section. N4 to N6 were agreed as recommended on 2026-11-18.** The owner's idea: pins are named places a scene's timeline can use, for example to spawn at, to walk to, and to trigger when V is near.
 
 ### What a pin is today
 
@@ -394,7 +394,7 @@ The owner wants to adjust a scene while standing in it. Pins give a first way wi
 | The mark moves in the open scene | EDGEdir, by itself, when the file changes |
 | Play again | **Play in Game** |
 
-The owner asked on 2026-11-18 for more than this: an app of EDGEdir's own in the game, **EDGE Director**, that opens, plays and adjusts a scene there. Its plan is [EDGE Director](edge-director.html); pins are one part of it (DR3).
+The owner asked on 2026-11-18 for more than this: an app of EDGEdir's own in the game, **EDGEdirector**, that opens, plays and adjusts a scene there. Its plan is [EDGEdirector](edge-director.html); pins are one part of it (DR3).
 
 ### In the preview and in the game
 
@@ -414,7 +414,7 @@ The owner asked on 2026-11-18 for more than this: an app of EDGEdir's own in the
 
 ### Questions and the owner's answers
 
-All agreed as recommended on 2026-11-18 (N1 to N3 with EDGE Director's plan, N4 to N6 after).
+All agreed as recommended on 2026-11-18 (N1 to N3 with EDGEdirector's plan, N4 to N6 after).
 
 | # | Question | Agreed |
 |---|---|---|

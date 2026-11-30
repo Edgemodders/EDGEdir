@@ -4,7 +4,7 @@ title: D6 Audio, camera, weather
 
 # <span class="y">D6</span> Audio, camera, weather
 
-**Status: agreed by the owner on 2026-11-18, all seven questions as recommended. D6a Weather is built (EDGEdir 0.0.28, EDGE Director 0.5.0): passed by script in VS Code, not run in the game. D6b Audio is built (EDGEdir 0.0.33, EDGE Director 0.7.0, 2026-11-26): passed by script in VS Code the same day (nobody listened), not run in the game. D6c Camera is not built. See [What is built](#what-is-built).**
+**Status: agreed by the owner on 2026-11-18, all seven questions as recommended. D6a Weather is built (EDGEdir 0.0.28, EDGEdirector 0.5.0): passed by script in VS Code, not run in the game. D6b Audio is built (EDGEdir 0.0.33, EDGEdirector 0.7.0, 2026-11-26): passed by script in VS Code the same day (nobody listened), not run in the game. D6c Camera is not built. See [What is built](#what-is-built).**
 
 D6 is the sixth phase of the [design](design.html). Audio, camera and weather tracks get real clips, show in the preview, and play in the game through the player D5 built. A mod a player installs is D7.
 
@@ -87,7 +87,7 @@ Each part is a document rule, a piece of the editor, a kind of cue, and a step i
 
 ## What is built
 
-**D6a Weather, EDGEdir 0.0.28 with EDGE Director 0.5.0 (2026-11-18). Not run in VS Code or in the game; its hand test ([Tests](testing.html), "D6a Weather") has not run, and the owner's is Test H.**
+**D6a Weather, EDGEdir 0.0.28 with EDGEdirector 0.5.0 (2026-11-18). Not run in VS Code or in the game; its hand test ([Tests](testing.html), "D6a Weather") has not run, and the owner's is Test H.**
 
 | Part | Where | What it does |
 |---|---|---|
@@ -105,12 +105,12 @@ How it differs from the plan:
 | Plan | Built |
 |---|---|
 | "Stays `cues: 1`, with new lists; a player that does not know a list leaves it out" | As planned for `weather`. A player before 0.5.0 refuses a scene with weather and no actors as having nobody to play |
-| EDGE Director 0.2.0 with the weather | The Director's numbers moved on with DR1 to DR3: the weather is in 0.5.0, which also asks for REDnode 0.67.2 |
+| EDGEdirector 0.2.0 with the weather | The Director's numbers moved on with DR1 to DR3: the weather is in 0.5.0, which also asks for REDnode 0.67.2 |
 | A note when two weather clips touch with a blend longer than the first clip | The note is on any clip whose blend is longer than the clip itself |
 
 Unverified until the game: everything in the game, as for all of the Director. That a `WeatherPresets` record's path is taken as REDnode's docs say; what the game does when a second state is set while the first is still blending.
 
-**D6b Audio, EDGEdir 0.0.33 with EDGE Director 0.7.0 (2026-11-26). Not run in VS Code or in the game; its hand test ([Tests](testing.html), "D6b Audio") has not run, and the owner's is Test I.** The page's side was looked at in a plain browser with `tools/page-harness.mjs` and a made-up tone (the file read and measured, its waveform drawn, the inspector, play from a moment), and the player's side against the stand-in.
+**D6b Audio, EDGEdir 0.0.33 with EDGEdirector 0.7.0 (2026-11-26). Not run in VS Code or in the game; its hand test ([Tests](testing.html), "D6b Audio") has not run, and the owner's is Test I.** The page's side was looked at in a plain browser with `tools/page-harness.mjs` and a made-up tone (the file read and measured, its waveform drawn, the inspector, play from a moment), and the player's side against the stand-in.
 
 | Part | Where | What it does |
 |---|---|---|
@@ -133,7 +133,7 @@ How D6b differs from the plan:
 | The category is effects, dialogue or music | The same three, written `sfx`, `dialogue`, `music` as REDnode names them |
 | EDGEdir puts the scene's files beside the request, in `%LOCALAPPDATA%\EDGEdir\play\audio\` | No second copy: the request names each file where it is, in the scene's folder, and the Director copies it from there into its data folder. The Director can then play a scene's sounds with VS Code closed, from the Desk |
 | A game sound "has no length EDGEdir can know" | EDGEwave's list gives a length for a sound that does not loop: the clip gets it when the sound is picked there. It is still the modder's to change |
-| EDGE Director 0.3.0 with sounds | 0.7.0: the Director's numbers moved on with DR1 to DR3 |
+| EDGEdirector 0.3.0 with sounds | 0.7.0: the Director's numbers moved on with DR1 to DR3 |
 | The lane says a game sound is not heard in the preview's play | The clip is hatched and its second line reads "game sound, silent here"; the inspector says it too |
 
 Not built in D6b: the start point as a number in the inspector (drag the start edge), a sound file dropped onto a lane, tidying files no clip uses any more out of the `audio` folder (Undo may want them back), and copying a scene's sounds with it to a project or the Library (D7).

@@ -958,7 +958,7 @@ function drawInspector() {
       const pins = pinsOf(d);
       const askPins = () => vscode.postMessage({ type: "pins", do: "choose" });
       box.append(heading("Pins"));
-      if (!pins) box.append(note("No pins. A pin is a named place in the world, dropped in the game with EDGE Director or REDnode's Pins window. An actor or the scene itself can stand at one."), action("Choose Pins...", "Pick a pin file for this scene: the scene's own, one of yours from the game, or one in the open project", askPins));
+      if (!pins) box.append(note("No pins. A pin is a named place in the world, dropped in the game with EDGEdirector or REDnode's Pins window. An actor or the scene itself can stand at one."), action("Choose Pins...", "Pick a pin file for this scene: the scene's own, one of yours from the game, or one in the open project", askPins));
       else {
         const f = fact("Pins", `${pins.name || "No name"}, ${count(pins.pins.length, "pin")}`, pins.path);
         f.id = "f-pins";
@@ -982,7 +982,7 @@ function drawInspector() {
           const from = frame ? markFrom(frame, p.at) : undefined;
           box.append(fact(p.title, `${from ? `Right ${from.x}, Forward ${from.y}` : p.at.map((n) => Math.round(n * 10) / 10).join(", ")}${who.length ? `  ·  ${who.join(", ")}` : ""}`));
         }
-        if (!frame) box.append(note("The scene plays in front of V, wherever V is, so its pins are not in the preview and no actor can stand at one. Give the scene a place: one of its pins above, or The Scene Is Here in EDGE Director."));
+        if (!frame) box.append(note("The scene plays in front of V, wherever V is, so its pins are not in the preview and no actor can stand at one. Give the scene a place: one of its pins above, or The Scene Is Here in EDGEdirector."));
         box.append(action("Choose Pins...", "Pick another pin file for this scene", askPins), action("Remove Pins", "The scene forgets its pins. Actors and the scene keep their places and follow nothing", () => change((x) => unlinkPins(x))));
       }
     }

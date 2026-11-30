@@ -1,4 +1,4 @@
-// What EDGE Director's window and its Node mod say to each other over REDnode's `channel`. The
+// What EDGEdirector's window and its Node mod say to each other over REDnode's `channel`. The
 // page asks; the mod answers with the whole state each time, so a page that opens late, or again,
 // shows the same as one that was there from the start.
 import type { SceneRow, SceneView } from "./floor";

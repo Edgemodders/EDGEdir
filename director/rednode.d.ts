@@ -1,4 +1,4 @@
-// The parts of REDnode's `rednode` module EDGE Director uses. The REDnode host gives the module
+// The parts of REDnode's `rednode` module EDGEdirector uses. The REDnode host gives the module
 // to the page and to the Node mod, so it is never bundled (esbuild.mjs marks it external).
 declare module "rednode" {
   type Id = { hash: string } | string;

@@ -28,7 +28,7 @@
 #                                               dev PC with the release's zip: it skips what is
 #                                               already done
 #
-# Every run also builds EDGE Director's zip (EDGEdir's app in the game, director/, with its own
+# Every run also builds EDGEdirector's zip (EDGEdir's app in the game, director/, with its own
 # version and changelog; tools/release/director-zip.mjs): a draft zip in the run's artifact, or with
 # "Make a release" the release's own file beside the .vsix. A release stops when
 # director/changelog.md has no section for the Director's version or has lines under Unreleased.
@@ -145,18 +145,18 @@ jobs:
       - name: Nexus zip
         run: node tools/nexus-zip.mjs
 
-      # EDGE Director, EDGEdir's app in the game: its own file, with its own version and changelog
+      # EDGEdirector, EDGEdir's app in the game: its own file, with its own version and changelog
       # (director/). Packaging built it into dist/director. A release needs its changelog released
       # too; any other run makes a draft zip.
-      - name: EDGE Director's zip
+      - name: EDGEdirector's zip
         run: |
           director="$(node -p "require('./director/rednode-app.json').version")"
           if [ "${RELEASE}" = "true" ]; then
             node tools/release/director-zip.mjs
-            echo "DIRECTOR_ZIP=dist/EDGE-Director-${director}.zip" >> "$GITHUB_ENV"
+            echo "DIRECTOR_ZIP=dist/EDGEdirector-${director}.zip" >> "$GITHUB_ENV"
           else
             node tools/release/director-zip.mjs --draft
-            echo "DIRECTOR_ZIP=dist/EDGE-Director-${director}-draft.zip" >> "$GITHUB_ENV"
+            echo "DIRECTOR_ZIP=dist/EDGEdirector-${director}-draft.zip" >> "$GITHUB_ENV"
           fi
 
       - uses: actions/upload-artifact@v7
