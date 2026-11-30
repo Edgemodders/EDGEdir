@@ -67,9 +67,9 @@ What the owner tests by hand, in lettered sections: **Test A**, **Test B** and s
 | [B](#test-b-cast-and-animations) | Actors and animations | VS Code, the game's files | 15 minutes, after the first read of the game | Not run yet |
 | [C](#test-c-preview-transitions-and-sequences) | The 3D preview, transitions, sequences | As B | 10 minutes | Not run yet |
 | [D](#test-d-sets-and-what-the-game-will-not-match) | Sets, what the game will not match, and pins in the editor (its last spot, S15, is best done after Test G) | As B, and an EDGEbuilder scene in the Library | 10 minutes | Not run yet |
-| [E](#test-e-edge-director-in-the-game-play) | EDGEdirector in the game: open and play a scene | The game running, REDnode, EDGEdirector | 30 minutes | Partly run 2026-11-20: E1, E2, E3, E5 pass |
-| [F](#test-f-edge-director-in-the-game-adjust) | EDGEdirector in the game: adjust a scene | As E | 15 minutes | Not run yet |
-| [G](#test-g-edge-director-in-the-game-pins) | EDGEdirector in the game: pins | As E | 10 minutes | Not run yet |
+| [E](#test-e-edgedirector-in-the-game-play) | EDGEdirector in the game: open and play a scene | The game running, REDnode, EDGEdirector | 30 minutes | Partly run 2026-11-20: E1, E2, E3, E5 pass |
+| [F](#test-f-edgedirector-in-the-game-adjust) | EDGEdirector in the game: adjust a scene | As E | 15 minutes | Not run yet |
+| [G](#test-g-edgedirector-in-the-game-pins) | EDGEdirector in the game: pins | As E | 10 minutes | Not run yet |
 | [H](#test-h-weather) | Weather: in the editor, then in the game | As E, with REDnode 0.67.2 or later | 10 minutes | Not run yet |
 | [I](#test-i-sound) | Sound: in the editor, then in the game | As E, with EDGEdirector 0.7.0, and a sound file of your own (a spoken line is best) | 15 minutes | Not run yet |
 | [J](#test-j-the-camera-spike) | The camera spike, before D6c Camera is built: cuts, the lens, V during a shot, the scene tier. Needs none of the tests before it | The game with REDnode 0.70.0 or later, and the spike package copied in | 15 minutes | Not run yet |
@@ -686,7 +686,7 @@ What round 1 found, and what was done:
 
 ## D5 in the game
 
-The in-game test of D5c, D5d and DR1 is the owner's [Test E](#test-e-edge-director-in-the-game-play), and DR2's is [Test F](#test-f-edge-director-in-the-game-adjust), under [The owner's tests](#the-owners-tests). Test E was partly run on 2026-11-20 (E1, E2, E3 and E5 pass); Test F is not run yet.
+The in-game test of D5c, D5d and DR1 is the owner's [Test E](#test-e-edgedirector-in-the-game-play), and DR2's is [Test F](#test-f-edgedirector-in-the-game-adjust), under [The owner's tests](#the-owners-tests). Test E was partly run on 2026-11-20 (E1, E2, E3 and E5 pass); Test F is not run yet.
 
 ## DR1 The Director's window
 

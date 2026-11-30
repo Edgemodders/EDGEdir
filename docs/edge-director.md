@@ -77,7 +77,7 @@ How REDnode does it (its `packs/`, `tools/release/pack-zip.mjs` and Release work
 | Source | `packs/<pack>/` in REDnode's repo | `director/` in this repo (today's `player/`, renamed) |
 | Version | The pack's own, in `pack.json` | Its own, in `director/rednode-app.json`. Not EDGEdir's |
 | Changelog | The pack's own `changelog.md`; a release stops when something is left under Unreleased | `director/changelog.md`, with the same check |
-| The file | `<Pack-Name>-<version>.zip`, laid out like the game folder | `EDGEdirector-<version>.zip`: `red4ext/plugins/REDnode/apps/edge-director/`, with the licence. Installed with Vortex or EDGEdeck, or extracted into the game folder |
+| The file | `<Pack-Name>-<version>.zip`, laid out like the game folder | `EDGEdirector-<version>.zip`: `red4ext/plugins/REDnode/apps/edgedirector/`, with the licence. Installed with Vortex or EDGEdeck, or extracted into the game folder |
 | Where | Attached to each REDnode release on GitHub, and its own Nexus page | Attached to each EDGEdir release on GitHub beside the `.vsix`. On Nexus: question R11 |
 | Needs | The REDnode named in `pack.json` and in the app's `requires` | The same: the app's `requires` names REDnode, Codeware and REDbridge, so the Mod Manager says when one is too old |
 
@@ -93,7 +93,7 @@ How REDnode does it (its `packs/`, `tools/release/pack-zip.mjs` and Release work
 
 | Thing | Change |
 |---|---|
-| The package | `player/` becomes `director/`: id `edge-director`, name **EDGEdirector**, with `entry`, `main` and `service`, its own version and changelog. EDGEdir Player 0.1.0 was never released or run in the game, so nothing is left behind (question R2) |
+| The package | `player/` becomes `director/`: id `edgedirector`, name **EDGEdirector**, with `entry`, `main` and `service`, its own version and changelog. EDGEdir Player 0.1.0 was never released or run in the game, so nothing is left behind (question R2) |
 | The build | A second bundle: the page and the mod, with EDGEdir's pure code in them, zipped as its own release file. The `.vsix` no longer carries the package, and the question that offers to copy it goes (D5d's steps 3 and 4 change) |
 | `player/play.mjs` | Stays the steps of a play. New: start from a moment, loop, move a person while playing |
 | A mod a player installs (D7) | Needs a player with no window. D7's plan decides whether that is the Director's own mod part or a small package of its own, built from the same `play.mjs` |
@@ -105,7 +105,7 @@ How REDnode does it (its `packs/`, `tools/release/pack-zip.mjs` and Release work
 
 | Part | Where | What it does |
 |---|---|---|
-| The package | `director/` (was `player/`): `rednode-app.json` (id `edge-director`, a resizable window 620 by 760 at the right, off until switched on), `changelog.md` | One REDnode package with a window, a Node mod and a service |
+| The package | `director/` (was `player/`): `rednode-app.json` (id `edgedirector`, a resizable window 620 by 760 at the right, off until switched on), `changelog.md` | One REDnode package with a window, a Node mod and a service |
 | The steps of a play | `director/play.mjs` | As D5c built them. New: a play from a moment (`from`), `seek` (the cast kept, each actor jumps to that moment's clip and the cues run on), the loop, `cast()` |
 | The Desk in the game | `director/floor.ts` | The Desk's scenes; a scene read with EDGEdir's own code (`src/doc.ts`, `src/seq.ts`, `src/cues.ts`, `src/set.ts`) as a strip, its notes, and what a play is given. Where sets are comes from `roots.json`, which EDGEdir writes into the play folder; with none, the Library alone |
 | The stage manager | `director/stage.ts` | What the window asks: open, play, seek, loop, stop, choose (a pin on the actor), Go There (V 1.8 m in front of the actor, facing them). The whole state after each. A request from VS Code plays the editor's sheet and opens the scene's file beside it |
@@ -208,7 +208,7 @@ All agreed as recommended on 2026-11-18.
 | # | Question | Agreed |
 |---|---|---|
 | R1 | Is this the shape: one scene file, opened by either tool, with the Director able to work with VS Code closed? | Yes |
-| R2 | The player package becomes EDGEdirector (id `edge-director`), one package with a window, rather than a second package beside the player? | Yes: the player was never released, and one package is one thing to install and keep current |
+| R2 | The player package becomes EDGEdirector (id `edgedirector`), one package with a window, rather than a second package beside the player? | Yes: the player was never released, and one package is one thing to install and keep current |
 | R3 | The window's parts as listed (Scenes, Transport, strip, Cast, Adjust, Pins, In the game, Status)? | Yes |
 | R4 | While VS Code has unsaved changes to a scene, the Director may play it but not change it? | Yes: it keeps two tools from overwriting each other |
 | R5 | The Director keeps pins in REDnode's pin files and through REDnode's calls, and drops a scene's pins into a pin file of the scene's own? | Yes. This settles N1 to N3 of the design's pins section |

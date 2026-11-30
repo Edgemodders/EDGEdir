@@ -1,5 +1,5 @@
 // Play in game (D5d): how EDGEdir reaches its app in the game, EDGEdirector, and which one it needs.
-// The Director is the REDnode package under director/ (edge-director), its own release file: a
+// The Director is the REDnode package under director/ (edgedirector), its own release file: a
 // player installs its zip with their mod manager, and EDGEdir copies nothing into the game's folder
 // (a developer's command aside). EDGEdir writes request.json
 // into %LOCALAPPDATA%\EDGEdir\play; the player writes state.json and alive.json beside it. The
@@ -15,7 +15,7 @@ import type { SceneDoc } from "./doc";
 import { fromOf, setOf } from "./set";
 import { soundPath } from "./soundFiles";
 
-export const PlayerId = "edge-director";
+export const PlayerId = "edgedirector";
 
 /** The Director this EDGEdir was built with: an older one in the game is asked to be updated. */
 export const DirectorVersion: string = manifest.version;

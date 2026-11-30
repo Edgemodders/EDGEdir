@@ -6,8 +6,8 @@
 //
 // Output: dist/EDGEdirector-<version>.zip, laid out like the game folder, so Vortex, EDGEdeck or a
 // player extracting it by hand puts it in the same place:
-//   red4ext/plugins/REDnode/apps/edge-director/    the app, off until the player switches it on
-//   red4ext/plugins/REDnode/apps/edge-director/LICENSE.txt
+//   red4ext/plugins/REDnode/apps/edgedirector/    the app, off until the player switches it on
+//   red4ext/plugins/REDnode/apps/edgedirector/LICENSE.txt
 //
 // The Director has its own version (director/rednode-app.json) and its own changelog
 // (director/changelog.md): a release needs a section for that version and nothing left under

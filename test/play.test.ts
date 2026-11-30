@@ -165,7 +165,7 @@ test("EDGEdir reaches the player through a folder, and copies the player into th
     fs.mkdirSync(path.join(gamePath, "red4ext", "plugins", "REDnode"), { recursive: true });
     assert.equal(installState(shipped, gamePath), "none");
     const to = install(source, gamePath);
-    assert.equal(to, path.join(gamePath, "red4ext", "plugins", "REDnode", "apps", "edge-director"));
+    assert.equal(to, path.join(gamePath, "red4ext", "plugins", "REDnode", "apps", "edgedirector"));
     assert.deepEqual(fs.readdirSync(to).sort(), fs.readdirSync(source).filter((f) => fs.statSync(path.join(source, f)).isFile()).sort());
     assert.equal(installState(shipped, gamePath), "ready");
     // An older one in the game is offered a replacement.

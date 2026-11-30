@@ -8,7 +8,7 @@ Kept as EDGEdir's own changelog is: a line under **Unreleased** with each change
 
 **Changed**
 
-- The app's name is **EDGEdirector**, one word like the other EDGE tools (it was "EDGE Director"). Its folder in the game, `edge-director`, is the same, so a copy already there is replaced in place.
+- The app's name is **EDGEdirector**, one word like the other EDGE tools (it was "EDGE Director"). Its id and its folder in the game are `edgedirector` (they were `edge-director`): remove an old `edge-director` folder from REDnode's apps, then switch EDGEdirector on and allow its permissions once more.
 
 **New**
 
