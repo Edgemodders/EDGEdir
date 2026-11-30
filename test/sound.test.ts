@@ -189,8 +189,9 @@ function fakeAudio() {
     calls,
     audio: {
       play: async (file: string, o: { start: number; end: number; volume: number; fadeIn: number; category: string }) => {
-        calls.push(`play ${path.basename(file)} ${o.start}-${o.end} v${o.volume} in${o.fadeIn} ${o.category}`);
-        return { stop: async (so?: { fadeOut?: number }) => void calls.push(`stop ${path.basename(file)} ${so?.fadeOut ?? 0}`) };
+        // The files are Windows paths (REDnode's data folder): Windows' rules, so the test passes on CI's Linux runner too.
+        calls.push(`play ${path.win32.basename(file)} ${o.start}-${o.end} v${o.volume} in${o.fadeIn} ${o.category}`);
+        return { stop: async (so?: { fadeOut?: number }) => void calls.push(`stop ${path.win32.basename(file)} ${so?.fadeOut ?? 0}`) };
       },
       event: async (name: string) => {
         calls.push(`event ${name}`);
@@ -217,7 +218,7 @@ const sounds: CueSheet = {
 test("the player plays each sound at its cue and stops it at the clip's end; a missing file is said", async () => {
   const { calls, audio } = fakeAudio();
   const fetched: string[] = [];
-  const player = new Player({ world, audio, soundFile: async (from: string) => (fetched.push(from), `data\\${path.basename(from)}`), player: async () => null, leadMs: 5 });
+  const player = new Player({ world, audio, soundFile: async (from: string) => (fetched.push(from), `data\\${path.win32.basename(from)}`), player: async () => null, leadMs: 5 });
   const st = await player.play({ id: "p1", sheet: sounds, sounds: { "audio/line.wav": "C:\\scene\\audio\\line.wav" } });
   // A scene with sounds alone needs no V and nobody: it plays.
   assert.equal(st.state, "playing");
