@@ -355,7 +355,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
         install(source, gamePath);
         void vscode.window.showInformationMessage(`EDGEdir: the development EDGEdirector is in ${to}. ${SwitchOn}`);
       } catch (e) {
-        fail("Copy the Development Director", e);
+        fail("Copy the Development EDGEdirector", e);
       }
     }),
   );

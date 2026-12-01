@@ -85,7 +85,7 @@ How REDnode does it (its `packs/`, `tools/release/pack-zip.mjs` and Release work
 |---|---|
 | The extension and the Director | The extension knows which Director version it needs. When the one in the game is missing or older, EDGEdir says so and opens the release's page. It no longer copies anything into the game folder by itself (question R10) |
 | Why not copy | A file EDGEdir copies into the game folder is not known to the player's mod manager: EDGEdeck and Vortex would not list it, update it or remove it. The copy has also never run |
-| For development | A command **Copy the Development Director into the Game** stays for F5 runs, off the release path |
+| For development | A command **Copy the Development EDGEdirector into the Game** stays for F5 runs, off the release path |
 | The release gate | The Director's in-game tests and spot tests gate its zip, as the hand tests gate the `.vsix`. One release run makes both |
 | The build | `npm run build` makes the Director's bundle; `tools/release/director-zip.mjs` makes the zip; the Check workflow builds it on every push |
 
@@ -113,7 +113,7 @@ How REDnode does it (its `packs/`, `tools/release/pack-zip.mjs` and Release work
 | The window | `director/index.html`, `director/page/main.ts`, `director/protocol.ts` | REDnode's kit window with Scenes, the transport, the strip with a ruler to drag the playhead on, Cast, In the game, and the line. It asks over `channel` and draws the state the mod answers with |
 | The build | `esbuild.mjs` | `dist/director` (`mod.mjs`, `app.js`, with `rednode` left outside) and `dist/director-standin.mjs` |
 | The release file | `tools/release/director-zip.mjs`, the Release workflow | `dist/EDGEdirector-<version>.zip`, laid out like the game folder, on each EDGEdir release beside the `.vsix`. A release stops when `director/changelog.md` has no section for the version or has lines under Unreleased; other runs make a draft zip |
-| In the extension | `src/play.ts`, `src/extension.ts` | `DirectorVersion` (the manifest's, built in). EDGEdir copies nothing into the game's folder: when the Director is missing or older it says so and offers **Open the Download**. The developer's command **Copy the Development Director into the Game** copies `dist/director`. The `.vsix` no longer carries the package |
+| In the extension | `src/play.ts`, `src/extension.ts` | `DirectorVersion` (the manifest's, built in). EDGEdir copies nothing into the game's folder: when the Director is missing or older it says so and offers **Open the Download**. The developer's command **Copy the Development EDGEdirector into the Game** copies `dist/director`. The `.vsix` no longer carries the package |
 | The stand-in | `director/standin.ts` (`node dist/director-standin.mjs`) | The Director's own code against a made-up world that prints each call, the play folder, and the window's page for a browser on 127.0.0.1 only (requests from another site's page are refused by their Origin). It replaces `tools/player-standin.mjs` |
 
 Left out of DR1, against the plan:

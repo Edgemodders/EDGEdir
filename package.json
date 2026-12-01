@@ -269,7 +269,7 @@
       },
       {
         "command": "edgedir.copyDevDirector",
-        "title": "Copy the Development Director into the Game",
+        "title": "Copy the Development EDGEdirector into the Game",
         "category": "EDGEdir (developer)"
       },
       {
