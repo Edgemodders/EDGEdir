@@ -11,7 +11,7 @@ import { readEntity, rigName, sameRig } from "../src/core/entity";
 import type { TweakRecords } from "../src/core/types";
 import { addTrack, EditError, formatDoc, newDoc, parseDoc, playerTrack, setActor, setTrack } from "../src/doc";
 
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-cast-"));
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-cast-"));
 const record = (p: string | null, flats: Record<string, unknown>) => ({ id: "0x1", path: p, type: "gamedataCharacter_Record", flats }) as TweakRecords["items"][number];
 
 test("a record becomes a cast entry only when it is a person who can be spawned", () => {

@@ -8,13 +8,13 @@ import { VIEWS } from "../src/views";
 const manifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
 
 test("the activity bar container has an icon", () => {
-  const container = manifest.contributes.viewsContainers.activitybar.find((c: { id: string }) => c.id === "edgedir");
-  assert.ok(container, "no edgedir container");
+  const container = manifest.contributes.viewsContainers.activitybar.find((c: { id: string }) => c.id === "edgedirector");
+  assert.ok(container, "no edgedirector container");
   assert.ok(fs.existsSync(container.icon), `missing ${container.icon}`);
 });
 
 test("the registered views are the declared ones", () => {
-  const declared = manifest.contributes.views.edgedir.map((v: { id: string }) => v.id);
+  const declared = manifest.contributes.views.edgedirector.map((v: { id: string }) => v.id);
   assert.deepEqual(declared, [...VIEWS]);
 });
 

@@ -1,7 +1,7 @@
 // The scene editor's page: the lanes, the transport and the inspector. Every change is made with
 // src/doc.ts's pure edits and posted back as a whole new document, which the host writes into the
 // .edgedir text, so VS Code's undo and redo cover it. The canvas setup, the ruler and the way of
-// working are EDGEwave's (webview/editor.ts at f39a787), copied; the lanes are EDGEdir's own:
+// working are EDGEwave's (webview/editor.ts at f39a787), copied; the lanes are EDGEdirector's own:
 // many clips a track, edge trim, snap, zoom.
 import {
   EditError,
@@ -109,10 +109,10 @@ function keepView() {
 // The 3D preview above the timeline (D3). It follows the document, the playhead and the selection.
 const preview = mountPreview($("stage"), $("previewNote"), send);
 $("frame").addEventListener("click", () => preview.frame());
-(window as unknown as { edgedirPreview: unknown }).edgedirPreview = preview;
+(window as unknown as { edgedirectorPreview: unknown }).edgedirectorPreview = preview;
 // The scene's sound files (D6b): their waveforms on the lanes, and heard when the preview plays.
 const sound = mountSound();
-(window as unknown as { edgedirSound: unknown }).edgedirSound = sound;
+(window as unknown as { edgedirectorSound: unknown }).edgedirectorSound = sound;
 
 // ---- messages from the host ----------------------------------------------------------------------
 

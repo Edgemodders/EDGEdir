@@ -4,7 +4,7 @@ title: D3 Preview
 
 # <span class="y">D3</span> Preview
 
-**Status: agreed by the owner on 2026-11-16 (all four questions as recommended) and built the same day (EDGEdir 0.0.9; now 0.0.11).** Its hand test passed a round by script in VS Code on 2026-11-16, 17 of 17 ([Tests](testing.html), "D3 Preview"); the four fixes from that round's notes passed a second round on 0.0.10. What is built, and what differs from the plan, is at the end.
+**Status: agreed by the owner on 2026-11-16 (all four questions as recommended) and built the same day (EDGEdirector 0.0.9; now 0.0.11).** Its hand test passed a round by script in VS Code on 2026-11-16, 17 of 17 ([Tests](testing.html), "D3 Preview"); the four fixes from that round's notes passed a second round on 0.0.10. What is built, and what differs from the plan, is at the end.
 
 D3 is the third phase of the [design](design.html). It fills the empty area above the timeline with a 3D view: each actor's body, playing the clip under the playhead. It needs the game's files and REDbridge 0.14.0, not the game running. Nothing in D3 plays in the game (D5).
 
@@ -32,7 +32,7 @@ Run on 2026-11-16 against game 2.5 with a build of REDbridge's main (the code of
 | Where | The viewport above the timeline in the scene editor, with the splitter D1 built. three.js is bundled into the page (it grows from about 90 KB to about 700 KB) |
 | Bodies | The actor's entity in its appearance, in one plain grey material, as REDcode's animation view shows them. "Any: the game picks" shows the entity's first appearance |
 | V | The game's base body for V's rig, without a head, with a line saying it stands in for your V |
-| What is loaded | Each body and each animation is exported once through REDbridge into EDGEdir's folder on the PC (`%LOCALAPPDATA%\EDGEdir\cache\preview`), and loaded from there. The page can read that folder, the extension's own `dist` and `media`, and nothing else |
+| What is loaded | Each body and each animation is exported once through REDbridge into EDGEdirector's folder on the PC (`%LOCALAPPDATA%\EDGEdirector\cache\preview`), and loaded from there. The page can read that folder, the extension's own `dist` and `media`, and nothing else |
 | The pose under the playhead | For each actor track: the clip under the playhead, at `in + (time - start) × speed`, wrapped over `in` to `out` for its loops |
 | In a gap | The last clip goes on looping, as the game does: there a clip loops until the next jump (REDnode's finding). Before the first clip the body stands in its rest pose |
 | Root motion | Off: clips play in place, as the game will play them (REDnode found root motion is not applied there). So the design's "root motion paths" are left out of D3 |
@@ -95,7 +95,7 @@ Written out in [Tests](testing.html) when D3 is built. It needs the game install
 
 | Part | Where | What it does |
 |---|---|---|
-| D3.1 Exports | `src/core/preview.ts` | `PreviewStore`: a body (`{ appearance, meshMaterials: false }`) or one animation (`{ animations: [name], rootMotion: false }`) exported once through `project.export` into `%LOCALAPPDATA%\EDGEdir\cache\preview\<game>\<hash>.glb`, with what the bridge left out kept beside it. One export at a time, through a work folder that is emptied after. V is the base body of V's rig (`baseBodyFor`). A made animation's own file is copied into `preview\made` |
+| D3.1 Exports | `src/core/preview.ts` | `PreviewStore`: a body (`{ appearance, meshMaterials: false }`) or one animation (`{ animations: [name], rootMotion: false }`) exported once through `project.export` into `%LOCALAPPDATA%\EDGEdirector\cache\preview\<game>\<hash>.glb`, with what the bridge left out kept beside it. One export at a time, through a work folder that is emptied after. V is the base body of V's rig (`baseBodyFor`). A made animation's own file is copied into `preview\made` |
 | D3.2 Viewport | `webview/preview.ts`, `media/editor.css` | three.js 0.170 in the page (the page's script is 617 KB minified): a grid of metre squares, the scene's origin as a yellow ring, orbit, pan and zoom, **Frame**. It draws only when something changed |
 | D3.3 Bodies | the same | Each actor track with an actor, not muted, gets its own copy of its body, in one grey material, on its mark, with a ring at its feet (cyan for the selected track). The page asks the host for a file by a key (`want`), and the host answers with an address in the preview's folder (`got`) |
 | D3.4 Poses | `src/pose.ts` | `poseAt(track, time)`: the clip, the moment in it, whether it is in a gap, and a clip passed over. `clipsNear` names the clips that start within 3 s, which are loaded ahead |

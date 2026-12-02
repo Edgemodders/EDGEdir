@@ -1,4 +1,4 @@
-// EDGEdir's extension API (D2.8): a search of its animation index for the other EDGE tools, so
+// EDGEdirector's extension API (D2.8): a search of its animation index for the other EDGE tools, so
 // they do not build their own (EDGEfab #7). It reads only; nothing here changes a scene or a file.
 // The shape follows the other tools': an integer `apiVersion`, the tool's `version`, members added
 // within a version, a breaking change raises `apiVersion`. docs/api.md.
@@ -46,7 +46,7 @@ export interface EntitySet {
   priority: number;
 }
 
-export interface EDGEdirApi {
+export interface EDGEdirectorApi {
   readonly apiVersion: 1;
   readonly version: string;
   /**
@@ -54,7 +54,7 @@ export interface EDGEdirApi {
    * are listed, the animations inside them not (yet, or the REDbridge is too old). "clips": complete.
    */
   indexState(): { level: "none" | "sets" | "clips"; game?: string; sets: number; clips: number; building: boolean };
-  /** Finds the game and reads what is not read yet, with EDGEdir's own progress notes. Resolves when the file list is there; the animations go on in the background (`onDidChangeIndex`). */
+  /** Finds the game and reads what is not read yet, with EDGEdirector's own progress notes. Resolves when the file list is there; the animations go on in the background (`onDidChangeIndex`). */
   buildIndex(): Promise<void>;
   /** The index, or the made animations, changed. */
   readonly onDidChangeIndex: vscode.Event<void>;
@@ -63,7 +63,7 @@ export interface EDGEdirApi {
   entityAnimSets(path: string, appearance?: string): Promise<{ rig: string; sets: EntitySet[]; components: { name: string; rig: string; sets: EntitySet[] }[] }>;
 }
 
-export function makeApi(version: string, game: Game): EDGEdirApi {
+export function makeApi(version: string, game: Game): EDGEdirectorApi {
   return {
     apiVersion: 1,
     version,

@@ -1,9 +1,9 @@
 // Writes one sample made animation into the EDGE Library, in the shape EDGEfab will store them in
-// (EDGEfab #7), so EDGEdir's hand test can be run before EDGEfab makes a real one. It has the item's
-// facts and no clip file: EDGEdir lists it and puts it on a lane, and says its file is missing.
+// (EDGEfab #7), so EDGEdirector's hand test can be run before EDGEfab makes a real one. It has the item's
+// facts and no clip file: EDGEdirector lists it and puts it on a lane, and says its file is missing.
 //
-//   node tools/made-anim-sample.mjs            writes <Library>\EDGEdir test\Sample wave.anim.asset
-//   node tools/made-anim-sample.mjs --remove   takes the EDGEdir test folder away again
+//   node tools/made-anim-sample.mjs            writes <Library>\EDGEdirector test\Sample wave.anim.asset
+//   node tools/made-anim-sample.mjs --remove   takes the EDGEdirector test folder away again
 //
 // The Library's root is read from %APPDATA%\EDGE\library.json. Nothing else in the Library is touched.
 import * as fs from "node:fs";
@@ -21,7 +21,7 @@ if (!root || !fs.existsSync(root)) {
   console.error(`No EDGE Library was found (${config}). Set one up in EDGEfab or EDGEbuilder first.`);
   process.exit(1);
 }
-const folder = path.join(root, "EDGEdir test");
+const folder = path.join(root, "EDGEdirector test");
 if (process.argv.includes("--remove")) {
   fs.rmSync(folder, { recursive: true, force: true });
   console.log(`Removed ${folder}`);
@@ -30,7 +30,7 @@ if (process.argv.includes("--remove")) {
   fs.mkdirSync(item, { recursive: true });
   const asset = {
     format: 1,
-    id: "edgedirsample0001",
+    id: "edgedirectorsample0001",
     name: "Sample wave",
     kind: "anim",
     main: "source/raw/sample/anims/Sample wave/Sample wave.glb",

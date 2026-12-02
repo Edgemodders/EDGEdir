@@ -1,8 +1,8 @@
-// Play in game (D5d): how EDGEdir reaches its app in the game, EDGEdirector, and which one it needs.
+// Play in game (D5d): how the extension reaches EDGEdirector's app in the game, and which one it needs.
 // The Director is the REDnode package under director/ (edgedirector), its own release file: a
-// player installs its zip with their mod manager, and EDGEdir copies nothing into the game's folder
-// (a developer's command aside). EDGEdir writes request.json
-// into %LOCALAPPDATA%\EDGEdir\play; the player writes state.json and alive.json beside it. The
+// player installs its zip with their mod manager, and EDGEdirector copies nothing into the game's folder
+// (a developer's command aside). EDGEdirector writes request.json
+// into %LOCALAPPDATA%\EDGEdirector\play; the player writes state.json and alive.json beside it. The
 // folder is in the player's own Windows profile, so only their own programs can write it, and no
 // port is opened. No VS Code in here. docs/d5-play-in-game.md, "How VS Code reaches the player".
 import * as crypto from "node:crypto";
@@ -17,16 +17,16 @@ import { soundPath } from "./soundFiles";
 
 export const PlayerId = "edgedirector";
 
-/** The Director this EDGEdir was built with: an older one in the game is asked to be updated. */
+/** The Director this EDGEdirector was built with: an older one in the game is asked to be updated. */
 export const DirectorVersion: string = manifest.version;
 
-/** Where the Director's zip is: each EDGEdir release on GitHub has it beside the extension. */
-export const DirectorDownload = "https://github.com/Edgemodders/EDGEdir/releases/latest";
+/** Where the Director's zip is: each EDGEdirector release on GitHub has it beside the extension. */
+export const DirectorDownload = "https://github.com/Edgemodders/EDGEdirector/releases/latest";
 
-/** The folder EDGEdir and its player share: `%LOCALAPPDATA%\EDGEdir\play`. */
+/** The folder the extension and the game app share: `%LOCALAPPDATA%\EDGEdirector\play`. */
 export function playDir(): string {
   const local = process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local");
-  return path.join(local, "EDGEdir", "play");
+  return path.join(local, "EDGEdirector", "play");
 }
 
 /** What the player says of a play (player/play.mjs). */
@@ -179,7 +179,7 @@ export function older(a: string, b: string): boolean {
 }
 
 /**
- * How the Director in the game's folder stands to the version EDGEdir needs (`need`):
+ * How the Director in the game's folder stands to the version EDGEdirector needs (`need`):
  * `noRednode` (REDnode is not in the game), `none`, `older`, or `ready` (the same or newer).
  */
 export function installState(need: string, gamePath: string): "noRednode" | "none" | "older" | "ready" {
@@ -194,7 +194,7 @@ export function installState(need: string, gamePath: string): "noRednode" | "non
  * REDnode apps folder, over the one there. A player installs the release's zip instead. Answers the folder.
  */
 export function install(source: string, gamePath: string): string {
-  if (!playerVersion(source)) throw new Error(`No built EDGEdirector is in ${source}: run npm run build in EDGEdir's repo first`);
+  if (!playerVersion(source)) throw new Error(`No built game app is in ${source}: run npm run build in EDGEdirector's repo first`);
   const to = path.join(appsDir(gamePath), PlayerId);
   fs.mkdirSync(to, { recursive: true });
   // The Director is a handful of files in one folder: its own are replaced, nothing else is touched.

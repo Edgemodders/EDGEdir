@@ -1,4 +1,4 @@
-// The folder EDGEdir reaches the Director through: %LOCALAPPDATA%\EDGEdir\play. EDGEdir writes
+// The folder the extension reaches the Director through: %LOCALAPPDATA%\EDGEdirector\play. The extension writes
 // request.json; the player writes state.json (what the play is doing) and alive.json (that it
 // runs, every two seconds). The folder is in the player's own Windows profile, so only their own
 // programs can write it, and no port is opened. No `rednode` import in here.
@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-export const playDir = () => path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"), "EDGEdir", "play");
+export const playDir = () => path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"), "EDGEdirector", "play");
 
 /** Writes a file whole: a reader never sees half of it. */
 export function put(dir, name, value) {

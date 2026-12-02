@@ -1,8 +1,8 @@
 {
-  "name": "edgedir",
-  "displayName": "EDGEdir: Cyberpunk 2077 Animation Director",
+  "name": "edgedirector",
+  "displayName": "EDGEdirector: Cyberpunk 2077 Animation Director",
   "description": "A director's tool for the video game Cyberpunk 2077: design and stitch animations and acting sequences for the game's characters, and play them in the running game. A game modding tool.",
-  "version": "0.0.36",
+  "version": "0.0.37",
   "publisher": "edgemodders",
   "preview": true,
   "pricing": "Free",
@@ -14,11 +14,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Edgemodders/EDGEdir"
+    "url": "https://github.com/Edgemodders/EDGEdirector"
   },
-  "homepage": "https://edgemodders.github.io/EDGEdir/",
+  "homepage": "https://edgemodders.github.io/EDGEdirector/",
   "bugs": {
-    "url": "https://github.com/Edgemodders/EDGEdir/issues"
+    "url": "https://github.com/Edgemodders/EDGEdirector/issues"
   },
   "engines": {
     "vscode": "^1.90.0",
@@ -35,7 +35,7 @@
     "workspot",
     "npc",
     "director",
-    "edgedir"
+    "edgedirector"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [],
@@ -43,81 +43,81 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "edgedir",
-          "title": "EDGEdir",
+          "id": "edgedirector",
+          "title": "EDGEdirector",
           "icon": "images/activity.svg"
         }
       ]
     },
     "views": {
-      "edgedir": [
+      "edgedirector": [
         {
-          "id": "edgedir.desk",
+          "id": "edgedirector.desk",
           "name": "Desk"
         },
         {
-          "id": "edgedir.sets",
+          "id": "edgedirector.sets",
           "name": "Sets"
         },
         {
-          "id": "edgedir.library",
+          "id": "edgedirector.library",
           "name": "Library"
         },
         {
-          "id": "edgedir.animations",
+          "id": "edgedirector.animations",
           "name": "Animations"
         }
       ]
     },
     "viewsWelcome": [
       {
-        "view": "edgedir.desk",
-        "contents": "Scenes you are working on wait here until they go into a project or the Library.\n[New Scene](command:edgedir.newScene)\n[About EDGEdir](https://edgemodders.github.io/EDGEdir/)"
+        "view": "edgedirector.desk",
+        "contents": "Scenes you are working on wait here until they go into a project or the Library.\n[New Scene](command:edgedirector.newScene)\n[About EDGEdirector](https://edgemodders.github.io/EDGEdirector/)"
       },
       {
-        "view": "edgedir.sets",
-        "when": "edgedir.sets == noRoot",
-        "contents": "A set is the stage a scene plays on: an EDGEbuilder scene with its props and people. Sets are listed from the EDGE Library and the open REDcode project. Neither was found on this PC.\n[About sets](https://edgemodders.github.io/EDGEdir/design.html#sets-the-stage-from-edgebuilder)"
+        "view": "edgedirector.sets",
+        "when": "edgedirector.sets == noRoot",
+        "contents": "A set is the stage a scene plays on: an EDGEbuilder scene with its props and people. Sets are listed from the EDGE Library and the open REDcode project. Neither was found on this PC.\n[About sets](https://edgemodders.github.io/EDGEdirector/design.html#sets-the-stage-from-edgebuilder)"
       },
       {
-        "view": "edgedir.sets",
-        "when": "edgedir.sets != noRoot",
-        "contents": "A set is the stage a scene plays on: an EDGEbuilder scene with its props and people. No EDGEbuilder scene (.scene.json) was found in the EDGE Library or the open REDcode project.\n[Look Again](command:edgedir.refreshSets)\n[About sets](https://edgemodders.github.io/EDGEdir/design.html#sets-the-stage-from-edgebuilder)"
+        "view": "edgedirector.sets",
+        "when": "edgedirector.sets != noRoot",
+        "contents": "A set is the stage a scene plays on: an EDGEbuilder scene with its props and people. No EDGEbuilder scene (.scene.json) was found in the EDGE Library or the open REDcode project.\n[Look Again](command:edgedirector.refreshSets)\n[About sets](https://edgemodders.github.io/EDGEdirector/design.html#sets-the-stage-from-edgebuilder)"
       },
       {
-        "view": "edgedir.library",
+        "view": "edgedirector.library",
         "contents": "Scenes and sequences you keep for good will wait here, in the EDGE Library: one folder of your own that every EDGE tool shares. Not built yet.\n[About the EDGE Library](https://edgemodders.ai/wiki/library.html)"
       },
       {
-        "view": "edgedir.animations",
-        "when": "edgedir.state == starting",
-        "contents": "The game's animations are listed here, to put on a character's track. EDGEdir reads them from your game through REDbridge and keeps the list on this PC.\n[Read the Game](command:edgedir.readGame)"
+        "view": "edgedirector.animations",
+        "when": "edgedirector.state == starting",
+        "contents": "The game's animations are listed here, to put on a character's track. EDGEdirector reads them from your game through REDbridge and keeps the list on this PC.\n[Read the Game](command:edgedirector.readGame)"
       },
       {
-        "view": "edgedir.animations",
-        "when": "edgedir.state == loading",
+        "view": "edgedirector.animations",
+        "when": "edgedirector.state == loading",
         "contents": "Reading the game..."
       },
       {
-        "view": "edgedir.animations",
-        "when": "edgedir.state == noGame",
-        "contents": "No Cyberpunk 2077 folder was found.\n[Set the Game Folder](command:workbench.action.openSettings?%22edgedir.gamePath%22)\n[Try Again](command:edgedir.readGame)"
+        "view": "edgedirector.animations",
+        "when": "edgedirector.state == noGame",
+        "contents": "No Cyberpunk 2077 folder was found.\n[Set the Game Folder](command:workbench.action.openSettings?%22edgedirector.gamePath%22)\n[Try Again](command:edgedirector.readGame)"
       },
       {
-        "view": "edgedir.animations",
-        "when": "edgedir.state == noBridge",
-        "contents": "REDbridge was not found. EDGEdir reads the game's files through it. It comes with REDcode, or set where it is.\n[Set REDbridge's Path](command:workbench.action.openSettings?%22edgedir.bridgePath%22)\n[Try Again](command:edgedir.readGame)"
+        "view": "edgedirector.animations",
+        "when": "edgedirector.state == noBridge",
+        "contents": "REDbridge was not found. EDGEdirector reads the game's files through it. It comes with REDcode, or set where it is.\n[Set REDbridge's Path](command:workbench.action.openSettings?%22edgedirector.bridgePath%22)\n[Try Again](command:edgedirector.readGame)"
       },
       {
-        "view": "edgedir.animations",
-        "when": "edgedir.state == failed",
-        "contents": "The game could not be read.\n[Show Log](command:edgedir.showLog)\n[Try Again](command:edgedir.readGame)"
+        "view": "edgedirector.animations",
+        "when": "edgedirector.state == failed",
+        "contents": "The game could not be read.\n[Show Log](command:edgedirector.showLog)\n[Try Again](command:edgedirector.readGame)"
       }
     ],
     "customEditors": [
       {
-        "viewType": "edgedir.scene",
-        "displayName": "EDGEdir Scene Editor",
+        "viewType": "edgedirector.scene",
+        "displayName": "EDGEdirector Scene Editor",
         "selector": [
           {
             "filenamePattern": "*.edgedir"
@@ -140,361 +140,361 @@
     ],
     "commands": [
       {
-        "command": "edgedir.newScene",
+        "command": "edgedirector.newScene",
         "title": "New Scene",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(add)"
       },
       {
-        "command": "edgedir.newSequence",
+        "command": "edgedirector.newSequence",
         "title": "New Sequence",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(list-ordered)"
       },
       {
-        "command": "edgedir.addSequenceToTrack",
+        "command": "edgedirector.addSequenceToTrack",
         "title": "Add to Track",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(add)"
       },
       {
-        "command": "edgedir.refreshDesk",
+        "command": "edgedirector.refreshDesk",
         "title": "Refresh the Desk",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(refresh)"
       },
       {
-        "command": "edgedir.openScene",
+        "command": "edgedirector.openScene",
         "title": "Open Scene",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.renameScene",
+        "command": "edgedirector.renameScene",
         "title": "Rename...",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.deleteScene",
+        "command": "edgedirector.deleteScene",
         "title": "Delete",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.revealScene",
+        "command": "edgedirector.revealScene",
         "title": "Reveal in File Explorer",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.forgetRecent",
+        "command": "edgedirector.forgetRecent",
         "title": "Remove from Recent",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.readGame",
+        "command": "edgedirector.readGame",
         "title": "Read the Game",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(refresh)"
       },
       {
-        "command": "edgedir.readGameAgain",
+        "command": "edgedirector.readGameAgain",
         "title": "Read the Game Again",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(refresh)"
       },
       {
-        "command": "edgedir.showLog",
+        "command": "edgedirector.showLog",
         "title": "Show Log",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.searchAnimations",
+        "command": "edgedirector.searchAnimations",
         "title": "Search Animations...",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(search)"
       },
       {
-        "command": "edgedir.clearAnimationSearch",
+        "command": "edgedirector.clearAnimationSearch",
         "title": "Clear the Search",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(clear-all)"
       },
       {
-        "command": "edgedir.copyAnimPath",
+        "command": "edgedirector.copyAnimPath",
         "title": "Copy Path",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.addToTrack",
+        "command": "edgedirector.addToTrack",
         "title": "Add to Track",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(add)"
       },
       {
-        "command": "edgedir.copyAnimName",
+        "command": "edgedirector.copyAnimName",
         "title": "Copy Animation Name",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.animFitsOn",
+        "command": "edgedirector.animFitsOn",
         "title": "Only What Fits the Selected Actor",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(person)"
       },
       {
-        "command": "edgedir.animFitsOff",
+        "command": "edgedirector.animFitsOff",
         "title": "Only What Fits the Selected Actor (On)",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(person-add)"
       },
       {
-        "command": "edgedir.animCarriedOn",
+        "command": "edgedirector.animCarriedOn",
         "title": "Only the Selected Actor's Own Files",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.animCarriedOff",
+        "command": "edgedirector.animCarriedOff",
         "title": "✓ Only the Selected Actor's Own Files",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       },
       {
-        "command": "edgedir.refreshAnimations",
+        "command": "edgedirector.refreshAnimations",
         "title": "Refresh",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(refresh)"
       },
       {
-        "command": "edgedir.newSceneOnSet",
+        "command": "edgedirector.newSceneOnSet",
         "title": "New Scene on This Set",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(add)"
       },
       {
-        "command": "edgedir.copyDevDirector",
-        "title": "Copy the Development EDGEdirector into the Game",
-        "category": "EDGEdir (developer)"
+        "command": "edgedirector.copyDevDirector",
+        "title": "Copy the Development Game App into the Game",
+        "category": "EDGEdirector (developer)"
       },
       {
-        "command": "edgedir.refreshSets",
+        "command": "edgedirector.refreshSets",
         "title": "Refresh Sets",
-        "category": "EDGEdir",
+        "category": "EDGEdirector",
         "icon": "$(refresh)"
       },
       {
-        "command": "edgedir.revealSet",
+        "command": "edgedirector.revealSet",
         "title": "Reveal in File Explorer",
-        "category": "EDGEdir"
+        "category": "EDGEdirector"
       }
     ],
     "menus": {
       "view/title": [
         {
-          "command": "edgedir.newScene",
-          "when": "view == edgedir.desk",
+          "command": "edgedirector.newScene",
+          "when": "view == edgedirector.desk",
           "group": "navigation@1"
         },
         {
-          "command": "edgedir.newSequence",
-          "when": "view == edgedir.desk",
+          "command": "edgedirector.newSequence",
+          "when": "view == edgedirector.desk",
           "group": "navigation@2"
         },
         {
-          "command": "edgedir.refreshDesk",
-          "when": "view == edgedir.desk",
+          "command": "edgedirector.refreshDesk",
+          "when": "view == edgedirector.desk",
           "group": "navigation@3"
         },
         {
-          "command": "edgedir.searchAnimations",
-          "when": "view == edgedir.animations && edgedir.state == ready",
+          "command": "edgedirector.searchAnimations",
+          "when": "view == edgedirector.animations && edgedirector.state == ready",
           "group": "navigation@1"
         },
         {
-          "command": "edgedir.clearAnimationSearch",
-          "when": "view == edgedir.animations && edgedir.animSearch",
+          "command": "edgedirector.clearAnimationSearch",
+          "when": "view == edgedirector.animations && edgedirector.animSearch",
           "group": "navigation@2"
         },
         {
-          "command": "edgedir.readGameAgain",
-          "when": "view == edgedir.animations && edgedir.state != loading",
+          "command": "edgedirector.readGameAgain",
+          "when": "view == edgedirector.animations && edgedirector.state != loading",
           "group": "overflow@1"
         },
         {
-          "command": "edgedir.showLog",
-          "when": "view == edgedir.animations",
+          "command": "edgedirector.showLog",
+          "when": "view == edgedirector.animations",
           "group": "overflow@2"
         },
         {
-          "command": "edgedir.animFitsOn",
-          "when": "view == edgedir.animations && edgedir.state == ready && !edgedir.animFits",
+          "command": "edgedirector.animFitsOn",
+          "when": "view == edgedirector.animations && edgedirector.state == ready && !edgedirector.animFits",
           "group": "navigation@3"
         },
         {
-          "command": "edgedir.animFitsOff",
-          "when": "view == edgedir.animations && edgedir.state == ready && edgedir.animFits",
+          "command": "edgedirector.animFitsOff",
+          "when": "view == edgedirector.animations && edgedirector.state == ready && edgedirector.animFits",
           "group": "navigation@3"
         },
         {
-          "command": "edgedir.animCarriedOn",
-          "when": "view == edgedir.animations && edgedir.state == ready && !edgedir.animCarried",
+          "command": "edgedirector.animCarriedOn",
+          "when": "view == edgedirector.animations && edgedirector.state == ready && !edgedirector.animCarried",
           "group": "filter@1"
         },
         {
-          "command": "edgedir.animCarriedOff",
-          "when": "view == edgedir.animations && edgedir.state == ready && edgedir.animCarried",
+          "command": "edgedirector.animCarriedOff",
+          "when": "view == edgedirector.animations && edgedirector.state == ready && edgedirector.animCarried",
           "group": "filter@1"
         },
         {
-          "command": "edgedir.refreshAnimations",
-          "when": "view == edgedir.animations",
+          "command": "edgedirector.refreshAnimations",
+          "when": "view == edgedirector.animations",
           "group": "navigation@4"
         },
         {
-          "command": "edgedir.readGame",
-          "when": "view == edgedir.animations && edgedir.state != ready && edgedir.state != loading",
+          "command": "edgedirector.readGame",
+          "when": "view == edgedirector.animations && edgedirector.state != ready && edgedirector.state != loading",
           "group": "overflow@0"
         },
         {
-          "command": "edgedir.refreshSets",
-          "when": "view == edgedir.sets",
+          "command": "edgedirector.refreshSets",
+          "when": "view == edgedirector.sets",
           "group": "navigation@1"
         }
       ],
       "view/item/context": [
         {
-          "command": "edgedir.addSequenceToTrack",
-          "when": "view == edgedir.desk && viewItem == deskSequence",
+          "command": "edgedirector.addSequenceToTrack",
+          "when": "view == edgedirector.desk && viewItem == deskSequence",
           "group": "inline"
         },
         {
-          "command": "edgedir.addSequenceToTrack",
-          "when": "view == edgedir.desk && viewItem == deskSequence",
+          "command": "edgedirector.addSequenceToTrack",
+          "when": "view == edgedirector.desk && viewItem == deskSequence",
           "group": "0@1"
         },
         {
-          "command": "edgedir.renameScene",
-          "when": "view == edgedir.desk && viewItem =~ /^desk(Scene|Sequence)$/",
+          "command": "edgedirector.renameScene",
+          "when": "view == edgedirector.desk && viewItem =~ /^desk(Scene|Sequence)$/",
           "group": "1@1"
         },
         {
-          "command": "edgedir.revealScene",
-          "when": "view == edgedir.desk && viewItem =~ /(Scene|Sequence)$/",
+          "command": "edgedirector.revealScene",
+          "when": "view == edgedirector.desk && viewItem =~ /(Scene|Sequence)$/",
           "group": "1@2"
         },
         {
-          "command": "edgedir.deleteScene",
-          "when": "view == edgedir.desk && viewItem =~ /^desk(Scene|Sequence)$/",
+          "command": "edgedirector.deleteScene",
+          "when": "view == edgedirector.desk && viewItem =~ /^desk(Scene|Sequence)$/",
           "group": "2@1"
         },
         {
-          "command": "edgedir.forgetRecent",
-          "when": "view == edgedir.desk && viewItem == recentScene",
+          "command": "edgedirector.forgetRecent",
+          "when": "view == edgedirector.desk && viewItem == recentScene",
           "group": "2@1"
         },
         {
-          "command": "edgedir.copyAnimPath",
-          "when": "view == edgedir.animations && (viewItem == animSet || viewItem == animClip)",
+          "command": "edgedirector.copyAnimPath",
+          "when": "view == edgedirector.animations && (viewItem == animSet || viewItem == animClip)",
           "group": "copy@2"
         },
         {
-          "command": "edgedir.addToTrack",
-          "when": "view == edgedir.animations && viewItem == animClip",
+          "command": "edgedirector.addToTrack",
+          "when": "view == edgedirector.animations && viewItem == animClip",
           "group": "inline"
         },
         {
-          "command": "edgedir.addToTrack",
-          "when": "view == edgedir.animations && viewItem == animClip",
+          "command": "edgedirector.addToTrack",
+          "when": "view == edgedirector.animations && viewItem == animClip",
           "group": "add@1"
         },
         {
-          "command": "edgedir.copyAnimName",
-          "when": "view == edgedir.animations && viewItem == animClip",
+          "command": "edgedirector.copyAnimName",
+          "when": "view == edgedirector.animations && viewItem == animClip",
           "group": "copy@1"
         },
         {
-          "command": "edgedir.newSceneOnSet",
-          "when": "view == edgedir.sets && viewItem == set",
+          "command": "edgedirector.newSceneOnSet",
+          "when": "view == edgedirector.sets && viewItem == set",
           "group": "inline"
         },
         {
-          "command": "edgedir.newSceneOnSet",
-          "when": "view == edgedir.sets && viewItem == set",
+          "command": "edgedirector.newSceneOnSet",
+          "when": "view == edgedirector.sets && viewItem == set",
           "group": "0@1"
         },
         {
-          "command": "edgedir.revealSet",
-          "when": "view == edgedir.sets && viewItem =~ /^set(Broken)?$/",
+          "command": "edgedirector.revealSet",
+          "when": "view == edgedirector.sets && viewItem =~ /^set(Broken)?$/",
           "group": "1@1"
         }
       ],
       "commandPalette": [
         {
-          "command": "edgedir.openScene",
+          "command": "edgedirector.openScene",
           "when": "false"
         },
         {
-          "command": "edgedir.renameScene",
+          "command": "edgedirector.renameScene",
           "when": "false"
         },
         {
-          "command": "edgedir.deleteScene",
+          "command": "edgedirector.deleteScene",
           "when": "false"
         },
         {
-          "command": "edgedir.revealScene",
+          "command": "edgedirector.revealScene",
           "when": "false"
         },
         {
-          "command": "edgedir.forgetRecent",
+          "command": "edgedirector.forgetRecent",
           "when": "false"
         },
         {
-          "command": "edgedir.copyAnimPath",
+          "command": "edgedirector.copyAnimPath",
           "when": "false"
         },
         {
-          "command": "edgedir.clearAnimationSearch",
-          "when": "edgedir.animSearch"
+          "command": "edgedirector.clearAnimationSearch",
+          "when": "edgedirector.animSearch"
         },
         {
-          "command": "edgedir.addToTrack",
+          "command": "edgedirector.addToTrack",
           "when": "false"
         },
         {
-          "command": "edgedir.copyAnimName",
+          "command": "edgedirector.copyAnimName",
           "when": "false"
         },
         {
-          "command": "edgedir.animFitsOff",
+          "command": "edgedirector.animFitsOff",
           "when": "false"
         },
         {
-          "command": "edgedir.animCarriedOff",
+          "command": "edgedirector.animCarriedOff",
           "when": "false"
         },
         {
-          "command": "edgedir.addSequenceToTrack",
+          "command": "edgedirector.addSequenceToTrack",
           "when": "false"
         },
         {
-          "command": "edgedir.revealSet",
+          "command": "edgedirector.revealSet",
           "when": "false"
         }
       ]
     },
     "configuration": {
-      "title": "EDGEdir",
+      "title": "EDGEdirector",
       "properties": {
-        "edgedir.gamePath": {
+        "edgedirector.gamePath": {
           "type": "string",
           "default": "",
-          "markdownDescription": "The Cyberpunk 2077 folder. Leave empty to use REDcode's or EDGEdeck's, or to let EDGEdir look for the game.",
+          "markdownDescription": "The Cyberpunk 2077 folder. Leave empty to use REDcode's or EDGEdeck's, or to let EDGEdirector look for the game.",
           "scope": "machine"
         },
-        "edgedir.bridgePath": {
+        "edgedirector.bridgePath": {
           "type": "string",
           "default": "",
-          "markdownDescription": "`REDbridge.exe`, or its folder. Leave empty to use REDcode's. EDGEdir reads the game's characters and animations through REDbridge.",
+          "markdownDescription": "`REDbridge.exe`, or its folder. Leave empty to use REDcode's. EDGEdirector reads the game's characters and animations through REDbridge.",
           "scope": "machine"
         },
-        "edgedir.dotnetRoot": {
+        "edgedirector.dotnetRoot": {
           "type": "string",
           "default": "",
           "markdownDescription": "The folder of a .NET runtime installed for one user, for REDbridge. Leave empty to use REDcode's setting or the system's .NET.",

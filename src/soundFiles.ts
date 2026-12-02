@@ -12,7 +12,7 @@ const hashOf = (file: string) => crypto.createHash("sha1").update(fs.readFileSyn
 /** A file's name made safe to keep: Windows' forbidden characters out, the ending in small letters. */
 function cleanName(source: string): { stem: string; ending: string } {
   const ending = path.extname(source).slice(1).toLowerCase();
-  if (!(SoundEndings as readonly string[]).includes(ending)) throw new Error(`EDGEdir takes ${SoundEndings.map((e) => e.toUpperCase()).join(", ")} sound files: ${path.basename(source)} is none of them`);
+  if (!(SoundEndings as readonly string[]).includes(ending)) throw new Error(`EDGEdirector takes ${SoundEndings.map((e) => e.toUpperCase()).join(", ")} sound files: ${path.basename(source)} is none of them`);
   // eslint-disable-next-line no-control-regex
   const stem = path.basename(source, path.extname(source)).replace(/[<>:"/\\|?*\x00-\x1f]/g, " ").replace(/\s+/g, " ").trim().replace(/[. ]+$/, "").slice(0, 80) || "sound";
   return { stem, ending };

@@ -63,9 +63,9 @@ export function parseSeq(text: string): SeqDoc {
     throw new Error(`Not valid JSON: ${(e as Error).message}`);
   }
   const seq = d as Partial<SeqDoc> | null;
-  if (!seq || typeof seq !== "object" || Array.isArray(seq) || typeof seq.edgeseq !== "number") throw new Error('Not an EDGEdir sequence ("edgeseq": 1 is missing)');
-  if (seq.edgeseq > 1) throw new Error(`This sequence was made by a newer EDGEdir (document version ${seq.edgeseq}; this one reads 1). Update EDGEdir to open it`);
-  if (seq.edgeseq !== 1) throw new Error(`Not an EDGEdir sequence ("edgeseq": ${seq.edgeseq} is not a version)`);
+  if (!seq || typeof seq !== "object" || Array.isArray(seq) || typeof seq.edgeseq !== "number") throw new Error('Not an EDGEdirector sequence ("edgeseq": 1 is missing)');
+  if (seq.edgeseq > 1) throw new Error(`This sequence was made by a newer EDGEdirector (document version ${seq.edgeseq}; this one reads 1). Update EDGEdirector to open it`);
+  if (seq.edgeseq !== 1) throw new Error(`Not an EDGEdirector sequence ("edgeseq": ${seq.edgeseq} is not a version)`);
   if (!Array.isArray(seq.clips)) throw new Error("The sequence's clips are missing");
   if (typeof seq.name !== "string") seq.name = "";
   if (typeof seq.rig !== "string") seq.rig = "";

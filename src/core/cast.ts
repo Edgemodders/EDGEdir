@@ -87,7 +87,7 @@ export class Cast {
   /** The game the list was read from, as `gameKey` names it; empty when none is loaded. */
   game = "";
 
-  /** `dir` is EDGEdir's cache folder on the PC. */
+  /** `dir` is EDGEdirector's cache folder on the PC. */
   constructor(readonly dir: string) {}
 
   private fileFor(game: string): string {

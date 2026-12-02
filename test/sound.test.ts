@@ -16,7 +16,7 @@ import { soundsFor } from "../src/play";
 import { addEventClip, addSoundClip, gainAt, setSound, soundCues, soundFiles, soundLabel, soundOf } from "../src/sound";
 import { keepSound, soundPath } from "../src/soundFiles";
 
-const scratch = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-sound-"));
+const scratch = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-sound-"));
 const until = async (what: () => boolean, ms = 2000) => {
   const end = Date.now() + ms;
   while (!what() && Date.now() < end) await new Promise((r) => setTimeout(r, 5));

@@ -4,7 +4,7 @@
 //   node tools/release/director-zip.mjs            for a release: the changelog must be released too
 //   node tools/release/director-zip.mjs --draft    without the changelog checks, for a test build
 //
-// Output: dist/EDGEdirector-<version>.zip, laid out like the game folder, so Vortex, EDGEdeck or a
+// Output: dist/EDGEdirector-app-<version>.zip, laid out like the game folder, so Vortex, EDGEdeck or a
 // player extracting it by hand puts it in the same place:
 //   red4ext/plugins/REDnode/apps/edgedirector/    the app, off until the player switches it on
 //   red4ext/plugins/REDnode/apps/edgedirector/LICENSE.txt
@@ -38,7 +38,7 @@ if (!draft) {
 
 const stage = path.join(root, "dist", "director-stage");
 const to = path.join(stage, "red4ext", "plugins", "REDnode", "apps", manifest.id);
-const zip = path.join(root, "dist", `EDGEdirector-${manifest.version}${draft ? "-draft" : ""}.zip`);
+const zip = path.join(root, "dist", `EDGEdirector-app-${manifest.version}${draft ? "-draft" : ""}.zip`);
 fs.rmSync(stage, { recursive: true, force: true });
 fs.rmSync(zip, { force: true });
 fs.mkdirSync(to, { recursive: true });

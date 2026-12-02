@@ -2,10 +2,10 @@
 # Every markdown page in docs/ renders with the HUD layout in _layouts/default.html.
 # Built and deployed by .github/workflows/pages.yml.
 
-title: EDGEdir
+title: EDGEdirector
 url: https://edgemodders.github.io
-baseurl: /EDGEdir
-repo: https://github.com/Edgemodders/EDGEdir
+baseurl: /EDGEdirector
+repo: https://github.com/Edgemodders/EDGEdirector
 
 markdown: kramdown
 kramdown:
@@ -36,8 +36,8 @@ nav:
     url: /d5-play-in-game.html
   - title: D6 Audio, camera, weather
     url: /d6-audio-camera-weather.html
-  - title: EDGEdirector
-    url: /edge-director.html
+  - title: The game app
+    url: /game-app.html
   - title: Extension API
     url: /api.html
   - title: Tests

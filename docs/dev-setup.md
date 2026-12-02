@@ -4,7 +4,7 @@ title: Dev setup
 
 # Dev setup
 
-EDGEdir follows the EDGE platform's shared setup: [REDnode's dev setup](https://edgemodders.github.io/REDnode/dev-setup.html) installs Git, Node and VS Code, and sets the per-repository Git identity. This page lists what EDGEdir adds. Whenever a tool is installed or the setup changes, update this page in the same change, with exact versions and commands.
+EDGEdirector follows the EDGE platform's shared setup: [REDnode's dev setup](https://edgemodders.github.io/REDnode/dev-setup.html) installs Git, Node and VS Code, and sets the per-repository Git identity. This page lists what EDGEdirector adds. Whenever a tool is installed or the setup changes, update this page in the same change, with exact versions and commands.
 
 | Tool | Version | Why |
 |---|---|---|
@@ -12,35 +12,35 @@ EDGEdir follows the EDGE platform's shared setup: [REDnode's dev setup](https://
 | VS Code | 1.90 or later | Runs it |
 | Python | 3.13.9 tested | `tools/brand/badges.py` (the README badges) |
 | Chrome or Edge | Any recent | `tools/brand/render.ps1` renders the banner, social image, Nexus picture and icon headless |
-| Cyberpunk 2077 | 2.5 | The game whose characters EDGEdir directs |
+| Cyberpunk 2077 | 2.5 | The game whose characters EDGEdirector directs |
 
 ## Build
 
 ```powershell
-git clone https://github.com/Edgemodders/EDGEdir.git
-cd EDGEdir
+git clone https://github.com/Edgemodders/EDGEdirector.git
+cd EDGEdirector
 npm install
 npm run typecheck
 npm run build       # bundles src/ to dist/extension.js
 npm test            # unit tests (test/*.test.ts)
 ```
 
-Press **F5** with the repository open in VS Code to run the extension in an Extension Development Host: **Run EDGEdir** in `.vscode/launch.json` builds first. The **Check** workflow typechecks, builds and tests every push to `main`.
+Press **F5** with the repository open in VS Code to run the extension in an Extension Development Host: **Run EDGEdirector** in `.vscode/launch.json` builds first. The **Check** workflow typechecks, builds and tests every push to `main`.
 
 ## Package and release
 
 ```powershell
-npm run package     # edgedir-<version>.vsix in the repo root (git-ignored)
-npm run nexus-zip   # dist/EDGEdir-<version>-nexus.zip from that .vsix
+npm run package     # edgedirector-<version>.vsix in the repo root (git-ignored)
+npm run nexus-zip   # dist/EDGEdirector-<version>-nexus.zip from that .vsix
 ```
 
 Releases are made by the **Release** workflow on GitHub (Actions > Release > Run workflow), never from a terminal, and only after every hand test of the release has passed ([Tests](testing.html)). Before a release run:
 
 1. Rename **Unreleased** in `CHANGELOG.md` to `## <version> (<date>)` and start a new empty one.
 2. Update README.md's status line (`**Status: <version> released on <date>** ...`) and the `status` entry in `tools/brand/badges.py`, then `python -I tools/brand/badges.py docs/assets/brand/badges`, and the README's `<img alt>` for the badge.
-3. For Nexus: the page must exist (there is none yet) and be in `nexus/nexus.json` ([nexus/README.md](https://github.com/Edgemodders/EDGEdir/blob/main/nexus/README.md)). The Nexus tool comes from EDGErepo, checked out beside this repo (`../EDGErepo`) for `npm run nexus:pull` and `nexus:status`; the workflow clones it at the tag `v1`.
+3. For Nexus: the page must exist (there is none yet) and be in `nexus/nexus.json` ([nexus/README.md](https://github.com/Edgemodders/EDGEdirector/blob/main/nexus/README.md)). The Nexus tool comes from EDGErepo, checked out beside this repo (`../EDGErepo`) for `npm run nexus:pull` and `nexus:status`; the workflow clones it at the tag `v1`.
 
-The workflow needs the Edgemodders organisation secrets `VSCE_PAT` (Marketplace), `OVSX_PAT` (Open VSX) and `NEXUS_KEY` (Nexus). If they are limited to selected repositories, EDGEdir must be added to them. **Verify publish tokens** (Actions) checks the two store tokens without publishing.
+The workflow needs the Edgemodders organisation secrets `VSCE_PAT` (Marketplace), `OVSX_PAT` (Open VSX) and `NEXUS_KEY` (Nexus). If they are limited to selected repositories, EDGEdirector must be added to them. **Verify publish tokens** (Actions) checks the two store tokens without publishing.
 
 ## Brand
 

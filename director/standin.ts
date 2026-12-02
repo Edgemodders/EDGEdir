@@ -2,12 +2,12 @@
 // (docs/testing.md). It runs the Director's own steps (play.mjs, stage.ts, floor.ts, inbox.mjs)
 // against a made-up world that prints every call instead of making it, and serves the window's
 // page to a browser on this PC only (127.0.0.1), with a small stand-in for REDnode's `channel`.
-//   node dist/director-standin.mjs                 plays whatever EDGEdir or the page sends
+//   node dist/director-standin.mjs                 plays whatever EDGEdirector or the page sends
 //   node dist/director-standin.mjs --fail spawn    the named call fails (write, spawn, use, jump, load)
 //   node dist/director-standin.mjs --write-ms 3000 the first workspot takes that long to write
 //   node dist/director-standin.mjs --port 4173     the page's port (0 for no page)
 //   node dist/director-standin.mjs --kit <file>    REDnode's UI kit (its packages/ui/src/rednode-ui.js), so the page looks as in the game
-// It uses %LOCALAPPDATA%\EDGEdir\play and the Desk, as the real one does: set LOCALAPPDATA to try it apart.
+// It uses %LOCALAPPDATA%\EDGEdirector\play and the Desk, as the real one does: set LOCALAPPDATA to try it apart.
 import * as fs from "node:fs";
 import * as http from "node:http";
 import * as path from "node:path";
@@ -158,4 +158,4 @@ if (port) {
     })
     .listen(port, "127.0.0.1", () => console.log(`The window's page: http://127.0.0.1:${port}/ (this PC only)`));
 }
-console.log(`EDGEdirector stand-in ${version}; the Desk is ${deskDir()}; EDGEdir is heard in ${playDir()}. Ctrl+C stops it.`);
+console.log(`EDGEdirector stand-in ${version}; the Desk is ${deskDir()}; VS Code is heard in ${playDir()}. Ctrl+C stops it.`);

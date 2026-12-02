@@ -4,7 +4,7 @@ title: D2 Cast and clips
 
 # <span class="y">D2</span> Cast and clips
 
-**Status: plan agreed with the owner on 2026-11-16. Every step is built (EDGEdir 0.0.8). Its three hand tests passed a round run by script on 2026-11-16, and the fixes from their notes passed a second ([part 1](testing.html#d2-cast-part-1), [part 2](testing.html#d2-clips-part-2), [part 3](testing.html#d2-made-animations-part-3)). Part 2 needs REDbridge 0.14.0, released on 2026-11-16.**
+**Status: plan agreed with the owner on 2026-11-16. Every step is built (EDGEdirector 0.0.8). Its three hand tests passed a round run by script on 2026-11-16, and the fixes from their notes passed a second ([part 1](testing.html#d2-cast-part-1), [part 2](testing.html#d2-clips-part-2), [part 3](testing.html#d2-made-animations-part-3)). Part 2 needs REDbridge 0.14.0, released on 2026-11-16.**
 
 D2 is the second phase of the [design](design.html). It brings real things onto the timeline: an actor on each actor track, picked from the game's characters with V among them, and the game's animations as clips with their true lengths. It still shows no 3D picture (D3) and plays nothing in the game (D5).
 
@@ -21,7 +21,7 @@ A named NPC has two real game clips in a row on its track. The track's actor is 
 | EDGEfab | A made animation as an `anim` item (EDGEfab #7) | Agreed, not built. D2.7 is built against its agreed shape with a hand-made item, and tried for real when EDGEfab stores one |
 | REDnode | Nothing in D2. V in the game is a request for D5 (below) | |
 
-REDcode is not required. As EDGEquest does, EDGEdir uses REDcode's bridge and game folder when REDcode is active, and otherwise starts REDbridge itself (the settings `edgedir.bridgePath` and `edgedir.gamePath`, then REDcode's settings, then a search). With no bridge at all the timeline still works, and the Animations view and the actor picker say what is missing.
+REDcode is not required. As EDGEquest does, EDGEdirector uses REDcode's bridge and game folder when REDcode is active, and otherwise starts REDbridge itself (the settings `edgedirector.bridgePath` and `edgedirector.gamePath`, then REDcode's settings, then a search). With no bridge at all the timeline still works, and the Animations view and the actor picker say what is missing.
 
 ## The actor
 
@@ -43,7 +43,7 @@ An actor track gets an `actor` field. D1 keeps unknown fields, so D1 scenes open
 
 The names in the example are examples; the picker reads the real ones.
 
-**The list** is made as EDGEbuilder's is: every `Character` record with an entity and a readable name (6,591 on game 2.5, by EDGEbuilder's test), kept in EDGEdir's storage on the PC per game version, never committed. The picker is a search box over it, with V at the top.
+**The list** is made as EDGEbuilder's is: every `Character` record with an entity and a readable name (6,591 on game 2.5, by EDGEbuilder's test), kept in EDGEdirector's storage on the PC per game version, never committed. The picker is a search box over it, with V at the top.
 
 **The rig** is read from the actor's entity: its `entAnimatedComponent`'s `rig`. The body's is the component named `root` (found on the real game, below).
 
@@ -110,7 +110,7 @@ Dragging a clip's edge on an `anim` clip trims `in` or `out` and stops at the an
 | Sets | Every `.anims` file in the game (14,016 on 2.5), by path | `archive.list`, paged (a search returns at most 5,000) | D2.4, with 0.13.0 |
 | Clips | Each set's animations: name, frames, rate, seconds, type, root motion, and the set's rig | `anims.info` | D2.5, with REDbridge's next release |
 
-It is built once per game version with a progress note, kept in EDGEdir's storage on the PC, and never committed. How long the clip level takes for 14,016 files is **unverified**; if it is long, it is built in the background, sets opened by the modder first.
+It is built once per game version with a progress note, kept in EDGEdirector's storage on the PC, and never committed. How long the clip level takes for 14,016 files is **unverified**; if it is long, it is built in the background, sets opened by the modder first.
 
 **The Animations view** shows three groups: **Game** (by folder, then set, then clip), **Library** and **Project** (EDGEfab's `anim` items, D2.7). A search box finds clips by name. A **Fits the selected actor** switch keeps only the selected track's rig. A clip shows its length. Double-click or **Add to Track** puts it on the selected actor track at the playhead; dragging it onto a lane does the same at the drop point. Whether a drag from a tree view reaches the editor's page is **unverified** in VS Code; D2.6 checks it first, and Add to Track is the way that always works.
 
@@ -118,15 +118,15 @@ It is built once per game version with a progress note, kept in EDGEdir's storag
 
 ## The extension API
 
-EDGEdir owes EDGEfab a search of the index (EDGEfab #7). `activate()` returns it, in the shape the other tools use: an integer `apiVersion`, the tool's `version`, new members added within a version.
+EDGEdirector owes EDGEfab a search of the index (EDGEfab #7). `activate()` returns it, in the shape the other tools use: an integer `apiVersion`, the tool's `version`, new members added within a version.
 
 ```ts
-interface EDGEdirApi {
+interface EDGEdirectorApi {
   readonly apiVersion: 1;
   readonly version: string;
   /** "none": never built. "sets": file names only. "clips": complete. */
   indexState(): { level: "none" | "sets" | "clips"; game?: string; clips: number; building: boolean };
-  /** Builds or finishes the index, with EDGEdir's own progress note. */
+  /** Builds or finishes the index, with EDGEdirector's own progress note. */
   buildIndex(): Promise<void>;
   readonly onDidChangeIndex: vscode.Event<void>;
   searchAnimations(q: {
@@ -155,12 +155,12 @@ It reads only; nothing in it changes a scene. This shape goes to EDGEfab #7 for 
 
 ## What is built
 
-EDGEdir 0.0.4, 2026-11-16: D2.1 to D2.4, and the actor's part of the document.
+EDGEdirector 0.0.4, 2026-11-16: D2.1 to D2.4, and the actor's part of the document.
 
 | Part | Where |
 |---|---|
 | REDbridge's client, its types and the game finder, copied unchanged from REDcode with a note of the commit | `src/core/bridgeClient.ts`, `types.ts`, `gameFinder.ts` |
-| Where the game and the bridge are (adapted from EDGEquest's) | `src/core/config.ts`; the settings `edgedir.gamePath`, `edgedir.bridgePath`, `edgedir.dotnetRoot` |
+| Where the game and the bridge are (adapted from EDGEquest's) | `src/core/config.ts`; the settings `edgedirector.gamePath`, `edgedirector.bridgePath`, `edgedirector.dotnetRoot` |
 | The cast: the character list, V's two entries, search, the file on the PC | `src/core/cast.ts` |
 | An entity's body rig, appearances and animation sets | `src/core/entity.ts` |
 | The set level of the index, by folder, with search | `src/core/animSets.ts` |
@@ -170,7 +170,7 @@ EDGEdir 0.0.4, 2026-11-16: D2.1 to D2.4, and the actor's part of the document.
 | The actor in the document (`setActor`, one V) and on the page (lane head, inspector, **Choose Actor**) | `src/doc.ts`, `webview/editor.ts`, `src/editor.ts` |
 | Unit tests, with made-up records and files | `test/cast.test.ts` (5 tests) |
 
-What is read from the game is kept in `%LOCALAPPDATA%\EDGEdir\cache` (`cast\<game>.json`, `anims\<game>.sets.json`), filed under the game's archive and file counts, so a patch reads it again. The first read is the modder's click on **Read the Game**; later sessions read it without asking.
+What is read from the game is kept in `%LOCALAPPDATA%\EDGEdirector\cache` (`cast\<game>.json`, `anims\<game>.sets.json`), filed under the game's archive and file counts, so a patch reads it again. The first read is the modder's click on **Read the Game**; later sessions read it without asking.
 
 ### Found on the real game (2.5, REDbridge 0.13.0, 2026-11-16)
 
@@ -189,7 +189,7 @@ The core was run against the game from a script, outside VS Code.
 
 Not checked yet: anything in VS Code (the picker, the view, the progress note, the settings). The page's new lane head and inspector lines were type checked, not looked at. All of it is in the hand test.
 
-### D2.5 and D2.6 (EDGEdir 0.0.5, 2026-11-16)
+### D2.5 and D2.6 (EDGEdirector 0.0.5, 2026-11-16)
 
 | Part | Where |
 |---|---|
@@ -221,7 +221,7 @@ What differs from the plan:
 
 Not checked yet: anything in VS Code. It is in the hand test.
 
-### D2.7 and D2.8 (EDGEdir 0.0.6, 2026-11-16)
+### D2.7 and D2.8 (EDGEdirector 0.0.6, 2026-11-16)
 
 | Part | Where |
 |---|---|

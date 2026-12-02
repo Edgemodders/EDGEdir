@@ -1,5 +1,5 @@
 // Copied from REDcode (MIT), extensions/redcode/src/bridgeClient.ts at commit 6d62625, unchanged below this header.
-// EDGEdir keeps a copy until the EDGE tools share it as a package, as EDGEquest and EDGEmat do.
+// EDGEdirector keeps a copy until the EDGE tools share it as a package, as EDGEquest and EDGEmat do.
 
 // A client for REDbridge that depends on Node only, so it can be used from tools and tests
 // as well as from the extension. Spawns the bridge, speaks JSON-RPC 2.0 over its stdio

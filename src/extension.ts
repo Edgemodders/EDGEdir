@@ -1,4 +1,4 @@
-// EDGEdir's entry point. D1: the scene editor for `.edgedir` files (src/editor.ts) and the Desk
+// EDGEdirector's entry point. D1: the scene editor for `.edgedir` files (src/editor.ts) and the Desk
 // (src/desk.ts, src/deskView.ts). D2: the game's files (src/game.ts), the actor picker and the
 // Animations view. The Library view shows its welcome text until its phase fills it
 // (docs/design.md, "Phases").
@@ -15,7 +15,7 @@ import { keepSound, soundPath } from "./soundFiles";
 import { addAnimClip, addSeqClip, EditError, findClip, findTrack, newDoc, refreshSeqs, linkState, replaceWithSeq, runOf, seqOf, setActor, unfit, type Actor, type SceneDoc, type SeqRef } from "./doc";
 import { rigName } from "./core/entity";
 import { isSeqFile, newSeq } from "./seq";
-import { makeApi, type EDGEdirApi } from "./api";
+import { makeApi, type EDGEdirectorApi } from "./api";
 import { applyEdit, sceneIn, SceneEditorProvider, ViewType, type PinsHost, type PlayHost, type SoundHost, type WeatherHost, type PlayNews, type SequenceHost, type SetHost } from "./editor";
 import { findPinFiles, pinFileOf, pinPathFor, readPinFile } from "../director/floor";
 import { linkPins, PinsEnding, pinsOf } from "./pins";
@@ -53,14 +53,14 @@ function tabsOf(file: string): vscode.Tab[] {
 
 const sceneOf = (item: unknown): DeskScene | undefined => (item && (item as DeskItem).kind === "scene" ? (item as { scene: DeskScene }).scene : undefined);
 
-export function activate(context: vscode.ExtensionContext): EDGEdirApi {
+export function activate(context: vscode.ExtensionContext): EDGEdirectorApi {
   const desk = new DeskView(context);
-  const fail = (what: string, e: unknown) => void vscode.window.showErrorMessage(`EDGEdir, ${what}: ${(e as Error).message}`);
+  const fail = (what: string, e: unknown) => void vscode.window.showErrorMessage(`EDGEdirector, ${what}: ${(e as Error).message}`);
   const game = new Game();
   const animations = new AnimationsView(game);
   context.subscriptions.push(game);
   // The Animations view's welcome text follows this until the game is read.
-  void vscode.commands.executeCommand("setContext", "edgedir.state", "starting");
+  void vscode.commands.executeCommand("setContext", "edgedirector.state", "starting");
   // Once the game has been read on this PC, later sessions read it without asking: the lists are on
   // disk, so this only starts REDbridge. The first read is the modder's click (it takes a while).
   if (fs.existsSync(path.join(defaultCacheDir(), "cast"))) void game.refresh();
@@ -75,7 +75,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
       if (actor === undefined) return;
       await applyEdit(document, (d) => setActor(d, trackId, actor ?? undefined));
     } catch (e) {
-      if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdir: ${e.message}`);
+      if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdirector: ${e.message}`);
       else fail("Choose Actor", e);
     }
   };
@@ -140,7 +140,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
             return r.doc;
           });
         }
-        if (updated) vscode.window.setStatusBarMessage(`EDGEdir: ${updated} sequence block${updated === 1 ? "" : "s"} updated from the Desk`, 6000);
+        if (updated) vscode.window.setStatusBarMessage(`EDGEdirector: ${updated} sequence block${updated === 1 ? "" : "s"} updated from the Desk`, 6000);
       } catch {
         // The text is not a scene just now: nothing to bring up to date.
       }
@@ -166,15 +166,15 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
           });
           scenes.select(document, made);
         }
-        void vscode.window.showInformationMessage(`EDGEdir: the sequence "${item.name}" is on the Desk.`);
+        void vscode.window.showInformationMessage(`EDGEdirector: the sequence "${item.name}" is on the Desk.`);
       } catch (e) {
-        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdir: ${e.message}`);
+        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdirector: ${e.message}`);
         else fail("Save as Sequence", e);
       }
     },
     async open(id) {
       const found = deskSequence(id);
-      if (!found) return void vscode.window.showWarningMessage("EDGEdir: that sequence is not on this PC's Desk. The block plays the copy the scene keeps; Unpack turns it into clips.");
+      if (!found) return void vscode.window.showWarningMessage("EDGEdirector: that sequence is not on this PC's Desk. The block plays the copy the scene keeps; Unpack turns it into clips.");
       await openScene(vscode.Uri.file(found.item.file));
     },
   };
@@ -211,7 +211,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
   const pickSet = async (title: string): Promise<SetFile | undefined> => {
     const all = setsView.sets().filter((s) => !s.error);
     if (!all.length) {
-      void vscode.window.showInformationMessage("EDGEdir: no sets were found. A set is an EDGEbuilder scene (a .scene.json file) in the EDGE Library or in the open REDcode project's source/scenes.");
+      void vscode.window.showInformationMessage("EDGEdirector: no sets were found. A set is an EDGEbuilder scene (a .scene.json file) in the EDGE Library or in the open REDcode project's source/scenes.");
       return undefined;
     }
     const row = await vscode.window.showQuickPick(
@@ -236,7 +236,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
           moved = r.moved;
           return r.doc;
         });
-        if (moved) vscode.window.setStatusBarMessage(`EDGEdir: ${moved} actor${moved === 1 ? "" : "s"} moved with the set`, 6000);
+        if (moved) vscode.window.setStatusBarMessage(`EDGEdirector: ${moved} actor${moved === 1 ? "" : "s"} moved with the set`, 6000);
       } catch {
         // The text is not a scene just now.
       }
@@ -252,9 +252,9 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
         await sets.sync(document);
         setsView.refresh();
         const fresh = freshPeople(sceneIn(document), info).length;
-        if (fresh) void vscode.window.showInformationMessage(`EDGEdir: the scene plays on "${set.name}" now. Add ${fresh === 1 ? "its person" : `its ${fresh} people`} as tracks with the button under Set.`);
+        if (fresh) void vscode.window.showInformationMessage(`EDGEdirector: the scene plays on "${set.name}" now. Add ${fresh === 1 ? "its person" : `its ${fresh} people`} as tracks with the button under Set.`);
       } catch (e) {
-        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdir: ${e.message}`);
+        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdirector: ${e.message}`);
         else fail("Choose Set", e);
       }
     },
@@ -269,18 +269,18 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
     async addPeople(document) {
       try {
         const read = readLinked(sceneIn(document));
-        if (!read || !("info" in read)) return void vscode.window.showWarningMessage(`EDGEdir: ${read && "why" in read ? read.why : "this scene has no set"}.`);
-        const actors = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: "EDGEdir: reading the set's people" }, () => actorsOf(freshPeople(sceneIn(document), read.info)));
+        if (!read || !("info" in read)) return void vscode.window.showWarningMessage(`EDGEdirector: ${read && "why" in read ? read.why : "this scene has no set"}.`);
+        const actors = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: "EDGEdirector: reading the set's people" }, () => actorsOf(freshPeople(sceneIn(document), read.info)));
         await applyEdit(document, (d) => addSetPeople(d, read.info, actors).doc);
       } catch (e) {
-        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdir: ${e.message}`);
+        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdirector: ${e.message}`);
         else fail("Add People from the Set", e);
       }
     },
   };
 
-  // ---- Play in game (D5d): EDGEdirector is the REDnode package under director/, reached through a folder (src/play.ts) ----
-  const warn = (text: string) => void vscode.window.showWarningMessage(`EDGEdir: ${text}`);
+  // ---- Play in game (D5d): the game app is the REDnode package under director/, reached through a folder (src/play.ts) ----
+  const warn = (text: string) => void vscode.window.showWarningMessage(`EDGEdirector: ${text}`);
   const SwitchOn = "Start the game with a save loaded. In REDnode's Mod Manager (F10), switch EDGEdirector on and allow its two permissions, bridge and archives.";
   /** The notes each scene's play was agreed with: not asked again until they change. */
   const agreed = new Map<string, string>();
@@ -318,7 +318,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
     }, 250);
   };
   context.subscriptions.push({ dispose: () => clearInterval(watching) });
-  /** True when the Director runs in the game. When it is missing or older, says so and offers its download: EDGEdir copies nothing into the game's folder. */
+  /** True when the Director runs in the game. When it is missing or older, says so and offers its download: EDGEdirector copies nothing into the game's folder. */
   const playerReady = async (): Promise<boolean> => {
     const running = alive();
     if (running && !older(running, DirectorVersion)) return true;
@@ -327,35 +327,35 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
       if (go === "Open the Download") void vscode.env.openExternal(vscode.Uri.parse(DirectorDownload));
       return false;
     };
-    const How = `EDGEdirector is its own download, EDGEdirector-${DirectorVersion}.zip, beside EDGEdir's on its release page. Install it with your mod manager (EDGEdeck or Vortex), or extract it into the game's folder.`;
-    if (running) return get(`The EDGEdirector running in the game is ${running}. This EDGEdir needs ${DirectorVersion} or later.`, How);
+    const How = `The game app is its own download, EDGEdirector-app-${DirectorVersion}.zip, beside the extension's on EDGEdirector's release page. Install it with your mod manager (EDGEdeck or Vortex), or extract it into the game's folder.`;
+    if (running) return get(`EDGEdirector's app running in the game is ${running}. This extension needs ${DirectorVersion} or later.`, How);
     const gamePath = await game.gameFolder();
-    if (!gamePath) return warn("no Cyberpunk 2077 folder is set (the setting edgedir.gamePath, or REDcode's)."), false;
+    if (!gamePath) return warn("no Cyberpunk 2077 folder is set (the setting edgedirector.gamePath, or REDcode's)."), false;
     const state = installState(DirectorVersion, gamePath);
     if (state === "noRednode") return warn("REDnode is not in the game's folder (red4ext\\plugins\\REDnode). Play in game needs REDnode 0.67.2 or later, with REDbridge beside it."), false;
-    if (state === "none") return get("Play in game needs EDGEdirector, EDGEdir's app in the game.", How);
-    if (state === "older") return get(`The EDGEdirector in the game's folder is older than this EDGEdir needs (${DirectorVersion}).`, How);
-    return warn(`EDGEdirector is in the game's folder and is not running. ${SwitchOn}`), false;
+    if (state === "none") return get("Play in game needs EDGEdirector's app in the game.", How);
+    if (state === "older") return get(`EDGEdirector's app in the game's folder is older than this extension needs (${DirectorVersion}).`, How);
+    return warn(`EDGEdirector's app is in the game's folder and is not running. ${SwitchOn}`), false;
   };
-  // For work on EDGEdir itself: puts this repo's built Director (dist/director) into the game.
+  // For work on EDGEdirector itself: puts this repo's built Director (dist/director) into the game.
   context.subscriptions.push(
-    vscode.commands.registerCommand("edgedir.copyDevDirector", async () => {
+    vscode.commands.registerCommand("edgedirector.copyDevDirector", async () => {
       try {
         const gamePath = await game.gameFolder();
-        if (!gamePath) return warn("no Cyberpunk 2077 folder is set (the setting edgedir.gamePath, or REDcode's).");
+        if (!gamePath) return warn("no Cyberpunk 2077 folder is set (the setting edgedirector.gamePath, or REDcode's).");
         if (installState(DirectorVersion, gamePath) === "noRednode") return warn("REDnode is not in the game's folder (red4ext\\plugins\\REDnode).");
         const source = path.join(context.extensionPath, "dist", "director");
         const to = path.join(appsDir(gamePath), PlayerId);
         const go = await vscode.window.showWarningMessage(
-          `Copy the development build of EDGEdirector ${playerVersion(source) ?? "(not built)"} into the game?`,
-          { modal: true, detail: `${to}\nFor work on EDGEdir itself. Your mod manager does not know files copied this way: a player installs EDGEdirector's zip instead.` },
+          `Copy the development build of EDGEdirector's game app ${playerVersion(source) ?? "(not built)"} into the game?`,
+          { modal: true, detail: `${to}\nFor work on EDGEdirector itself. Your mod manager does not know files copied this way: a player installs the game app's zip instead.` },
           "Copy",
         );
         if (go !== "Copy") return;
         install(source, gamePath);
-        void vscode.window.showInformationMessage(`EDGEdir: the development EDGEdirector is in ${to}. ${SwitchOn}`);
+        void vscode.window.showInformationMessage(`EDGEdirector: the development game app is in ${to}. ${SwitchOn}`);
       } catch (e) {
-        fail("Copy the Development EDGEdirector", e);
+        fail("Copy the Development Game App", e);
       }
     }),
   );
@@ -368,7 +368,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
   // The Director may play a scene with unsaved changes here, and may not change it (DR2).
   let unsavedWas = "";
   const tellUnsaved = () => {
-    const files = vscode.workspace.textDocuments.filter((d) => d.isDirty && d.uri.scheme === "file" && /\.(edgedir|edgeseq)$/i.test(d.uri.fsPath)).map((d) => d.uri.fsPath);
+    const files = vscode.workspace.textDocuments.filter((d) => d.isDirty && d.uri.scheme === "file" && /\.(edgedirector|edgeseq)$/i.test(d.uri.fsPath)).map((d) => d.uri.fsPath);
     const now = JSON.stringify(files);
     // An empty list is written once; a list with scenes again and again, so it never looks old.
     if (!files.length && now === unsavedWas) return;
@@ -631,7 +631,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
         // Nothing is written when the scene already has these pins: the tab stays saved.
         if (linkPins(sceneIn(document), link.path, next) === sceneIn(document)) return;
         await applyEdit(document, (d) => linkPins(d, link.path, next));
-        vscode.window.setStatusBarMessage("EDGEdir: the scene follows its pins as they are now", 6000);
+        vscode.window.setStatusBarMessage("EDGEdirector: the scene follows its pins as they are now", 6000);
       } catch {
         // The text is not a scene just now, or the file is not a pin file.
       }
@@ -717,15 +717,15 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
       // The page keeps its place, zoom and selection while its tab is in the background.
       webviewOptions: { retainContextWhenHidden: true },
     }),
-    vscode.window.registerTreeDataProvider("edgedir.desk", desk),
-    vscode.window.registerTreeDataProvider("edgedir.library", new Empty()),
-    vscode.window.registerTreeDataProvider("edgedir.sets", setsView),
-    vscode.window.registerTreeDataProvider("edgedir.animations", animations),
+    vscode.window.registerTreeDataProvider("edgedirector.desk", desk),
+    vscode.window.registerTreeDataProvider("edgedirector.library", new Empty()),
+    vscode.window.registerTreeDataProvider("edgedirector.sets", setsView),
+    vscode.window.registerTreeDataProvider("edgedirector.animations", animations),
 
-    vscode.commands.registerCommand("edgedir.readGame", () => game.refresh()),
-    vscode.commands.registerCommand("edgedir.readGameAgain", () => game.refresh(true)),
-    vscode.commands.registerCommand("edgedir.showLog", () => game.showLog()),
-    vscode.commands.registerCommand("edgedir.searchAnimations", async () => {
+    vscode.commands.registerCommand("edgedirector.readGame", () => game.refresh()),
+    vscode.commands.registerCommand("edgedirector.readGameAgain", () => game.refresh(true)),
+    vscode.commands.registerCommand("edgedirector.showLog", () => game.showLog()),
+    vscode.commands.registerCommand("edgedirector.searchAnimations", async () => {
       const text = await vscode.window.showInputBox({
         title: "Search Animations",
         prompt: "Words from an animation file's name or folder. Every word must be there.",
@@ -734,24 +734,24 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
       });
       if (text !== undefined) animations.setSearch(text);
     }),
-    vscode.commands.registerCommand("edgedir.clearAnimationSearch", () => animations.setSearch("")),
-    vscode.commands.registerCommand("edgedir.copyAnimPath", (item: AnimItem | undefined) => {
+    vscode.commands.registerCommand("edgedirector.clearAnimationSearch", () => animations.setSearch("")),
+    vscode.commands.registerCommand("edgedirector.copyAnimPath", (item: AnimItem | undefined) => {
       if (item?.kind === "set") return vscode.env.clipboard.writeText(item.path);
       if (item?.kind === "clip") return vscode.env.clipboard.writeText(item.set);
       if (item?.kind === "made") return vscode.env.clipboard.writeText(item.anim.file || item.anim.where);
     }),
-    vscode.commands.registerCommand("edgedir.refreshAnimations", () => game.refreshMade()),
-    vscode.commands.registerCommand("edgedir.copyAnimName", (item: AnimItem | undefined) => {
+    vscode.commands.registerCommand("edgedirector.refreshAnimations", () => game.refreshMade()),
+    vscode.commands.registerCommand("edgedirector.copyAnimName", (item: AnimItem | undefined) => {
       if (item?.kind === "clip") return vscode.env.clipboard.writeText(item.clip.name);
       if (item?.kind === "made") return vscode.env.clipboard.writeText(item.anim.name);
     }),
-    vscode.commands.registerCommand("edgedir.animFitsOn", () => animations.setFilter("fits", true)),
-    vscode.commands.registerCommand("edgedir.animFitsOff", () => animations.setFilter("fits", false)),
-    vscode.commands.registerCommand("edgedir.animCarriedOn", () => animations.setFilter("carried", true)),
-    vscode.commands.registerCommand("edgedir.animCarriedOff", () => animations.setFilter("carried", false)),
+    vscode.commands.registerCommand("edgedirector.animFitsOn", () => animations.setFilter("fits", true)),
+    vscode.commands.registerCommand("edgedirector.animFitsOff", () => animations.setFilter("fits", false)),
+    vscode.commands.registerCommand("edgedirector.animCarriedOn", () => animations.setFilter("carried", true)),
+    vscode.commands.registerCommand("edgedirector.animCarriedOff", () => animations.setFilter("carried", false)),
 
     // An animation from the view becomes a clip on the selected actor track, at the playhead.
-    vscode.commands.registerCommand("edgedir.addToTrack", async (item: AnimItem | undefined) => {
+    vscode.commands.registerCommand("edgedirector.addToTrack", async (item: AnimItem | undefined) => {
       if (item?.kind !== "clip" && item?.kind !== "made") return;
       // A game animation is named by its set; a made one by its item's id, which never changes.
       const anim =
@@ -760,10 +760,10 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
           : { id: item.anim.id, name: item.anim.name, rig: item.anim.rig || undefined, seconds: item.anim.seconds, title: item.anim.title };
       const front = scenes.current();
       const doc = frontDoc();
-      if (!front || !doc) return void vscode.window.showWarningMessage("EDGEdir: open a scene first. The animation goes on its selected actor track, at the playhead.");
+      if (!front || !doc) return void vscode.window.showWarningMessage("EDGEdirector: open a scene first. The animation goes on its selected actor track, at the playhead.");
       const actors = doc.tracks.filter((t) => t.kind === "actor");
       const picked = actors.find((t) => t.id === front.track) ?? (actors.length === 1 ? actors[0] : undefined);
-      if (!picked) return void vscode.window.showWarningMessage(actors.length ? "EDGEdir: select the actor track the animation should go on." : "EDGEdir: the scene has no actor track yet. Add one with Add Track.");
+      if (!picked) return void vscode.window.showWarningMessage(actors.length ? "EDGEdirector: select the actor track the animation should go on." : "EDGEdirector: the scene has no actor track yet. Add one with Add Track.");
       try {
         let made = "";
         await applyEdit(front.document, (d) => {
@@ -776,14 +776,14 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
         const track = now && findTrack(now, picked.id);
         const clip = track?.clips.find((c) => c.id === made);
         const why = track && clip ? unfit(track, clip) : undefined;
-        if (why) void vscode.window.showWarningMessage(`EDGEdir: ${why}. The clip is on the track, marked unfit.`);
+        if (why) void vscode.window.showWarningMessage(`EDGEdirector: ${why}. The clip is on the track, marked unfit.`);
       } catch (e) {
-        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdir: ${e.message}`);
+        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdirector: ${e.message}`);
         else fail("Add to Track", e);
       }
     }),
 
-    vscode.commands.registerCommand("edgedir.newScene", async () => {
+    vscode.commands.registerCommand("edgedirector.newScene", async () => {
       const name = await vscode.window.showInputBox({
         title: "New Scene",
         prompt: "A name for the scene. It is made on the Desk, and can go into a project or the Library later.",
@@ -807,12 +807,12 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
       }
     }),
 
-    vscode.commands.registerCommand("edgedir.refreshSets", () => setsView.refresh()),
-    vscode.commands.registerCommand("edgedir.revealSet", (item: SetItem | undefined) => {
+    vscode.commands.registerCommand("edgedirector.refreshSets", () => setsView.refresh()),
+    vscode.commands.registerCommand("edgedirector.revealSet", (item: SetItem | undefined) => {
       if (item?.kind === "set") return vscode.commands.executeCommand("revealFileInOS", vscode.Uri.file(item.set.file));
     }),
     // A new scene on the Desk that plays on a set, with a track for each of its people.
-    vscode.commands.registerCommand("edgedir.newSceneOnSet", async (item: SetItem | undefined) => {
+    vscode.commands.registerCommand("edgedirector.newSceneOnSet", async (item: SetItem | undefined) => {
       const set = item?.kind === "set" ? item.set : await pickSet("New Scene on a Set");
       if (!set || set.error) return;
       const name = await vscode.window.showInputBox({
@@ -832,19 +832,19 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
       try {
         const text = fs.readFileSync(set.file, "utf8");
         const info = parseSet(text);
-        const actors = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: "EDGEdir: reading the set's people" }, () => actorsOf(info.people));
+        const actors = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: "EDGEdirector: reading the set's people" }, () => actorsOf(info.people));
         const first = addSetPeople(chooseSet(newDoc(name.trim()), linkTo(set.where, set.path, info, hashOf(text))), info, actors).doc;
         const scene = newScene(name, undefined, first);
         desk.refresh();
         setsView.refresh();
         await openScene(vscode.Uri.file(scene.file));
-        if (info.vehicles) void vscode.window.showInformationMessage(`EDGEdir: "${set.name}" has ${info.vehicles} vehicle${info.vehicles === 1 ? "" : "s"}. Vehicles have no track yet.`);
+        if (info.vehicles) void vscode.window.showInformationMessage(`EDGEdirector: "${set.name}" has ${info.vehicles} vehicle${info.vehicles === 1 ? "" : "s"}. Vehicles have no track yet.`);
       } catch (e) {
         fail("New Scene on This Set", e);
       }
     }),
 
-    vscode.commands.registerCommand("edgedir.newSequence", async () => {
+    vscode.commands.registerCommand("edgedirector.newSequence", async () => {
       const name = await nameBox("New Sequence", "A name for the sequence: a run of clips and transitions for one rig, kept on the Desk.");
       if (name === undefined) return;
       const base = (who: string) => `base\\characters\\base_entities\\${who}_base\\${who}_base.rig`;
@@ -867,16 +867,16 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
     }),
 
     // A sequence from the Desk becomes one block on the selected actor track, at the playhead.
-    vscode.commands.registerCommand("edgedir.addSequenceToTrack", async (item: unknown) => {
+    vscode.commands.registerCommand("edgedirector.addSequenceToTrack", async (item: unknown) => {
       const picked = sceneOf(item);
       const seq = picked?.kind === "sequence" ? refOf(picked.id) : undefined;
       if (!picked || !seq) return;
       const front = scenes.current();
       const doc = frontDoc();
-      if (!front || !doc) return void vscode.window.showWarningMessage("EDGEdir: open a scene first. The sequence goes on its selected actor track, at the playhead.");
+      if (!front || !doc) return void vscode.window.showWarningMessage("EDGEdirector: open a scene first. The sequence goes on its selected actor track, at the playhead.");
       const actors = doc.tracks.filter((t) => t.kind === "actor");
       const lane = actors.find((t) => t.id === front.track) ?? (actors.length === 1 ? actors[0] : undefined);
-      if (!lane) return void vscode.window.showWarningMessage(actors.length ? "EDGEdir: select the actor track the sequence should go on." : "EDGEdir: the scene has no actor track yet. Add one with Add Track.");
+      if (!lane) return void vscode.window.showWarningMessage(actors.length ? "EDGEdirector: select the actor track the sequence should go on." : "EDGEdirector: the scene has no actor track yet. Add one with Add Track.");
       try {
         let made = "";
         await applyEdit(front.document, (d) => {
@@ -889,17 +889,17 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
         const track = now && findTrack(now, lane.id);
         const clip = track?.clips.find((c) => c.id === made);
         const why = track && clip ? unfit(track, clip) : undefined;
-        if (why) void vscode.window.showWarningMessage(`EDGEdir: ${why}. The block is on the track, marked unfit.`);
+        if (why) void vscode.window.showWarningMessage(`EDGEdirector: ${why}. The block is on the track, marked unfit.`);
       } catch (e) {
-        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdir: ${e.message}`);
+        if (e instanceof EditError) void vscode.window.showWarningMessage(`EDGEdirector: ${e.message}`);
         else fail("Add to Track", e);
       }
     }),
 
-    vscode.commands.registerCommand("edgedir.openScene", (uri: vscode.Uri) => openScene(uri)),
-    vscode.commands.registerCommand("edgedir.refreshDesk", () => desk.refresh()),
+    vscode.commands.registerCommand("edgedirector.openScene", (uri: vscode.Uri) => openScene(uri)),
+    vscode.commands.registerCommand("edgedirector.refreshDesk", () => desk.refresh()),
 
-    vscode.commands.registerCommand("edgedir.renameScene", async (item: unknown) => {
+    vscode.commands.registerCommand("edgedirector.renameScene", async (item: unknown) => {
       const scene = sceneOf(item);
       if (!scene) return;
       const name = await vscode.window.showInputBox({
@@ -932,7 +932,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirApi {
       }
     }),
 
-    vscode.commands.registerCommand("edgedir.deleteScene", async (item: unknown) => {
+    vscode.commands.registerCommand("edgedirector.deleteScene", async (item: unknown) => {
       const scene = sceneOf(item);
       if (!scene) return;
       const go = await vscode.window.showWarningMessage(`Delete the ${scene.kind === "sequence" ? "sequence" : "scene"} "${scene.name}" from the Desk?`, { modal: true, detail: scene.kind === "sequence" ? "Its folder goes to the Recycle Bin, so it can be brought back from there. Scenes that use it keep their own copy of its clips." : "Its folder goes to the Recycle Bin, so it can be brought back from there." }, "Delete");
@@ -967,12 +967,12 @@ ${(e as Error).message}` },
       scenes.resend();
     }),
 
-    vscode.commands.registerCommand("edgedir.revealScene", (item: unknown) => {
+    vscode.commands.registerCommand("edgedirector.revealScene", (item: unknown) => {
       const file = sceneOf(item)?.file ?? ((item as DeskItem | undefined)?.kind === "recent" ? (item as { file: string }).file : undefined);
       return vscode.commands.executeCommand("revealFileInOS", vscode.Uri.file(file ?? deskDir()));
     }),
 
-    vscode.commands.registerCommand("edgedir.forgetRecent", (item: unknown) => {
+    vscode.commands.registerCommand("edgedirector.forgetRecent", (item: unknown) => {
       if ((item as DeskItem | undefined)?.kind === "recent") return desk.forget((item as { file: string }).file);
     }),
   );

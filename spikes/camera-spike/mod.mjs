@@ -1,4 +1,4 @@
-// EDGEdir camera spike (D6c): docs/d6-audio-camera-weather.md, "The spike first". Through api and
+// EDGEdirector camera spike (D6c): docs/d6-audio-camera-weather.md, "The spike first". Through api and
 // world only. Each button is one step; every call, its answer and its time go to the log, and
 // what the view does is for the player to say.
 //
@@ -16,7 +16,7 @@
 
 import { api, game, ui, world } from 'rednode';
 
-const NAME = 'edgedir_spike_camera';
+const NAME = 'edgedirector_spike_camera';
 // A bare entity from the game's own files: the one EDGEbuilder's camera uses.
 const EMPTY = 'base\\gameplay\\loot\\containers\\common_suitcases\\appearances\\suitcase_small_placeholder.ent';
 const EYE = 1.6; // metres above V's feet
@@ -83,7 +83,7 @@ async function make(key, ahead, side) {
   if (cams[key]) return `camera ${key} is there already`;
   const s = await shot(ahead, side);
   const component = await api.$new('gameCameraComponent', { name: `${NAME}_${key}` });
-  const { id, entity } = await world.spawn({ template: EMPTY, position: s.position, yaw: s.yaw, components: [component], alwaysSpawned: true, tags: ['edgedir-camera-spike'] });
+  const { id, entity } = await world.spawn({ template: EMPTY, position: s.position, yaw: s.yaw, components: [component], alwaysSpawned: true, tags: ['edgedirector-camera-spike'] });
   const found = entity ? await entity.FindComponentByName(`${NAME}_${key}`) : null;
   cams[key] = { id, component: found ?? component };
   return `camera ${key} at ${fmt(s.position)}, yaw ${s.yaw.toFixed(0)}; the component was ${found ? 'found on the entity' : 'not found by name, the made one is used'}`;
@@ -203,7 +203,7 @@ async function removeAll() {
 }
 
 ui.window({
-  title: 'EDGEdir camera spike (D6c)',
+  title: 'EDGEdirector camera spike (D6c)',
   anchor: 'left',
   x: 40,
   y: 60,
@@ -263,4 +263,4 @@ ui.window({
     log,
   ],
 });
-say('EDGEdir camera spike 0.1.0 ready');
+say('EDGEdirector camera spike 0.1.0 ready');

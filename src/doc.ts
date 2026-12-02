@@ -4,7 +4,7 @@
 // what D1 edits and what it only keeps is docs/d1-timeline.md's "The document in D1".
 //
 // Times are seconds. Fields this version does not know are kept as they are, so a file written by a
-// later EDGEdir is not damaged by an edit here.
+// later EDGEdirector is not damaged by an edit here.
 
 import { fitSound } from "./sound";
 
@@ -142,9 +142,9 @@ export function parseDoc(text: string): SceneDoc {
     throw new Error(`Not valid JSON: ${(e as Error).message}`);
   }
   const doc = d as Partial<SceneDoc> | null;
-  if (!doc || typeof doc !== "object" || Array.isArray(doc) || !isNumber(doc.edgedir)) throw new Error('Not an EDGEdir scene ("edgedir": 1 is missing)');
-  if (doc.edgedir > Version) throw new Error(`This scene was made by a newer EDGEdir (document version ${doc.edgedir}; this one reads ${Version}). Update EDGEdir to open it`);
-  if (doc.edgedir !== 1) throw new Error(`Not an EDGEdir scene ("edgedir": ${doc.edgedir} is not a version)`);
+  if (!doc || typeof doc !== "object" || Array.isArray(doc) || !isNumber(doc.edgedir)) throw new Error('Not an EDGEdirector scene ("edgedir": 1 is missing)');
+  if (doc.edgedir > Version) throw new Error(`This scene was made by a newer EDGEdirector (document version ${doc.edgedir}; this one reads ${Version}). Update EDGEdirector to open it`);
+  if (doc.edgedir !== 1) throw new Error(`Not an EDGEdirector scene ("edgedir": ${doc.edgedir} is not a version)`);
   if (!Array.isArray(doc.tracks)) throw new Error("The scene's tracks are missing");
   if (typeof doc.name !== "string") doc.name = "";
   if (!isNumber(doc.fps) || doc.fps <= 0) doc.fps = 30;
@@ -316,7 +316,7 @@ const samePath = (a: string, b: string) => a.replace(/\//g, "\\").toLowerCase() 
 
 /**
  * Why a clip does not fit its track's actor, or undefined when it does (or when either rig is not
- * known yet). The rule is strict: the same rig. EDGEdir does not retarget.
+ * known yet). The rule is strict: the same rig. EDGEdirector does not retarget.
  */
 export function unfit(track: Track, clip: Clip): string | undefined {
   const block = clip.kind === "sequence";

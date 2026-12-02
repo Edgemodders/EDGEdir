@@ -1,6 +1,6 @@
 // The game's files, for the extension: where the game and REDbridge are, the bridge itself, and what
-// EDGEdir reads through it and keeps on the PC (the cast, the animation sets). REDcode is not
-// required: its running bridge is used when it reads the same game, and otherwise EDGEdir starts
+// EDGEdirector reads through it and keeps on the PC (the cast, the animation sets). REDcode is not
+// required: its running bridge is used when it reads the same game, and otherwise EDGEdirector starts
 // REDbridge itself, as EDGEquest does (its extension.ts). docs/d2-cast-and-clips.md.
 import * as vscode from "vscode";
 import { AnimIndex } from "./core/animIndex";
@@ -14,7 +14,7 @@ import { findMade, libraryAnims, libraryRoot, projectAnims, type MadeAnim } from
 import { PreviewStore, type PreviewFile } from "./core/preview";
 import type { BodyWant, ClipWant } from "./pose";
 
-/** What the Animations view's welcome text is chosen by (package.json, `edgedir.state`). */
+/** What the Animations view's welcome text is chosen by (package.json, `edgedirector.state`). */
 export type GameState = "starting" | "noGame" | "noBridge" | "loading" | "ready" | "failed";
 
 interface OtherApi {
@@ -64,7 +64,7 @@ export class Game {
   /** Why the last try failed, when `state` is "failed". */
   problem = "";
 
-  private readonly output = vscode.window.createOutputChannel("EDGEdir");
+  private readonly output = vscode.window.createOutputChannel("EDGEdirector");
   private readonly changed = new vscode.EventEmitter<void>();
   /** The state, the cast or the sets changed. */
   readonly onDidChange = this.changed.event;
@@ -80,29 +80,29 @@ export class Game {
   private set(state: GameState, problem = ""): void {
     this.state = state;
     this.problem = problem;
-    void vscode.commands.executeCommand("setContext", "edgedir.state", state);
+    void vscode.commands.executeCommand("setContext", "edgedirector.state", state);
     this.changed.fire();
   }
 
   private saidBadPath = "";
 
   private findGame(search: boolean): Promise<GameChoice | undefined> {
-    // A game folder set for EDGEdir that is no game folder is passed over for the next source: said once for each value.
-    const own = String(settings("edgedir.gamePath") ?? "").trim();
+    // A game folder set for EDGEdirector that is no game folder is passed over for the next source: said once for each value.
+    const own = String(settings("edgedirector.gamePath") ?? "").trim();
     if (own && own !== this.saidBadPath && !isGameFolder(own)) {
       this.saidBadPath = own;
-      this.log(`The setting edgedir.gamePath (${own}) is not a Cyberpunk 2077 folder: no bin\\x64\\Cyberpunk2077.exe in it. It is passed over.`);
-      void vscode.window.showWarningMessage(`EDGEdir: the setting edgedir.gamePath is not a Cyberpunk 2077 folder (no bin\\x64\\Cyberpunk2077.exe in it), so it is not used: ${own}`);
+      this.log(`The setting edgedirector.gamePath (${own}) is not a Cyberpunk 2077 folder: no bin\\x64\\Cyberpunk2077.exe in it. It is passed over.`);
+      void vscode.window.showWarningMessage(`EDGEdirector: the setting edgedirector.gamePath is not a Cyberpunk 2077 folder (no bin\\x64\\Cyberpunk2077.exe in it), so it is not used: ${own}`);
     }
     return resolveGame(settings, { redcodeGamePath: () => redcode()?.gamePath(), edgedeckGamePath: () => edgedeck()?.gamePath() }, search);
   }
 
-  /** REDcode's running bridge when it reads the same game; otherwise EDGEdir's own, started once. */
+  /** REDcode's running bridge when it reads the same game; otherwise EDGEdirector's own, started once. */
   private async bridgeFor(game: GameChoice): Promise<{ bridge: BridgeClient; from: string } | undefined> {
     const rc = redcode();
     const shared = rc?.bridge?.();
     if (shared?.running && rc?.gamePath()?.toLowerCase() === game.path.toLowerCase()) return { bridge: shared, from: "REDcode's REDbridge" };
-    if (this.own?.running && this.ownGame === game.path) return { bridge: this.own, from: "EDGEdir's own REDbridge" };
+    if (this.own?.running && this.ownGame === game.path) return { bridge: this.own, from: "EDGEdirector's own REDbridge" };
     this.own?.stop();
     const choice = resolveBridge(settings);
     if (!choice) return undefined;
@@ -153,9 +153,9 @@ export class Game {
   /** The bridge, started when needed. Throws with a message fit to show. */
   async bridge(): Promise<BridgeClient> {
     const game = await this.findGame(false);
-    if (!game) throw new Error("No Cyberpunk 2077 folder is set (the setting edgedir.gamePath, or REDcode's).");
+    if (!game) throw new Error("No Cyberpunk 2077 folder is set (the setting edgedirector.gamePath, or REDcode's).");
     const found = await this.bridgeFor(game);
-    if (!found) throw new Error("REDbridge was not found (the setting edgedir.bridgePath, or REDcode's).");
+    if (!found) throw new Error("REDbridge was not found (the setting edgedirector.bridgePath, or REDcode's).");
     return found.bridge;
   }
 
@@ -183,7 +183,7 @@ export class Game {
       if (rebuild || !this.sets.load(key)) todo.push(["the animation files", () => this.sets.build(found.bridge, key, (t) => report?.report({ message: t }))]);
       let report: vscode.Progress<{ message?: string }> | undefined;
       if (todo.length)
-        await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: "EDGEdir is reading the game" }, async (progress) => {
+        await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: "EDGEdirector is reading the game" }, async (progress) => {
           report = progress;
           for (const [what, run] of todo) {
             this.log(`Reading ${what}`);
@@ -216,7 +216,7 @@ export class Game {
     this.clipsRun = (async () => {
       try {
         let last = 0;
-        const ok = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: "EDGEdir" }, (progress) =>
+        const ok = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: "EDGEdirector" }, (progress) =>
           this.index.build(bridge, key, {
             again,
             stop: () => this.stopping,

@@ -1,4 +1,4 @@
-// What EDGEdir reads from a character's entity file (`.ent`), given as WolvenKit JSON (REDbridge's
+// What EDGEdirector reads from a character's entity file (`.ent`), given as WolvenKit JSON (REDbridge's
 // `cr2w.toJson`): the body's rig, the appearances, and the animation sets the entity carries.
 // No VS Code imports. docs/d2-cast-and-clips.md, "The actor".
 //

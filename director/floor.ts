@@ -1,7 +1,7 @@
 // EDGEdirector's floor (DR1): the Desk's scenes as the game's side reads them, and a scene as the
-// window shows it. It is built from EDGEdir's own code (the document, the cue sheet, the set's
+// window shows it. It is built from EDGEdirector's own code (the document, the cue sheet, the set's
 // rules), so a scene opened in the game obeys the rules the editor has. No `rednode` in here and no
-// VS Code: the steps run in a unit test against a scratch Desk. docs/edge-director.md.
+// VS Code: the steps run in a unit test against a scratch Desk. docs/game-app.md.
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { libraryRoot } from "../src/core/made";
@@ -91,13 +91,13 @@ export interface Roots {
   project?: string;
 }
 
-/** The roots EDGEdir last wrote into the play folder (`roots.json`), with the Library's own setting when it wrote none. */
+/** The roots EDGEdirector last wrote into the play folder (`roots.json`), with the Library's own setting when it wrote none. */
 export function rootsOf(playDir: string): Roots {
   let said: Roots = {};
   try {
     said = JSON.parse(fs.readFileSync(path.join(playDir, "roots.json"), "utf8")) as Roots;
   } catch {
-    // EDGEdir has not run on this PC since the Director came: the Library is still found.
+    // EDGEdirector has not run on this PC since the Director came: the Library is still found.
   }
   return { library: typeof said.library === "string" ? said.library : libraryRoot(), project: typeof said.project === "string" ? said.project : undefined };
 }
@@ -162,7 +162,7 @@ export function open(file: string, roots: Roots): { view: SceneView; play?: Play
 }
 
 /**
- * The scenes VS Code has open with changes that are not saved. EDGEdir writes the list into the play
+ * The scenes VS Code has open with changes that are not saved. EDGEdirector writes the list into the play
  * folder (`editor.json`) at each change and every few seconds while there are any: a list older
  * than `within` milliseconds is from a VS Code that is gone, and counts as empty.
  */
@@ -184,7 +184,7 @@ export const isUnsaved = (file: string, playDir: string, now = Date.now()) => un
 
 /**
  * One change to a scene's file, as the editor would make it: the file is read, changed with one of
- * EDGEdir's own edits (which throws with words fit to show), and written whole through a temp
+ * EDGEdirector's own edits (which throws with words fit to show), and written whole through a temp
  * file. Refused while VS Code has unsaved changes to it, so neither tool overwrites the other.
  */
 export function edit(file: string, change: (doc: SceneDoc) => SceneDoc, playDir: string): SceneDoc {

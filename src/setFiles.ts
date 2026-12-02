@@ -1,5 +1,5 @@
 // Sets on disk (D5a): EDGEbuilder's scene files, found by their `.scene.json` ending in the EDGE
-// Library and in the open REDcode project's `source/scenes`. Read only: EDGEdir never writes one.
+// Library and in the open REDcode project's `source/scenes`. Read only: EDGEdirector never writes one.
 // EDGEbuilder's "This PC" scenes are its own Desk and are not read. No VS Code here.
 import * as crypto from "node:crypto";
 import * as fs from "node:fs";

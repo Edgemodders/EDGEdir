@@ -14,13 +14,13 @@ From the owner, 2026-11-16:
 |---|---|
 | O1 | A director's tool for animated sequences and scenes in the game |
 | O2 | Choose an NPC model, put an animation clip on a timeline for it, then a second clip |
-| O3 | A transition clip between two animation clips, made by an AI provider or by EDGEdir's own logic, so the two view as one |
+| O3 | A transition clip between two animation clips, made by an AI provider or by EDGEdirector's own logic, so the two view as one |
 | O4 | The timeline looks and behaves like EDGEwave's |
 | O5 | Many tracks: an NPC with its animation clips, audio, camera positions at set times, a REDnode script or mod tool, a 2D video |
 | O5a | Added the same day: a **weather** track, and an **AI** track. What the AI track does is not decided; it might call REDagent in the game for a response |
 | O6 | The Desk and Library of the other tools: scenes are made and edited on the Desk, then go into a project or the Library |
 | O7 | Scenes are packed for the game. This probably needs new REDnode features |
-| O8 | A preview of the scene inside EDGEdir |
+| O8 | A preview of the scene inside EDGEdirector |
 
 ## What exists today
 
@@ -28,11 +28,11 @@ From the owner, 2026-11-16:
 
 Source: REDnode 0.66.8, `docs/world.md` and `packages/rednode/src`.
 
-| Fact | Consequence for EDGEdir |
+| Fact | Consequence for EDGEdirector |
 |---|---|
 | Only a workspot plays an animation on a spawned person. No base-game call plays an animation by name (unverified for Codeware) | Every actor's clips must sit in a workspot the actor carries |
 | `world.spawn({ record, workspot })`, `world.useWorkspot(id, { entry })`, `stopWorkspot`, `workspotState` exist. `entry` jumps to a named animation in the workspot | The calls a player needs are mostly there. Their in-game test (A2) has not run yet |
-| The game's own workspots do not fit: gameplay ones loop and walk in, quest ones play once after a T pose | EDGEdir must write its own `.workspot` per actor. Writing one with REDbridge's `cr2w` calls is **unverified**. REDnode's notes propose the same route and call it a second spike |
+| The game's own workspots do not fit: gameplay ones loop and walk in, quest ones play once after a T pose | EDGEdirector must write its own `.workspot` per actor. Writing one with REDbridge's `cr2w` calls is **unverified**. REDnode's notes propose the same route and call it a second spike |
 | A REDnode package has no per-frame tick and no game-time timer. It has `setTimeout` on the real clock. Each game call answers a frame or two later | A scheduler in a package is good to about 1 to 3 frames, and drifts when the game pauses or slows time. A frame-true player needs a new REDnode feature |
 | `world.move` teleports a spawned thing and is cheap enough to call each frame. No walking to a point, no look-at, no facial animation, no lipsync | Actors move by their clips' root motion or by a teleport. Faces are out of scope at first |
 | No camera API. The known pattern: spawn an entity with a `gameCameraComponent`, activate it, move it with `world.move`, hand back to the first-person camera after. `SetFOV` eases over about 1 s | Camera cuts are possible today. Smooth camera moves need the tick |
@@ -41,7 +41,7 @@ Source: REDnode 0.66.8, `docs/world.md` and `packages/rednode/src`.
 | The editor channel (`%LOCALAPPDATA%\REDnode\editor.json`, 127.0.0.1 only, a new bearer token each run, any `Origin` refused) has sound, TweakDB and give routes. No world or scene routes | Playing a scene from VS Code needs new routes, or goes through a package |
 | The game's weather system is reachable through `api` while V is in the world; reading the rain state passed a REDnode test. **Found by REDnode's session on 2026-11-16 (REDnode #46):** nothing in game 2.5's script API sets the weather; the weather interface only reads. The owner (same day): it can be controlled, because the game's photo mode changes the weather; it may need internal wiring and a new REDnode call. REDnode checked further: 2.5 has no set-weather function in its script types or as a name in the game's program, so the old Cyber Engine Tweaks call does not work. The game's own route is a quest node that sets a weather by its TweakDB id (`Weather.*`), with a blend time and a priority, and can reset it. REDnode plans a plugin call from the function that node uses (`world.setWeather`, `world.resetWeather`), as a small spike after the workspot run | The weather track stays in the plan. Its in-game half waits on a REDnode call (set a named state with a blend time, read the state, give it back, list the states), asked for on REDnode #46 |
 | REDagent 0.4.4 has an agent API for mods: a mod asks a question and gets a plain-text answer (`agent.ask`). An answer takes seconds, costs the player money, and needs the player's own key | An AI cue cannot be frame-timed, and its result differs each run |
-| `world.load` reads EDGEbuilder's `<name>.scene.json` (meshes, entities, NPCs standing idle) | An EDGEbuilder scene can be the set an EDGEdir scene plays on |
+| `world.load` reads EDGEbuilder's `<name>.scene.json` (meshes, entities, NPCs standing idle) | An EDGEbuilder scene can be the set an EDGEdirector scene plays on |
 
 ### Game files: REDbridge and REDcode
 
@@ -54,24 +54,24 @@ Source: REDbridge 0.13.0 `BridgeApi.Modkit.cs`, its issue #14, REDcode `docs/api
 | Animation names and frame counts can be read from an `.anims` today with `cr2w` calls. `anims.info` does not exist yet | The Animations view can be built now, slowly; `anims.info` makes it fast |
 | `.anims` import does not exist (#14). WolvenKit has the code; REDbridge does not call it | **New animation frames cannot reach the game yet.** A transition made of new frames waits for #14 |
 | `cr2w.fromJson`, `createInstance`, `patch`, `save` write new files. EDGEquest writes `.scene` files this way and they play in the game | Writing a `.workspot` the same way is likely. A `.scene` export is possible later |
-| REDbridge speaks over stdio to the process that started it: no port. Other extensions reach it through `REDcodeApi.bridge()` | EDGEdir depends on the REDcode extension, as EDGEwave does |
-| REDcode has a three.js viewer that plays one character's clips (A1, A2 built). Its mount point is not a contract | EDGEdir builds its own viewport for many actors, with the same library |
+| REDbridge speaks over stdio to the process that started it: no port. Other extensions reach it through `REDcodeApi.bridge()` | EDGEdirector depends on the REDcode extension, as EDGEwave does |
+| REDcode has a three.js viewer that plays one character's clips (A1, A2 built). Its mount point is not a contract | EDGEdirector builds its own viewport for many actors, with the same library |
 
 ### The other EDGE tools
 
 | Tool | Fact | Consequence |
 |---|---|---|
-| EDGEwave | The timeline is a custom text editor over a JSON file (`.edgewave`), drawn on canvas, no framework. Each change posts the whole document back, so VS Code's undo, redo and save cover it. One clip per track, no snap, no zoom in the lanes | EDGEdir copies the pattern and the look, and adds what a scene needs: many clips per track, edge trim, snap, zoom. Code is copied, never imported (the platform's rule) |
+| EDGEwave | The timeline is a custom text editor over a JSON file (`.edgewave`), drawn on canvas, no framework. Each change posts the whole document back, so VS Code's undo, redo and save cover it. One clip per track, no snap, no zoom in the lanes | EDGEdirector copies the pattern and the look, and adds what a scene needs: many clips per track, edge trim, snap, zoom. Code is copied, never imported (the platform's rule) |
 | EDGEwave | Its API gives a sound event's length and plays a sound now. It gives no waveform and no mix length | An audio clip shows as a plain block until EDGEwave gives peaks (a request) |
-| EDGEbuilder | The shared Library's rules: one root named in `%APPDATA%\EDGE\library.json`; an item is `<name>.<kind>.asset/` with `asset.json`; a Desk is one tool's own | EDGEdir follows them as they are |
-| EDGEbuilder | Lists NPCs from TweakDB `Character` records, with appearances from the record's `.ent` | EDGEdir's actor picker does the same |
+| EDGEbuilder | The shared Library's rules: one root named in `%APPDATA%\EDGE\library.json`; an item is `<name>.<kind>.asset/` with `asset.json`; a Desk is one tool's own | EDGEdirector follows them as they are |
+| EDGEbuilder | Lists NPCs from TweakDB `Character` records, with appearances from the record's `.ent` | EDGEdirector's actor picker does the same |
 | EDGEquest | Writes `.scene` files. The game's `.scene` is its own many-track timeline, but nothing starts a quest phase from outside a quest | A native `.scene` export is a later route, built with EDGEquest |
 | EDGEfab | Its plan (not built) holds an animation index and clip tools: trim, loop, mirror, **blend two clips**, keyframes, text to motion | **Overlap.** See the questions for the owner |
-| EDGEfab, EDGEwave | AI keys live in VS Code's secret store, one per service, set by a command | The same for EDGEdir |
+| EDGEfab, EDGEwave | AI keys live in VS Code's secret store, one per service, set by a command | The same for EDGEdirector |
 
 ## The idea
 
-A **scene** is one JSON file with a timeline. Tracks hold clips. EDGEdir shows it three ways:
+A **scene** is one JSON file with a timeline. Tracks hold clips. EDGEdirector shows it three ways:
 
 | Way | What it is | Needs |
 |---|---|---|
@@ -83,8 +83,8 @@ Words, to keep them apart from the neighbours' words:
 
 | Word | Meaning |
 |---|---|
-| Scene | EDGEdir's timeline document: the direction, what the people and things do over time. Not the game's `.scene` file, and not EDGEbuilder's `.scene.json` |
-| Set | An EDGEbuilder scene: the stage, what exists in the world (props, people, vehicles), that an EDGEdir scene plays on. Optional. See [Sets](#sets-the-stage-from-edgebuilder) |
+| Scene | EDGEdirector's timeline document: the direction, what the people and things do over time. Not the game's `.scene` file, and not EDGEbuilder's `.scene.json` |
+| Set | An EDGEbuilder scene: the stage, what exists in the world (props, people, vehicles), that an EDGEdirector scene plays on. Optional. See [Sets](#sets-the-stage-from-edgebuilder) |
 | Actor | A character on an actor track |
 | Mark | Where an actor stands at the start, relative to the scene's anchor |
 | Anchor | The scene's origin in the world: in front of V, or fixed coordinates |
@@ -92,7 +92,7 @@ Words, to keep them apart from the neighbours' words:
 
 ## The scene document
 
-One file, `<name>.edgedir`, JSON, opened by EDGEdir's custom editor and readable as text. Times are seconds, as in EDGEwave. Clip edges snap to frames of 1/30 s. No game data is stored in it: clips name the game's files.
+One file, `<name>.edgedir`, JSON, opened by EDGEdirector's custom editor and readable as text. Times are seconds, as in EDGEwave. Clip edges snap to frames of 1/30 s. No game data is stored in it: clips name the game's files.
 
 ```json
 {
@@ -153,24 +153,24 @@ The owner's rule (2026-11-16): animations and actors are separate things while a
 | Thing | What it is | Owned by | Where it lives |
 |---|---|---|---|
 | Animation | One clip of movement on a named rig. It knows no character | The game, or EDGEfab for made ones (imported from a file, or made from video by an AI service) | The game's `.anims` files; EDGEfab's items in the EDGE Library and in the open REDcode project |
-| Actor | A character: a TweakDB record and an appearance, and through its body a rig. V, the player, is one of them (the owner, 2026-11-16), in one body per scene; see [D2](d2-cast-and-clips.html#v) | The game, picked in EDGEdir | Named in the scene document |
-| Assignment | A clip on an actor track: this animation, on this actor, from this time | EDGEdir | The scene document |
-| Binding | The actor's `.workspot` and anim sets, holding every animation the track uses | EDGEdir at pack time | The packed scene |
+| Actor | A character: a TweakDB record and an appearance, and through its body a rig. V, the player, is one of them (the owner, 2026-11-16), in one body per scene; see [D2](d2-cast-and-clips.html#v) | The game, picked in EDGEdirector | Named in the scene document |
+| Assignment | A clip on an actor track: this animation, on this actor, from this time | EDGEdirector | The scene document |
+| Binding | The actor's `.workspot` and anim sets, holding every animation the track uses | EDGEdirector at pack time | The packed scene |
 
 The flow between the tools (the owner's, with this section's additions agreed on 2026-11-16):
 
 | Step | Tool | What happens |
 |---|---|---|
 | 1 | EDGEfab | An animation is imported from a file or made from a video, tried on a character model, and stored by itself with **Add to Library**, or put into the open REDcode project with **Add to Project** |
-| 2 | EDGEdir | The animation shows in the Animations view, beside the game's own: under Library, or under Project while that project is open |
-| 3 | EDGEdir | It is dragged onto an actor's lane. It becomes a clip at that time, and the actor acts it out in the preview |
-| 4 | EDGEdir | Pack or Play in game binds each actor to its animations and writes the game files |
+| 2 | EDGEdirector | The animation shows in the Animations view, beside the game's own: under Library, or under Project while that project is open |
+| 3 | EDGEdirector | It is dragged onto an actor's lane. It becomes a clip at that time, and the actor acts it out in the preview |
+| 4 | EDGEdirector | Pack or Play in game binds each actor to its animations and writes the game files |
 
 What makes this work is the **rig**. An animation is made for one skeleton (the game has a few: the man's, the woman's, the big man's and others), and an actor has one. So:
 
 - The Animations view can filter by the selected actor's rig.
 - An animation dropped on an actor with the same rig just plays.
-- On another rig, EDGEdir warns and shows the clip as unfit. It does not retarget: changing a clip to fit another skeleton is low-level work, so it is EDGEfab's (a request).
+- On another rig, EDGEdirector warns and shows the clip as unfit. It does not retarget: changing a clip to fit another skeleton is low-level work, so it is EDGEfab's (a request).
 - The same animation can be on many actors and in many scenes. Swapping a track's actor for another with the same rig keeps every clip.
 
 A clip names its animation one of two ways:
@@ -178,46 +178,46 @@ A clip names its animation one of two ways:
 | Source | In the document | Found by |
 |---|---|---|
 | The game | `"anim": { "set": "<path>.anims", "name": "<animation name>" }` | The index of the game's files |
-| A made animation, in the Library or the open project | `"anim": { "id": "<the item's id>", "name": "<its name>" }` | The item's id, which never changes, so moving or renaming the item breaks nothing. EDGEdir looks in the open project first, then in the Library |
+| A made animation, in the Library or the open project | `"anim": { "id": "<the item's id>", "name": "<its name>" }` | The item's id, which never changes, so moving or renaming the item breaks nothing. EDGEdirector looks in the open project first, then in the Library |
 
-The owner's addition (2026-11-16): EDGEdir also sees the animations in the open REDcode project. A modder may use EDGEfab's Add to Project and never touch the Library; with the scene editor open, the animation is dragged from the project onto a lane.
+The owner's addition (2026-11-16): EDGEdirector also sees the animations in the open REDcode project. A modder may use EDGEfab's Add to Project and never touch the Library; with the scene editor open, the animation is dragged from the project onto a lane.
 
 | Point | Agreed 2026-11-16 |
 |---|---|
 | One way to name both | The id. A Library item has one in `asset.json`; its copy in a project keeps it in the came-from note. An animation made straight into a project needs an id too (part of the request to EDGEfab) |
 | Project before Library | When both hold the same id, the project's copy is used: it is the one that will be packed, and it may have been changed |
-| Where in the project | EDGEfab's choice (`source/raw` is likely). EDGEdir finds animations by their note, not by a fixed folder |
+| Where in the project | EDGEfab's choice (`source/raw` is likely). EDGEdirector finds animations by their note, not by a fixed folder |
 | A Desk scene using a project animation | Allowed, with a mark on the clip: the scene works only while that project is open. Move to Project clears the mark; Add to Library asks to add the animation too |
-| Dragging | From EDGEdir's Animations view onto a lane. Dragging from REDcode's project tree or the Explorer into the editor is **unverified** in VS Code (D2 checks it); an **Add to Track** command on the file is the fallback |
+| Dragging | From EDGEdirector's Animations view onto a lane. Dragging from REDcode's project tree or the Explorer into the editor is **unverified** in VS Code (D2 checks it); an **Add to Track** command on the file is the fallback |
 
 A scene never holds a copy of an animation while it is on the Desk. When a scene goes into a project, the Library animations it uses that the project lacks are copied in with a came-from note, by the Library's rules, so the project packs without the Library.
 
 Two limits to say plainly:
 
-- A Desk is one tool's own, by the Library's rules. EDGEdir sees an EDGEfab animation only once it is in the Library or in the open project, not while it is on EDGEfab's Desk.
-- A made animation plays in EDGEdir's preview as soon as it is in the Library. It plays in the game only once REDbridge can import animation frames (#14). Until then a scene that uses one says so at Play and Pack. The game's own animations are not held back by this.
+- A Desk is one tool's own, by the Library's rules. EDGEdirector sees an EDGEfab animation only once it is in the Library or in the open project, not while it is on EDGEfab's Desk.
+- A made animation plays in EDGEdirector's preview as soon as it is in the Library. It plays in the game only once REDbridge can import animation frames (#14). Until then a scene that uses one says so at Play and Pack. The game's own animations are not held back by this.
 
-EDGEfab's answer (EDGEfab #7, 2026-11-16; its plan's "Animations: the split with EDGEdir"), which EDGEdir accepted as it is:
+EDGEfab's answer (EDGEfab #7, 2026-11-16; its plan's "Animations: the split with EDGEdirector"), which EDGEdirector accepted as it is:
 
 | Point | EDGEfab's shape |
 |---|---|
 | Kind | `anim`: `<name>.anim.asset`, one clip per item. A group (a sit's start, loop and end) is several items in one folder |
-| In a project | `source/raw/<mod>/anims/<name>/<name>.glb`, beside its record `<name>.edgefab.json` (`kind: "anim"`, `id`). The record is the note EDGEdir finds it by |
+| In a project | `source/raw/<mod>/anims/<name>/<name>.glb`, beside its record `<name>.edgefab.json` (`kind: "anim"`, `id`). The record is the note EDGEdirector finds it by |
 | The id | `asset.json`'s `id`, kept in the Library item, in `source/library.json` after a Library copy, and in the record |
 | The facts | An `anim` object in `asset.json` and in the record: `rig` (game path), `seconds`, `fps`, `rootMotion`, `loop`, `name` |
 | The game's format | Once REDbridge #14 imports: `source/archive/<mod>/anims/<name>/<name>.anims` |
 | Rig | The man's or the woman's base rig, as the modder picks when trying it on a character. A service's own skeleton is retargeted on import; the other rigs come after |
 | When | With EDGEfab's first phase that stores an animation, after its first release. It fits D2 |
 
-In return EDGEdir's extension API gives EDGEfab a search of the index, the animations a character's entity carries among them, in D2. Its shape goes to EDGEfab #7 before it is built.
+In return EDGEdirector's extension API gives EDGEfab a search of the index, the animations a character's entity carries among them, in D2. Its shape goes to EDGEfab #7 before it is built.
 
-What EDGEdir asked for, as the request to EDGEfab put it:
+What EDGEdirector asked for, as the request to EDGEfab put it:
 
 | Need | Why |
 |---|---|
 | A Library kind for a single animation, with `asset.json`; Add to Library and Add to Project; an id that stays with the animation in both places | So the index can find it, and a clip can name it wherever it lives |
 | The clip as glTF on the game rig's bone names, with the rig's game path, the length, the frame rate, whether it has root motion and whether it loops | To preview it, fit it to actors and lay it out on the lane |
-| Once #14's import exists: the same clip as a game `.anims` in the item's `source/archive`. Agreed 2026-11-16: the conversion to the game's format is EDGEfab's | So EDGEdir packs it without doing the low-level conversion itself, and EDGEquest can use it too |
+| Once #14's import exists: the same clip as a game `.anims` in the item's `source/archive`. Agreed 2026-11-16: the conversion to the game's format is EDGEfab's | So EDGEdirector packs it without doing the low-level conversion itself, and EDGEquest can use it too |
 | Retargeting to the game's other rigs, as EDGEfab's own feature | So one made clip can serve actors of several builds |
 
 ### Clips on an actor track
@@ -236,7 +236,7 @@ A transition is a clip that sits over the join of two animation clips. Three met
 | **Inertial** | Clip B plays from its start, and the difference from A's last pose and speed decays away. Keeps B's motion whole; good for short joins | Yes | Baked |
 | **AI** | A provider makes the frames between A's last poses and B's first | Yes | Baked |
 
-"Baked" means EDGEdir samples the actor's track into new animation frames, writes them as glTF, and REDbridge imports them into a new `.anims`. **This needs REDbridge #14's import**, which does not exist yet. So the first transitions that play in the game are the game's own blends, and EDGEdir's preview must be honest about the difference: a transition shows a mark when the game will not play what the preview shows.
+"Baked" means EDGEdirector samples the actor's track into new animation frames, writes them as glTF, and REDbridge imports them into a new `.anims`. **This needs REDbridge #14's import**, which does not exist yet. So the first transitions that play in the game are the game's own blends, and EDGEdirector's preview must be honest about the difference: a transition shows a mark when the game will not play what the preview shows.
 
 The owner's rule (2026-11-16): tweening and an AI provider are both options on every transition. The method is a field of the clip, so a transition can be made one way, judged in the preview, and made again the other way. A made transition keeps its frames beside the scene (under the scene's folder, as EDGEwave keeps generated audio in `<name>.gen/`), with a note of the method, provider and settings that made it.
 
@@ -259,20 +259,20 @@ A **sequence** is a run of animation clips and transitions for one actor, saved 
 
 ## Sets: the stage from EDGEbuilder
 
-**Agreed by the owner on 2026-11-17 (all six questions as recommended), from the owner's note of the same day. The part that needs no game is built as D5a (EDGEdir 0.0.17): see [D5's plan](d5-play-in-game.html), "What is built".** The owner's words for the split: EDGEbuilder and EDGEdir both say "scene" and mean the same place and moment, but each gives a different part of it.
+**Agreed by the owner on 2026-11-17 (all six questions as recommended), from the owner's note of the same day. The part that needs no game is built as D5a (EDGEdirector 0.0.17): see [D5's plan](d5-play-in-game.html), "What is built".** The owner's words for the split: EDGEbuilder and EDGEdirector both say "scene" and mean the same place and moment, but each gives a different part of it.
 
-| | EDGEbuilder's scene | EDGEdir's scene |
+| | EDGEbuilder's scene | EDGEdirector's scene |
 |---|---|---|
 | Is | The stage: what exists in the world. Props, people, vehicles, lights | The direction: what those things do over time |
 | Answers | What is there, and where | What do they do, where do they go, what sounds play, and when |
 | File | `<name>.scene.json` (its [scene format](https://edgemodders.github.io/EDGEbuilder/scene.html)) | `<name>.edgedir` |
-| Called, in EDGEdir | A **set** | A **scene** |
+| Called, in EDGEdirector | A **set** | A **scene** |
 
-One set can have many scenes: the same alley, directed three ways. That is why EDGEdir's Library kind is `act`.
+One set can have many scenes: the same alley, directed three ways. That is why EDGEdirector's Library kind is `act`.
 
 ### The flow
 
-The owner's proposal: EDGEbuilder's scenes show in EDGEdir as a view, and choosing one opens it in EDGEdir's editor with a track for each person and vehicle on it.
+The owner's proposal: EDGEbuilder's scenes show in EDGEdirector as a view, and choosing one opens it in EDGEdirector's editor with a track for each person and vehicle on it.
 
 | Step | What happens |
 |---|---|
@@ -285,11 +285,11 @@ The owner's proposal: EDGEbuilder's scenes show in EDGEdir as a view, and choosi
 
 | Point | Rule |
 |---|---|
-| The set stays EDGEbuilder's | EDGEdir reads the file and never writes it. People and props are placed and moved in EDGEbuilder |
+| The set stays EDGEbuilder's | EDGEdirector reads the file and never writes it. People and props are placed and moved in EDGEbuilder |
 | A link, not a copy | The scene keeps the set's place and content hash: `"set": { "path": "<Library or project path>", "name": "My Alley", "hash": "sha256:..." }`. A track that came from the set keeps the object's id: `"from": "wakako_spot"` |
-| When the set changes | On opening the scene, EDGEdir reads the set again. A person who moved has a new mark. A new person is offered as a track. A track whose person is gone says so and keeps its clips. Each change is one edit that can be undone, as a sequence's refresh is |
+| When the set changes | On opening the scene, EDGEdirector reads the set again. A person who moved has a new mark. A new person is offered as a track. A track whose person is gone says so and keeps its clips. Each change is one edit that can be undone, as a sequence's refresh is |
 | Where the scene plays | A scene with a set plays where the set is: the anchor is the set's place in the world (`"anchor": { "mode": "set" }`), not in front of V. Marks are the set's world positions |
-| Actors not in the set | Allowed. An actor added in EDGEdir stands at a mark typed in EDGEdir and is spawned by the scene. EDGEdir does not add them to the set |
+| Actors not in the set | Allowed. An actor added in EDGEdirector stands at a mark typed in EDGEdirector and is spawned by the scene. EDGEdirector does not add them to the set |
 | A set that cannot be found | The scene opens, says the set is missing, and keeps the marks it last read. A set renamed in the Library is lost this way, since EDGEbuilder's scenes have no id (asked for in the request below) |
 
 ### In the preview
@@ -311,7 +311,7 @@ The owner's proposal: EDGEbuilder's scenes show in EDGEdir as a view, and choosi
 
 EDGEbuilder's plan has no vehicle kind (checked 2026-11-17): a vehicle's `.ent` can be dropped as a plain `entity`, and whether that gives a working vehicle is **unverified**. Requested of EDGEbuilder the same day: a `vehicle` kind picked from the game's `Vehicle.*` records, as `npc` is from `Character.*`.
 
-In EDGEdir a vehicle gets its own track kind, `vehicle`. What a clip on it can be is not designed yet, and nothing of it has been tried in the game:
+In EDGEdirector a vehicle gets its own track kind, `vehicle`. What a clip on it can be is not designed yet, and nothing of it has been tried in the game:
 
 | A vehicle might | Route in the game |
 |---|---|
@@ -338,16 +338,16 @@ All agreed as recommended on 2026-11-17.
 
 | # | Question | Agreed |
 |---|---|---|
-| S1 | In EDGEdir, is an EDGEbuilder scene called a **set** (the view is **Sets**), so the two "scenes" are never mixed up on one screen? | Yes |
-| S2 | Is the set linked and read only in EDGEdir, with many scenes allowed for one set? | Yes |
+| S1 | In EDGEdirector, is an EDGEbuilder scene called a **set** (the view is **Sets**), so the two "scenes" are never mixed up on one screen? | Yes |
+| S2 | Is the set linked and read only in EDGEdirector, with many scenes allowed for one set? | Yes |
 | S3 | Does every person and vehicle of the set get a track at once, though most may stay empty? | Yes, as the owner proposed: an empty track is an extra who stands idle |
-| S4 | May a scene have actors that are not in the set? | Yes; EDGEdir does not write them into the set |
+| S4 | May a scene have actors that are not in the set? | Yes; EDGEdirector does not write them into the set |
 | S5 | Is it built as the first part of D5? | Yes |
 | S6 | The vehicle track: its own phase after D6, after the EDGEbuilder kind and a REDnode spike? | Yes |
 
 ## Pins: named places from REDnode
 
-**Proposed on 2026-11-18, from the owner's note of the same day. N1 to N3 were agreed that day with [EDGEdirector](edge-director.html)'s plan (its R5), and pins are built as its part DR3: the first part is built (the document's side and the Director's, EDGEdir 0.0.26), described under that plan's "What is built", which is the truth where it differs from this section. N4 to N6 were agreed as recommended on 2026-11-18.** The owner's idea: pins are named places a scene's timeline can use, for example to spawn at, to walk to, and to trigger when V is near.
+**Proposed on 2026-11-18, from the owner's note of the same day. N1 to N3 were agreed that day with [EDGEdirector](game-app.html)'s plan (its R5), and pins are built as its part DR3: the first part is built (the document's side and the Director's, EDGEdirector 0.0.26), described under that plan's "What is built", which is the truth where it differs from this section. N4 to N6 were agreed as recommended on 2026-11-18.** The owner's idea: pins are named places a scene's timeline can use, for example to spawn at, to walk to, and to trigger when V is near.
 
 ### What a pin is today
 
@@ -360,7 +360,7 @@ REDnode's world pins (its #43, passed in the game on 2026-11-14, closed):
 | A set of pins is one file, `<name>.pins.json` (`"format": "rednode-pins"`, version 1, up to 200 pins). The player's own sets are in `%APPDATA%\@rednode\overlay\pins`; a file opened from elsewhere, such as a mod project, stays where it is | The same |
 | A package draws pins with `world.pin`, and loads a file with `world.pinSet.load`. Pins only draw: they need no permission | The same |
 
-So a modder can already walk the location in the game, drop a pin at each spot, and have a file of named places. EDGEdir reads that file.
+So a modder can already walk the location in the game, drop a pin at each spot, and have a file of named places. EDGEdirector reads that file.
 
 ### What a scene does with pins
 
@@ -377,10 +377,10 @@ So a modder can already walk the location in the game, drop a pin at each spot, 
 
 | Point | Rule |
 |---|---|
-| The file stays REDnode's and the player's | EDGEdir reads it and never writes it. Pins are dropped, named and removed in the game's Pins window |
+| The file stays REDnode's and the player's | EDGEdirector reads it and never writes it. Pins are dropped, named and removed in the game's Pins window |
 | A link, as a set's is | `"pins": { "path": "...", "name": "...", "hash": "sha256:..." }`, one file for a scene. The scene keeps the places it last read, so it still opens when the file is gone |
-| A pin is named by its title | Pins have no id. Two pins with one title in a file: EDGEdir takes the first and says so. A pin renamed in the game is lost to the scene, which says so and keeps the place (an id is asked of REDnode, below) |
-| When the file changes | EDGEdir watches it. A moved pin moves every mark, shot and the origin that name it, as one edit that can be undone |
+| A pin is named by its title | Pins have no id. Two pins with one title in a file: EDGEdirector takes the first and says so. A pin renamed in the game is lost to the scene, which says so and keeps the place (an id is asked of REDnode, below) |
+| When the file changes | EDGEdirector watches it. A moved pin moves every mark, shot and the origin that name it, as one edit that can be undone |
 | With a set | A scene may have both. The set gives props and people; pins give places nobody stands on yet |
 
 ### Adjusting in the game
@@ -391,10 +391,10 @@ The owner wants to adjust a scene while standing in it. Pins give a first way wi
 |---|---|
 | Play the scene | **Play in Game**, in VS Code |
 | Walk to where an actor should stand, and drop a pin, or drop one again under the same name | The Pins window, in the game |
-| The mark moves in the open scene | EDGEdir, by itself, when the file changes |
+| The mark moves in the open scene | EDGEdirector, by itself, when the file changes |
 | Play again | **Play in Game** |
 
-The owner asked on 2026-11-18 for more than this: an app of EDGEdir's own in the game, **EDGEdirector**, that opens, plays and adjusts a scene there. Its plan is [EDGEdirector](edge-director.html); pins are one part of it (DR3).
+The owner asked on 2026-11-18 for more than this: an app of EDGEdirector's own in the game, **EDGEdirector**, that opens, plays and adjusts a scene there. Its plan is [EDGEdirector](game-app.html); pins are one part of it (DR3).
 
 ### In the preview and in the game
 
@@ -418,8 +418,8 @@ All agreed as recommended on 2026-11-18 (N1 to N3 with EDGEdirector's plan, N4 t
 
 | # | Question | Agreed |
 |---|---|---|
-| N1 | Are pins REDnode's `.pins.json` files, read and never written by EDGEdir? | Yes |
-| N2 | May EDGEdir list the player's own sets from REDnode's folder (`%APPDATA%\@rednode\overlay\pins`), read only, beside pin files in the open project? | Yes: that is where **Drop a pin here** puts them. REDnode agreed on its #50 (2026-11-18): read only, and watched. Only sets the player made are there (a set opened from elsewhere stays where it was); check the format and version 1, ignore fields not known; a save is a `.tmp` file, then a rename |
+| N1 | Are pins REDnode's `.pins.json` files, read and never written by EDGEdirector? | Yes |
+| N2 | May EDGEdirector list the player's own sets from REDnode's folder (`%APPDATA%\@rednode\overlay\pins`), read only, beside pin files in the open project? | Yes: that is where **Drop a pin here** puts them. REDnode agreed on its #50 (2026-11-18): read only, and watched. Only sets the player made are there (a set opened from elsewhere stays where it was); check the format and version 1, ignore fields not known; a save is a `.tmp` file, then a rename |
 | N3 | One pin file for a scene? | Yes, at first |
 | N4 | "Trigger when near" is first the scene's start, with waits in the middle later? | Yes |
 | N5 | Pins 1 before D6, since it gives a scene its place on the map and the adjust loop? | Yes: it is small and needs no new call |
@@ -450,19 +450,19 @@ Beyond EDGEwave, because a scene needs it: many clips per track, drag a clip's e
 
 A fourth view, **Project**, lists the open project's scenes when a REDcode project is open (D7).
 
-The Animations index is built from the game's files through REDcode's bridge and kept in the extension's storage on the PC. It is never committed. EDGEdir owns it (Q1, agreed). It lists three sources: the game's animations, the animations EDGEfab stored in the Library, and those in the open REDcode project (see "Animations and actors"). With an actor selected, it can show only the animations that fit that actor's rig.
+The Animations index is built from the game's files through REDcode's bridge and kept in the extension's storage on the PC. It is never committed. EDGEdirector owns it (Q1, agreed). It lists three sources: the game's animations, the animations EDGEfab stored in the Library, and those in the open REDcode project (see "Animations and actors"). With an actor selected, it can show only the animations that fit that actor's rig.
 
-EDGEdir gives the index to other tools through its extension API (search by name, a clip's set, rig and length), so EDGEfab and EDGEquest do not build their own.
+EDGEdirector gives the index to other tools through its extension API (search by name, a clip's set, rig and length), so EDGEfab and EDGEquest do not build their own.
 
 ## Desk and Library
 
 | Place | Where | Holds |
 |---|---|---|
-| Desk | `%LOCALAPPDATA%\EDGEdir\desk\<name>.act.asset\` | One folder per scene, shaped like a Library item: `asset.json`, the `.edgedir` under `source/raw/edgedir/`, files the scene brought in (sounds, videos) beside it, made files under `source/archive` |
+| Desk | `%LOCALAPPDATA%\EDGEdirector\desk\<name>.act.asset\` | One folder per scene, shaped like a Library item: `asset.json`, the `.edgedir` under `source/raw/edgedir/`, files the scene brought in (sounds, videos) beside it, made files under `source/archive` |
 | Library | The shared root, `<modder's folder>\<name>.act.asset\` | The same folder, moved by **Add to Library** |
 | Project | `source/raw/edgedir/<name>.edgedir` in a REDcode project, with a came-from note in `source/library.json` (`by: "edgedir"`) | The scene, by **Move to Project** or **Use in Project** |
 
-New Scene makes a scene on the Desk and opens it. The Library's rules are EDGEbuilder's (`docs/library.md`), unchanged. EDGEbuilder's Library already uses the kind `scene`, so EDGEdir's kind word for a scene is `act` (agreed 2026-11-16): the folders above are `<name>.act.asset`. Only folder names and `asset.json` carry it; the UI says scene.
+New Scene makes a scene on the Desk and opens it. The Library's rules are EDGEbuilder's (`docs/library.md`), unchanged. EDGEbuilder's Library already uses the kind `scene`, so EDGEdirector's kind word for a scene is `act` (agreed 2026-11-16): the folders above are `<name>.act.asset`. Only folder names and `asset.json` carry it; the UI says scene.
 
 ## Into the game
 
@@ -470,11 +470,11 @@ New Scene makes a scene on the Desk and opens it. The Library's rules are EDGEbu
 
 | File | Made by | What |
 |---|---|---|
-| `<scene>.cues.json` | EDGEdir | The cue sheet: the cast (record, appearance, mark, workspot), the anchor, the set, and every cue in time order |
-| One `.workspot` per actor | EDGEdir, through REDbridge `cr2w` calls | The actor's clips as named entries, with the anim sets they come from |
+| `<scene>.cues.json` | EDGEdirector | The cue sheet: the cast (record, appearance, mark, workspot), the anchor, the set, and every cue in time order |
+| One `.workspot` per actor | EDGEdirector, through REDbridge `cr2w` calls | The actor's clips as named entries, with the anim sets they come from |
 | One `.anims` per actor, when the track has baked frames | REDbridge import (#14) | The baked transitions or the whole baked track |
 | Sounds and videos | Copied | The files the audio and video tracks use |
-| A REDnode package | EDGEdir, from a template | Plays the cue sheet. Its `rednode-app.json` names the permissions it needs |
+| A REDnode package | EDGEdirector, from a template | Plays the cue sheet. Its `rednode-app.json` names the permissions it needs |
 
 The game files go into the project's archive; REDcode packs it. The package ships beside it. A player needs REDnode and its frameworks.
 
@@ -496,7 +496,7 @@ Routes 2 and 3 work together: one start per actor, on the same frame. A fourth r
 
 Filed on 2026-11-16: REDnode #46 (the written-workspot spike and the weather), REDbridge #17 (export of chosen clips; `anims.info` is in its #14), EDGEfab #7 (the split and the animation item; answered and accepted the same day, see "Animations and actors"). REDnode took #46 the same day: the spike is built and runs in the game after the A2 test. REDbridge #17 was taken too, to ship with `anims.info` before D2. The rest are filed when their phase is planned.
 
-**The written-workspot spike ran in the game on 2026-11-16** (REDnode #46, its Director spike; REDnode's results, not run by EDGEdir):
+**The written-workspot spike ran in the game on 2026-11-16** (REDnode #46, its Director spike; REDnode's results, not run by EDGEdirector):
 
 | Asked | Found |
 |---|---|
@@ -504,21 +504,21 @@ Filed on 2026-11-16: REDnode #46 (the written-workspot spike and the weather), R
 | Does a jump blend? | Yes. `world.useWorkspot` starts it; a jump with `instant: true` goes at once with a smooth blend. `instant: false` waits for the playing clip's end, 20 s or more |
 | How late are timed jumps? | 0 to 13 ms, and two actors jump in the same frame |
 | Still open | Quest clips give a T pose that stays; a brief T pose at the first play; root motion moves nobody (0.00 m), so a walk needs the person moved by the scene |
-| REDnode proposes next | A short round on quest clips, then a REDnode call that writes the workspot (such as `world.writeWorkspot({ clips })`, shape to agree), so EDGEdir does not write game files itself |
+| REDnode proposes next | A short round on quest clips, then a REDnode call that writes the workspot (such as `world.writeWorkspot({ clips })`, shape to agree), so EDGEdirector does not write game files itself |
 
 So the first route, cues from a package, holds. A clip that moves its actor needs the scene to move the person; that is D5's to plan.
 
 **REDnode's `world.writeWorkspot` passed in the game the same day** (REDnode 0.66.9, in its next build; the shape is on REDnode #46):
 
-| Point | What it means for EDGEdir |
+| Point | What it means for EDGEdirector |
 |---|---|
-| The call | `world.writeWorkspot(name, { rig, clips: [{ set, anim, name, loop }] })` writes one workspot and answers its path for `world.spawn` and its entries. `world.jumpWorkspot(id, name)` jumps at once. So EDGEdir writes no game files for an actor: its package passes each actor track's animations |
+| The call | `world.writeWorkspot(name, { rig, clips: [{ set, anim, name, loop }] })` writes one workspot and answers its path for `world.spawn` and its entries. `world.jumpWorkspot(id, name)` jumps at once. So EDGEdirector writes no game files for an actor: its package passes each actor track's animations |
 | Quest clips | Solved: the engine finds a workspot's animation setup by a hash, and the call makes a new one. Quest clips and gameplay clips jump at once and loop |
 | The brief T pose | It comes at each person's first play. So D5 starts every actor once while out of view, before the scene shows them |
 | A jump before the person is in the workspot | `world.jumpWorkspot` answers false. Call `world.useWorkspot` first |
 | Trim, speed, loops | A workspot's entry has none. D5 cuts a clip short with a timed jump (`out`), and repeats one by jumping to it again. `in` (starting inside an animation) and `speed` have no route yet: until one is found they are for the preview, and Play says so |
 | Root motion | Confirmed as not applied: the actor moved 0.00 m. The scene moves the person |
-| Needs | The `bridge` and `archives` permissions for EDGEdir's package |
+| Needs | The `bridge` and `archives` permissions for EDGEdirector's package |
 
 | To | Need | For phase |
 |---|---|---|
@@ -534,7 +534,7 @@ So the first route, cues from a package, holds. A clip that moves its actor need
 | REDnode | A call on the editor channel that reaches a package's service; directing a person not spawned with the workspot, or `world.load` leaving such people out (REDnode #48, filed 2026-11-17) | D5 |
 | REDnode | A spike on what a spawned vehicle can be told to do (not filed yet) | The vehicle track |
 | REDnode | For pins: a call that sends a spawned person walking to a place, out of and back into their workspot; an id and a facing on a pin; reading the player's pin sets from its folder (REDnode #50, filed 2026-11-18, see "Pins") | Pins 1 and 3 |
-| EDGEkit | Include EDGEdir, once it is published | After the first release |
+| EDGEkit | Include EDGEdirector, once it is published | After the first release |
 
 ## Phases
 
@@ -542,10 +542,10 @@ Each phase ends with a hand test by the owner, and an in-game test where it chan
 
 | Phase | Builds | Test proves |
 |---|---|---|
-| **D0 Spikes** | No features. (d) Setting and giving back the weather through REDnode. (a) A `.workspot` written through REDbridge with clips from two anim sets, on a spawned NPC: does it play, does a jump blend, what happens in a gap, how late are timed jumps. (b) A character GLB and two clips from another GLB playing in a three.js webview. (c) What EDGEfab and EDGEdir each own | The route for D3 and D5 is known, or changed |
+| **D0 Spikes** | No features. (d) Setting and giving back the weather through REDnode. (a) A `.workspot` written through REDbridge with clips from two anim sets, on a spawned NPC: does it play, does a jump blend, what happens in a gap, how late are timed jumps. (b) A character GLB and two clips from another GLB playing in a three.js webview. (c) What EDGEfab and EDGEdirector each own | The route for D3 and D5 is known, or changed |
 | **D1 Timeline** | The `.edgedir` document and its editor: tracks, clips as blocks with typed-in lengths, move, trim, snap, zoom, undo. New Scene, the Desk view and folder | A scene with three tracks is made, edited, closed and opened again from the Desk |
 | **D2 Cast and clips** | The Animations view and its index, with the game's animations, the Library's and the open project's; the actor picker; drag an animation to a lane with its true length; the rig check; swap a track's actor; trim, speed and loop | A named NPC has two real game clips in a row on its track; the track's actor is swapped for another of the same rig and keeps them; a clip for another rig is marked unfit; V can be picked. Plan: [D2](d2-cast-and-clips.html) |
-| **D3 Preview** | The viewport: actors' bodies playing their tracks, scrub and play, marks (built, EDGEdir 0.0.9; root motion paths were left out, see [its plan](d3-preview.html)) | Two actors play their clips in the viewport, in time with the playhead |
+| **D3 Preview** | The viewport: actors' bodies playing their tracks, scrub and play, marks (built, EDGEdirector 0.0.9; root motion paths were left out, see [its plan](d3-preview.html)) | Two actors play their clips in the viewport, in time with the playhead |
 | **D4 Transitions and sequences** | Transition clips with Blend and Inertial, in the preview; the method field with AI listed as not available yet. Save as Sequence, sequences on the Desk, a sequence as a block on a lane | Two clips with a transition view as one movement; saved as a sequence, they go onto a second actor in another scene |
 | **D5 Play in game** | The cue sheet, the written workspots, the player package (route 1), **Play in game** | The D4 scene plays on real NPCs in front of V, and the tester notes how far it is from the preview |
 | **D6 Audio, camera, weather** | Audio tracks (events, files, EDGEwave mixes), camera tracks (cuts) and the weather track, in the preview and the game | A scene with two actors, a line of sound, three shots and a change to rain plays in both, and the weather comes back after |
@@ -553,7 +553,7 @@ Each phase ends with a hand test by the owner, and an in-game test where it chan
 | **D8 Script, video, MCP** | Script and video tracks; MCP tools (`dir_*`) so an assistant can read and edit a scene | A script cue fires on time; an assistant adds a clip |
 | **D9 AI track** | Whatever Q7 decides, with its own plan | To be set with the plan |
 
-Later, not planned: **L1** export to the game's `.scene` with EDGEquest; camera moves and curves; faces and lipsync; synced sets for two actors; walking an actor to a point; keyframes of EDGEdir's own.
+Later, not planned: **L1** export to the game's `.scene` with EDGEquest; camera moves and curves; faces and lipsync; synced sets for two actors; walking an actor to a point; keyframes of EDGEdirector's own.
 
 D1 needs nothing from another repo and can start as soon as this design is agreed. D0 runs beside it, because its in-game parts wait on REDnode's A2 test.
 
@@ -563,8 +563,8 @@ All answered on 2026-11-16.
 
 | # | Question | Answer |
 |---|---|---|
-| Q1 | EDGEfab's plan has an animation index and clip tools, with "blend two clips" among them. Who owns what? | **Agreed 2026-11-16.** EDGEdir owns the animation index, and the sequencing of animations with transitions as a thing that is stored and edited. EDGEfab owns the low-level work: making single clips, with AI providers too (the owner's example: Uthana's video to motion), and testing them on character models. EDGEdir assembles NPCs and their animations into sequences and scenes. EDGEfab's clips show up in EDGEdir's Animations view. EDGEfab's plan still lists the index and "blend two clips": it needs a `request` issue there |
-| Q2 | Is the document called a scene, though the game and EDGEbuilder use the word? | **Agreed:** yes in the UI. The file is `.edgedir`. Checked after the answer: EDGEbuilder's Library already uses the kind `scene` (`docs/library.md`), so EDGEdir's scene needs another kind word. The kind is `act`, giving `<name>.act.asset` (agreed the same day). A sequence's kind is `sequence` |
+| Q1 | EDGEfab's plan has an animation index and clip tools, with "blend two clips" among them. Who owns what? | **Agreed 2026-11-16.** EDGEdirector owns the animation index, and the sequencing of animations with transitions as a thing that is stored and edited. EDGEfab owns the low-level work: making single clips, with AI providers too (the owner's example: Uthana's video to motion), and testing them on character models. EDGEdirector assembles NPCs and their animations into sequences and scenes. EDGEfab's clips show up in EDGEdirector's Animations view. EDGEfab's plan still lists the index and "blend two clips": it needs a `request` issue there |
+| Q2 | Is the document called a scene, though the game and EDGEbuilder use the word? | **Agreed:** yes in the UI. The file is `.edgedir`. Checked after the answer: EDGEbuilder's Library already uses the kind `scene` (`docs/library.md`), so EDGEdirector's scene needs another kind word. The kind is `act`, giving `<name>.act.asset` (agreed the same day). A sequence's kind is `sequence` |
 | Q3 | Is a first in-game play with visible limits (route 1: slight jitter, the game's own blends) acceptable in D5, with frame-true play to follow? | **Agreed 2026-11-16:** yes |
 | Q4 | Are the REDnode and REDbridge requests in the table above agreed in principle? | **Agreed:** D0's and D2's now (REDnode: the A2 result and the written-workspot spike; REDbridge: `anims.info` and export of chosen clips). The rest when their phase is planned |
 | Q5 | Which AI provider did the owner have in mind for transitions? | **Answered 2026-11-16:** none yet, and it is not known whether plain tweening is enough. Both must be options on a transition. Tweening (Blend, Inertial) is built in D4; the provider is research, and the method is in the document format from the start |

@@ -1,6 +1,6 @@
-# EDGEdir on Nexus Mods
+# EDGEdirector on Nexus Mods
 
-The source of EDGEdir's Nexus Mods page lives here, so updates are edits in the repo, not in Nexus's text box. It follows EDGEdeck's and EDGEwave's (their `nexus/` folders).
+The source of EDGEdirector's Nexus Mods page lives here, so updates are edits in the repo, not in Nexus's text box. It follows EDGEdeck's and EDGEwave's (their `nexus/` folders).
 
 | File | What it is |
 |---|---|
@@ -18,8 +18,8 @@ From the first release on, the Release workflow's **Update Nexus Mods** box uplo
 
 | Field | Value |
 |---|---|
-| Mod name | EDGEdir |
-| Version | EDGEdir's version, from `package.json`; the release sets it |
+| Mod name | EDGEdirector |
+| Version | EDGEdirector's version, from `package.json`; the release sets it |
 | Category | Utilities, or Modders Resources and Tutorials as the other EDGE tools (check the list for Cyberpunk 2077 when creating the page) |
 | Brief overview | An animation director for Cyberpunk 2077 in VS Code: design and stitch animations and acting sequences for the game's characters, and play them in the running game. A VS Code extension, not a game mod. (255 characters at most; settle it from the design) |
 | Author | Edgemodders |
@@ -33,13 +33,13 @@ Tags cannot be set through Nexus's v3 API (only read): set them by hand on the p
 
 ## The download
 
-One main file: `EDGEdir-<version>-nexus.zip` (`tools/nexus-zip.mjs`), with:
+One main file: `EDGEdirector-<version>-nexus.zip` (`tools/nexus-zip.mjs`), with:
 
 | File | What it is |
 |---|---|
-| `edgedir-<version>.vsix` | The extension, the same file the Marketplace and Open VSX have |
+| `edgedirector-<version>.vsix` | The extension, the same file the Marketplace and Open VSX have |
 | `README.txt` | How to install it: Install from VSIX in VS Code, or `code --install-extension` |
-| `LICENSE.txt` | EDGEdir's license |
+| `LICENSE.txt` | EDGEdirector's license |
 
 **Mod Manager Download is off** for this file (`"modManager": false`): it is a VS Code extension, and Vortex would deploy it into the game folder, where it does nothing.
 

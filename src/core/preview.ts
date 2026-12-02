@@ -1,5 +1,5 @@
 // The preview's files (D3.1): each body and each animation the 3D view shows is exported once
-// through REDbridge's project.export into EDGEdir's folder on the PC, as a .glb, and found there
+// through REDbridge's project.export into EDGEdirector's folder on the PC, as a .glb, and found there
 // the next time. Bodies are exported without materials (docs/d3-preview.md, "What the spike found").
 // The files are the modder's own game's and are never committed. No VS Code imports.
 import * as crypto from "node:crypto";
@@ -65,7 +65,7 @@ export class PreviewStore {
   private queue: Promise<unknown> = Promise.resolve();
   private readonly running = new Map<string, Promise<PreviewFile>>();
 
-  /** `dir` is EDGEdir's cache folder on the PC. */
+  /** `dir` is EDGEdirector's cache folder on the PC. */
   constructor(readonly dir: string) {}
 
   /** The folder the page may read: every file the preview loads is in it. */
@@ -140,7 +140,7 @@ export class PreviewStore {
     return this.once(game, bodyKey(want), async (file) => {
       if (want.player) {
         const base = baseBodyFor(want.rig ?? "");
-        if (!base) throw new Error("EDGEdir knows no base body for this rig (only the feminine and masculine base rigs have one)");
+        if (!base) throw new Error("EDGEdirector knows no base body for this rig (only the feminine and masculine base rigs have one)");
         await this.export(bridge, base.mesh, { rigs: base.rigs, meshMaterials: false }, file);
         return [`${base.label}, standing in for your V`];
       }

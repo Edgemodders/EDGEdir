@@ -9,7 +9,7 @@ import { AnimIndex, isNoSuchMethod } from "../src/core/animIndex";
 import { AnimSets } from "../src/core/animSets";
 import { addAnimClip, addClip, addTrack, EditError, findClip, formatDoc, newDoc, parseDoc, playLength, playOf, setActor, setPlay, splitClip, trimClip, unfit, type SceneDoc } from "../src/doc";
 
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-anim-"));
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-anim-"));
 const W = "base\\made_up\\woman.rig";
 const M = "base\\made_up\\man.rig";
 

@@ -1,6 +1,6 @@
 // EDGEdirector's stage manager: what the window asks, done with the Desk (floor.ts) and the
 // player (play.mjs), and the state the window shows. DR1: open, play, go to a moment, stop, the
-// cast. DR2: adjust, each one a change to the scene's file made with EDGEdir's own edits, and
+// cast. DR2: adjust, each one a change to the scene's file made with EDGEdirector's own edits, and
 // shown at once on the people in the game. The game's calls are handed in, so this runs in a unit
 // test and in a stand-in with no game. No `rednode` in here.
 import * as crypto from "node:crypto";
@@ -33,7 +33,7 @@ export interface PlayerLike {
 export interface StageDeps {
   player: PlayerLike;
   version: string;
-  /** The Desk's folder, and the folder EDGEdir and the Director share. */
+  /** The Desk's folder, and the folder EDGEdirector and the Director share. */
   desk: string;
   playDir: string;
   /** Called with the whole state at every change. */
@@ -162,7 +162,7 @@ export class Stage {
     if (a?.id !== undefined) this.pinId = await this.deps.pin(a.id, a.name).catch(() => undefined);
   }
 
-  /** A request from EDGEdir in VS Code (the play folder): the sheet is the editor's, which may be newer than the file. */
+  /** A request from EDGEdirector in VS Code (the play folder): the sheet is the editor's, which may be newer than the file. */
   async fromEditor(request: { do?: string; file?: string }): Promise<void> {
     await this.unpin();
     if (request.do === "stop") {

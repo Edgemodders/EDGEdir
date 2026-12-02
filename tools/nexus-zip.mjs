@@ -1,4 +1,4 @@
-// Builds the Nexus Mods file from the packaged extension: dist/EDGEdir-<version>-nexus.zip with the
+// Builds the Nexus Mods file from the packaged extension: dist/EDGEdirector-<version>-nexus.zip with the
 // .vsix, how to install it, and the license. Run after the vsix is packaged (npm run package, or the
 // Release workflow's Package step), which uploads it to Nexus with Update Nexus Mods ticked.
 //   node tools/nexus-zip.mjs
@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { name, version } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 const vsix = [path.join(root, "dist", `${name}-${version}.vsix`), path.join(root, `${name}-${version}.vsix`)].find((p) => fs.existsSync(p));
 const stage = path.join(root, "dist", "nexus");
-const zip = path.join(root, "dist", `EDGEdir-${version}-nexus.zip`);
+const zip = path.join(root, "dist", `EDGEdirector-${version}-nexus.zip`);
 
 if (!vsix) throw new Error(`${name}-${version}.vsix is missing: package the extension first (npm run package)`);
 fs.rmSync(stage, { recursive: true, force: true });
@@ -23,7 +23,7 @@ fs.copyFileSync(path.join(root, "LICENSE"), path.join(stage, "LICENSE.txt"));
 fs.writeFileSync(
   path.join(stage, "README.txt"),
   [
-    `EDGEdir ${version}: the animation director for Cyberpunk 2077, in VS Code.`,
+    `EDGEdirector ${version}: the animation director for Cyberpunk 2077, in VS Code.`,
     "",
     "This is a VS Code extension, not a game mod. Do not install it with Vortex.",
     "",
@@ -31,18 +31,18 @@ fs.writeFileSync(
     "  1. In VS Code (or VSCodium, or EDGEkit), open the Extensions view (Ctrl+Shift+X).",
     "  2. Click ... at its top, choose Install from VSIX..., and pick",
     `     ${path.basename(vsix)} from this folder.`,
-    "  3. Open EDGEdir in the side bar.",
+    "  3. Open EDGEdirector in the side bar.",
     "",
     "Or from a terminal:",
     `  code --install-extension ${path.basename(vsix)}`,
     "",
     "The same extension is on the VS Code Marketplace and Open VSX (search for",
-    "EDGEdir), where it updates itself.",
+    "EDGEdirector), where it updates itself.",
     "",
     "Needs Windows 10 or 11, VS Code 1.90 or later, and Cyberpunk 2077.",
     "",
-    "Docs: https://edgemodders.github.io/EDGEdir/",
-    "Source and issues: https://github.com/Edgemodders/EDGEdir",
+    "Docs: https://edgemodders.github.io/EDGEdirector/",
+    "Source and issues: https://github.com/Edgemodders/EDGEdirector",
     "",
   ].join("\r\n"),
 );

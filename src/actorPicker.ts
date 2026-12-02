@@ -26,7 +26,7 @@ export async function pickActor(game: Game, doc: SceneDoc, track: Track): Promis
 
   const vOffered = !taken || taken.id === track.id;
   if (!rows.length) {
-    void vscode.window.showWarningMessage(`EDGEdir: the game's characters could not be read (see the Animations view), and V is already on the track "${taken?.name}". There is nobody to choose just now.`);
+    void vscode.window.showWarningMessage(`EDGEdirector: the game's characters could not be read (see the Animations view), and V is already on the track "${taken?.name}". There is nobody to choose just now.`);
     return undefined;
   }
   const note =
@@ -42,12 +42,12 @@ export async function pickActor(game: Game, doc: SceneDoc, track: Track): Promis
   actor.entity = entry.entity;
   let appearances: string[] = [];
   try {
-    const facts = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: `EDGEdir: reading ${castLabel(entry)}` }, () => game.entity(entry.entity));
+    const facts = await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title: `EDGEdirector: reading ${castLabel(entry)}` }, () => game.entity(entry.entity));
     if (facts.rig) actor.rig = facts.rig;
     appearances = facts.appearances;
   } catch (e) {
     // Without the game the actor is still named; its rig is read the next time the bridge is there.
-    void vscode.window.showWarningMessage(`EDGEdir could not read ${castLabel(entry)}'s entity, so its rig is not known yet: ${(e as Error).message}`);
+    void vscode.window.showWarningMessage(`EDGEdirector could not read ${castLabel(entry)}'s entity, so its rig is not known yet: ${(e as Error).message}`);
   }
 
   // V's looks are the modder's own, from the save, so there is nothing to choose.

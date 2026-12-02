@@ -46,9 +46,9 @@ test("a new scene goes to text and back unchanged", () => {
 
 test("parse refuses what is not a scene, in words", () => {
   assert.throws(() => parseDoc("{"), /Not valid JSON/);
-  assert.throws(() => parseDoc("[]"), /Not an EDGEdir scene/);
-  assert.throws(() => parseDoc('{"edgewave":2}'), /Not an EDGEdir scene/);
-  assert.throws(() => parseDoc('{"edgedir":2,"tracks":[]}'), /newer EDGEdir/);
+  assert.throws(() => parseDoc("[]"), /Not an EDGEdirector scene/);
+  assert.throws(() => parseDoc('{"edgewave":2}'), /Not an EDGEdirector scene/);
+  assert.throws(() => parseDoc('{"edgedir":2,"tracks":[]}'), /newer EDGEdirector/);
   assert.throws(() => parseDoc('{"edgedir":1}'), /tracks are missing/);
   assert.throws(() => parseDoc('{"edgedir":1,"tracks":[{"id":"t1","kind":"prop","clips":[]}]}'), /Track 1's kind/);
   assert.throws(() => parseDoc('{"edgedir":1,"tracks":[{"id":"t1","kind":"audio","clips":[{"id":"t1","kind":"audio","start":0,"length":1}]}]}'), /already taken/);

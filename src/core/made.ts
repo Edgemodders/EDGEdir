@@ -1,11 +1,11 @@
 // Made animations (D2.7): the ones EDGEfab stores, each by itself, in the EDGE Library and in the
 // open REDcode project. The shape is EDGEfab's, agreed on its issue #7 (docs/design.md, "Animations
-// and actors"); EDGEdir only reads it. No VS Code imports.
+// and actors"); EDGEdirector only reads it. No VS Code imports.
 //
 //   Library:  <any folder>\<name>.anim.asset\asset.json   { kind: "anim", id, name, main, anim: {...} }
 //             the clip is the item's `main` when that is a .glb, else the first .glb under its source\raw
 //   Project:  source\raw\<mod>\anims\<name>\<name>.edgefab.json   { kind: "anim", id, anim: {...} }
-//             beside its <name>.glb. The record is what EDGEdir finds it by, not the folder.
+//             beside its <name>.glb. The record is what EDGEdirector finds it by, not the folder.
 //   The facts, in both: anim: { rig, seconds, fps, rootMotion, loop, name }
 import * as fs from "node:fs";
 import * as os from "node:os";
@@ -58,7 +58,7 @@ const readJson = (file: string): Json | undefined => {
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
-/** The item from its facts, or none when it has no id or no length: EDGEdir could not place it on a lane. */
+/** The item from its facts, or none when it has no id or no length: EDGEdirector could not place it on a lane. */
 function made(source: MadeAnim["source"], data: Json, title: string, file: string, where: string): MadeAnim | undefined {
   const anim = data.anim && typeof data.anim === "object" ? (data.anim as Json) : undefined;
   const id = str(data.id);

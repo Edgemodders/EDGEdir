@@ -1,4 +1,4 @@
-// The Desk: EDGEdir's own scratch space, where scenes wait until they go into a project or the
+// The Desk: EDGEdirector's own scratch space, where scenes wait until they go into a project or the
 // Library. One folder a scene, in the shared Library's item shape (EDGEbuilder's docs/library.md,
 // "Shared rules"), so Add to Library (D7) is a copy:
 //   <desk>\<name>.act.asset\asset.json
@@ -22,10 +22,10 @@ const endingOf = (kind: DeskKind) => `.${kind}.asset`;
 const extensionOf = (kind: DeskKind) => (kind === SeqKind ? SeqExtension : Extension);
 const wordOf = (kind: DeskKind) => (kind === SeqKind ? "sequence" : "scene");
 
-/** The Desk's folder: `%LOCALAPPDATA%\EDGEdir\desk`. */
+/** The Desk's folder: `%LOCALAPPDATA%\EDGEdirector\desk`. */
 export function deskDir(): string {
   const local = process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local");
-  return path.join(local, "EDGEdir", "desk");
+  return path.join(local, "EDGEdirector", "desk");
 }
 
 /** A scene's `asset.json`: the fields every EDGE tool relies on. */

@@ -26,7 +26,7 @@ export class SetsView implements vscode.TreeDataProvider<SetItem> {
   sets(): SetFile[] {
     const { library, project } = this.roots();
     this.list = findSets(library, project?.dir);
-    void vscode.commands.executeCommand("setContext", "edgedir.sets", !library && !project ? "noRoot" : this.list.length ? "some" : "none");
+    void vscode.commands.executeCommand("setContext", "edgedirector.sets", !library && !project ? "noRoot" : this.list.length ? "some" : "none");
     return this.list;
   }
 
@@ -67,7 +67,7 @@ export class SetsView implements vscode.TreeDataProvider<SetItem> {
       t.description = "scene";
       t.tooltip = item.scene.file;
       t.contextValue = "setScene";
-      t.command = { command: "edgedir.openScene", title: "Open", arguments: [vscode.Uri.file(item.scene.file)] };
+      t.command = { command: "edgedirector.openScene", title: "Open", arguments: [vscode.Uri.file(item.scene.file)] };
       return t;
     }
     const s = item.set;

@@ -9,7 +9,7 @@ import { baseBodyFor, entityNotes, PreviewStore, type PreviewBridge } from "../s
 import { addTrack, EditError, formatDoc, markOf, moveTrack, newDoc, parseDoc, setActor, setMark, setTrack, type Clip, type Track } from "../src/doc";
 import { bodies, bodyKey, bodyWant, clipKey, clipsNear, clipWant, poseAt } from "../src/pose";
 
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-preview-"));
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-preview-"));
 const W = "base\\made_up\\woman.rig";
 const M = "base\\made_up\\man.rig";
 const anim = (name: string, seconds: number, rig = W) => ({ set: "base\\made_up\\a.anims", name, rig, seconds });

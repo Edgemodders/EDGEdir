@@ -4,7 +4,7 @@ title: D4 Transitions
 
 # <span class="y">D4</span> Transitions and sequences
 
-**Status: agreed by the owner on 2026-11-16 (all five questions as recommended). Both parts are built: D4a Transitions (EDGEdir 0.0.12) and D4b Sequences (0.0.13). Their hand tests ran by script on 0.0.13: D4b passed 19 of 19; D4a failed three steps (the body jumped at a join under a transition), which were fixed in 0.0.14 and passed their rerun ([Tests](testing.html)). Every step of both tests has now passed by script.** What is built is at the end.
+**Status: agreed by the owner on 2026-11-16 (all five questions as recommended). Both parts are built: D4a Transitions (EDGEdirector 0.0.12) and D4b Sequences (0.0.13). Their hand tests ran by script on 0.0.13: D4b passed 19 of 19; D4a failed three steps (the body jumped at a join under a transition), which were fixed in 0.0.14 and passed their rerun ([Tests](testing.html)). Every step of both tests has now passed by script.** What is built is at the end.
 
 D4 is the fourth phase of the [design](design.html). It makes the transition clip do something: two animation clips joined by one view as one movement in the 3D preview. And it makes a run of clips and transitions a thing that is stored by itself and used again: a sequence. Nothing in D4 plays in the game (D5), and nothing in D4 makes new game files (D7).
 
@@ -17,7 +17,7 @@ Two clips with a transition view as one movement in the preview. Saved as a sequ
 | Fact | From | Consequence |
 |---|---|---|
 | A transition clip already lies on an actor lane, over its neighbours, with a start and a length. It does nothing yet | D1 | D4 gives it a method and an ease, and the preview reads them |
-| The preview shows one clip per actor at a time: the clip under the playhead, or the last one, looping, in a gap | D3 (`src/pose.ts`) | A transition is two clips shown at once, mixed. The page's player (three.js) mixes two animations by weight; EDGEdir has not done it yet (**unverified**) |
+| The preview shows one clip per actor at a time: the clip under the playhead, or the last one, looping, in a gap | D3 (`src/pose.ts`) | A transition is two clips shown at once, mixed. The page's player (three.js) mixes two animations by weight; EDGEdirector has not done it yet (**unverified**) |
 | In the game a jump from one clip to the next blends by itself: "a jump with `instant: true` goes at once with a smooth blend" | REDnode #46's spike | The game's own blend starts **at the jump**, which is the next clip's start. REDnode's answer from the files (below): it looks like inertialization, about 0.5 s, perhaps settable for each clip; nothing is measured yet |
 | New animation frames cannot reach the game: REDbridge has no `.anims` import (#14) | The design | Whatever the preview shows beyond the game's own blend stays in the preview until baking (D7). The preview must say so |
 | Clips play in place: no root motion in the preview or the game | D3, REDnode | The design's "root motion is matched first" is left out of D4 |
@@ -133,7 +133,7 @@ REDnode also found the game's own authored transition in a workspot (`customTran
 
 ## What is built
 
-**D4a Transitions, EDGEdir 0.0.12 (2026-11-16).**
+**D4a Transitions, EDGEdirector 0.0.12 (2026-11-16).**
 
 | Part | Where | What it does |
 |---|---|---|
@@ -142,7 +142,7 @@ REDnode also found the game's own authored transition in a workspot (`customTran
 | D4.3 Inertial | the same | The difference between A's pose and B's pose where B starts is measured once for a join, bone by bone (rotation and place), and the share of it is added on top of B's pose. What is added is taken back before the player sets the next pose |
 | D4.4 Inspector and lane | `webview/editor.ts` | Method (AI greyed, "no provider yet"), Ease, Length, **Joins**, a sentence on the method and one on the game. A transition that joins nothing is dimmed; one the game will not match has a yellow bar at its start. A clip with no transition leading into it says the preview cuts and the game will blend. **Add Transition** goes to the nearest join |
 
-Checked: 6 unit tests (`test/transition.test.ts`). In a plain browser with real clips from the game (`tools/preview-sample.ts` now adds a Blend and an Inertial transition): under the Blend, both clips show in `edgedirPreview.state()` with the share running from 1 to 0; under the Inertial, the body's pose where the second clip starts is the same as the frame before (no jump), halfway it is between, and at the end it is the second clip's own.
+Checked: 6 unit tests (`test/transition.test.ts`). In a plain browser with real clips from the game (`tools/preview-sample.ts` now adds a Blend and an Inertial transition): under the Blend, both clips show in `edgedirectorPreview.state()` with the share running from 1 to 0; under the Inertial, the body's pose where the second clip starts is the same as the frame before (no jump), halfway it is between, and at the end it is the second clip's own.
 
 What differs from the plan, or was settled in building:
 
@@ -153,7 +153,7 @@ What differs from the plan, or was settled in building:
 | The mark | By the place alone, as the plan says: it shows on a transition that does not start at B's start, and on AI. It does not tell Blend from Inertial until REDnode has measured the game's join |
 | A clip made for another rig | It is not joined to: a transition over it reaches the next clip that fits, or joins nothing |
 
-**D4b Sequences, EDGEdir 0.0.13 (2026-11-16).**
+**D4b Sequences, EDGEdirector 0.0.13 (2026-11-16).**
 
 | Part | Where | What it does |
 |---|---|---|

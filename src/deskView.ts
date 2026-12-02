@@ -5,7 +5,7 @@ import * as path from "node:path";
 import * as vscode from "vscode";
 import { deskSceneOf, listDesk, type DeskScene } from "./desk";
 
-const RecentKey = "edgedir.recentScenes";
+const RecentKey = "edgedirector.recentScenes";
 const RecentMax = 20;
 
 export type DeskItem = { kind: "scene"; scene: DeskScene } | { kind: "seqGroup" } | { kind: "recentGroup" } | { kind: "recent"; file: string };
@@ -73,7 +73,7 @@ export class DeskView implements vscode.TreeDataProvider<DeskItem> {
     t.tooltip = file;
     t.contextValue = seq ? "deskSequence" : item.kind === "scene" ? "deskScene" : "recentScene";
     t.resourceUri = vscode.Uri.file(file);
-    t.command = { command: "edgedir.openScene", title: "Open", arguments: [vscode.Uri.file(file)] };
+    t.command = { command: "edgedirector.openScene", title: "Open", arguments: [vscode.Uri.file(file)] };
     return t;
   }
 }

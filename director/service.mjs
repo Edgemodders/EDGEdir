@@ -1,8 +1,8 @@
-// EDGEdirector's service: what another package, or EDGEdir through REDnode's editor channel
+// EDGEdirector's service: what another package, or the extension through REDnode's editor channel
 // (REDnode #48, when it is built), may call. It runs in this package's Node mod, after mod.mjs.
 
 const player = () => {
-  const p = globalThis.edgedirPlayer;
+  const p = globalThis.edgedirectorPlayer;
   if (!p) throw new Error("EDGEdirector has not started yet");
   return p;
 };
@@ -10,7 +10,7 @@ const player = () => {
 /**
  * Plays a scene from its start: writes each actor's workspot, spawns the cast and runs the cues.
  * Answers when the scene has started or failed; ask `state` for how it goes on.
- * @param {object} request `{ id, sheet, stage? }`: EDGEdir's cue sheet (cues: 1), and the set it plays on.
+ * @param {object} request `{ id, sheet, stage? }`: EDGEdirector's cue sheet (cues: 1), and the set it plays on.
  * @returns {object} The play's state: `state`, `text`, `startedAt`, `late`.
  */
 export function play(request) {

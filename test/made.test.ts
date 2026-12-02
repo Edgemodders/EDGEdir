@@ -9,7 +9,7 @@ import { makeApi } from "../src/api";
 import { AnimIndex } from "../src/core/animIndex";
 import { findMade, libraryAnims, libraryRoot, projectAnims } from "../src/core/made";
 
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-made-"));
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-made-"));
 const write = (file: string, data: unknown) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, typeof data === "string" ? data : JSON.stringify(data));

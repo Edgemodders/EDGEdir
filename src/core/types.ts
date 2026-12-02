@@ -1,5 +1,5 @@
 // Copied from REDcode (MIT), extensions/redcode/src/types.ts at commit 6d62625, unchanged below this header.
-// EDGEdir keeps a copy until the EDGE tools share it as a package, as EDGEquest and EDGEmat do.
+// EDGEdirector keeps a copy until the EDGE tools share it as a package, as EDGEquest and EDGEmat do.
 
 // Shapes returned by REDbridge. They mirror the records in REDbridge's BridgeApi.cs.
 // Hashes are decimal strings, because JavaScript numbers cannot hold 64 bits.

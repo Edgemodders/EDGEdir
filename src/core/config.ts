@@ -1,4 +1,4 @@
-// Where the game and REDbridge are: EDGEdir's own settings, then REDcode's API and settings, then
+// Where the game and REDbridge are: EDGEdirector's own settings, then REDcode's API and settings, then
 // EDGEdeck's API, then a search of the machine. The same order as EDGEquest and EDGEmat (adapted from
 // EDGEquest's core/config.ts). No VS Code imports: the extension passes its settings and the APIs it found.
 
@@ -7,7 +7,7 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { findGames, isGameFolder } from "./gameFinder";
 
-/** Reads a setting such as "edgedir.gamePath" or "redcode.gamePath"; empty strings count as unset. */
+/** Reads a setting such as "edgedirector.gamePath" or "redcode.gamePath"; empty strings count as unset. */
 export type SettingsReader = (key: string) => string | undefined;
 
 export interface OtherTools {
@@ -19,7 +19,7 @@ export interface OtherTools {
 
 export interface GameChoice {
   path: string;
-  /** Where it came from, in plain words: "EDGEdir setting", "REDcode", "Steam" and so on. */
+  /** Where it came from, in plain words: "EDGEdirector setting", "REDcode", "Steam" and so on. */
   from: string;
 }
 
@@ -28,7 +28,7 @@ export const nonEmpty = (v: string | undefined) => (v && v.trim() ? v.trim() : u
 /** The game folder, or undefined when none is set or found. Searches the machine only when `search` is true. */
 export async function resolveGame(settings: SettingsReader, tools: OtherTools = {}, search = true): Promise<GameChoice | undefined> {
   const candidates: [string | undefined, string][] = [
-    [nonEmpty(settings("edgedir.gamePath")), "EDGEdir setting"],
+    [nonEmpty(settings("edgedirector.gamePath")), "EDGEdirector setting"],
     [nonEmpty(tools.redcodeGamePath?.()), "REDcode"],
     [nonEmpty(settings("redcode.gamePath")), "REDcode setting"],
     [nonEmpty(tools.edgedeckGamePath?.()), "EDGEdeck"],
@@ -47,11 +47,11 @@ export interface BridgeChoice {
   dotnetRoot?: string;
 }
 
-/** REDbridge.exe: EDGEdir's setting, then REDcode's, then REDbridge on PATH. A folder means REDbridge.exe inside it. */
+/** REDbridge.exe: EDGEdirector's setting, then REDcode's, then REDbridge on PATH. A folder means REDbridge.exe inside it. */
 export function resolveBridge(settings: SettingsReader): BridgeChoice | undefined {
-  const dotnetRoot = nonEmpty(settings("edgedir.dotnetRoot")) ?? nonEmpty(settings("redcode.dotnetRoot"));
+  const dotnetRoot = nonEmpty(settings("edgedirector.dotnetRoot")) ?? nonEmpty(settings("redcode.dotnetRoot"));
   for (const [value, from] of [
-    [nonEmpty(settings("edgedir.bridgePath")), "EDGEdir setting"],
+    [nonEmpty(settings("edgedirector.bridgePath")), "EDGEdirector setting"],
     [nonEmpty(settings("redcode.bridgePath")), "REDcode setting"],
   ] as const) {
     if (!value) continue;
@@ -62,8 +62,8 @@ export function resolveBridge(settings: SettingsReader): BridgeChoice | undefine
   return onPath ? { exe: onPath, from: "PATH", dotnetRoot } : undefined;
 }
 
-/** EDGEdir's folder on the PC for what it reads from the game (the cast, the animation index). Never committed. */
+/** EDGEdirector's folder on the PC for what it reads from the game (the cast, the animation index). Never committed. */
 export function defaultCacheDir(): string {
   const base = process.platform === "win32" ? (process.env.LOCALAPPDATA ?? path.join(os.homedir(), "AppData", "Local")) : path.join(os.homedir(), ".cache");
-  return path.join(base, "EDGEdir", "cache");
+  return path.join(base, "EDGEdirector", "cache");
 }

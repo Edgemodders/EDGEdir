@@ -266,7 +266,7 @@ const sized = (px: number) => {
   laneBox.style.maxHeight = `${Math.max(62, Math.min(600, Math.round(px)))}px`;
 };
 try {
-  sized(Number(localStorage.getItem("edgeDirector.lanes")) || 186);
+  sized(Number(localStorage.getItem("edgedirector.lanes")) || 186);
 } catch {
   sized(186);
 }
@@ -282,7 +282,7 @@ $("stripSize").addEventListener("pointerup", () => {
   if (!sizing) return;
   sizing = undefined;
   try {
-    localStorage.setItem("edgeDirector.lanes", String(parseInt(laneBox.style.maxHeight, 10)));
+    localStorage.setItem("edgedirector.lanes", String(parseInt(laneBox.style.maxHeight, 10)));
   } catch {
     // Kept for this visit only.
   }
@@ -364,4 +364,4 @@ setInterval(() => state?.view && drawCast(state), 250);
 post({ type: "hello" });
 
 // For rounds by script: what the page shows, as data.
-(window as unknown as { edgeDirector: unknown }).edgeDirector = { state: () => state, now, from: () => from };
+(window as unknown as { edgedirector: unknown }).edgedirector = { state: () => state, now, from: () => from };

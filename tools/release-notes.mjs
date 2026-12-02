@@ -35,14 +35,14 @@ if (!section.some((line) => line.trim())) {
 
 // The Nexus summary: a hand-written block under the version's heading, in an HTML comment that
 // GitHub and the docs site hide. Nexus shows each line as one entry, as plain text, and a posted
-// changelog cannot be edited, so EDGErepo's Nexus tool refuses anything else (EDGEdir #1):
+// changelog cannot be edited, so EDGErepo's Nexus tool refuses anything else (EDGEdirector #1):
 //   <!-- nexus
-//   New: EDGEdirector, an app in the game that plays EDGEdir's scenes
+//   New: EDGEdirector, an app in the game that plays EDGEdirector's scenes
 //   Fixed: ...
 //   -->
 const open = section.findIndex((line) => line.trim() === "<!-- nexus");
 const close = section.findIndex((line, i) => i > open && line.trim() === "-->");
-const Link = "https://github.com/Edgemodders/EDGEdir/blob/main/CHANGELOG.md";
+const Link = "https://github.com/Edgemodders/EDGEdirector/blob/main/CHANGELOG.md";
 
 if (nexus) {
   const stop = (why) => {
@@ -63,7 +63,7 @@ if (nexus) {
   const notes = open >= 0 && close >= 0 ? [...section.slice(0, open), ...section.slice(close + 1)] : section;
   write(`${notes.join("\n").trim()}
 
-**Install:** from the VS Code Marketplace or Open VSX (search for EDGEdir), or the \`.vsix\` below with Extensions > ... > Install from VSIX... EDGEdirector, the app in the game, is the EDGEdirector zip below: install it with your mod manager. Docs: https://edgemodders.github.io/EDGEdir/ (changelog: ${Link})`);
+**Install:** from the VS Code Marketplace or Open VSX (search for EDGEdirector), or the \`.vsix\` below with Extensions > ... > Install from VSIX... EDGEdirector, the app in the game, is the EDGEdirector zip below: install it with your mod manager. Docs: https://edgemodders.github.io/EDGEdirector/ (changelog: ${Link})`);
 }
 
 function write(text) {

@@ -42,7 +42,7 @@ const scene = preview.doc ?? sample;
 fs.writeFileSync(
   "dist/harness.html",
   `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>EDGEdir page harness</title>
+<html lang="en"><head><meta charset="UTF-8"><title>EDGEdirector page harness</title>
 <link rel="stylesheet" href="../media/editor.css"></head>
 <body class="vscode-dark">
 ${body}

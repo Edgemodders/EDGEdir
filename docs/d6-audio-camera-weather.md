@@ -4,7 +4,7 @@ title: D6 Audio, camera, weather
 
 # <span class="y">D6</span> Audio, camera, weather
 
-**Status: agreed by the owner on 2026-11-18, all seven questions as recommended. D6a Weather is built (EDGEdir 0.0.28, EDGEdirector 0.5.0): passed by script in VS Code, not run in the game. D6b Audio is built (EDGEdir 0.0.33, EDGEdirector 0.7.0, 2026-11-26): passed by script in VS Code the same day (nobody listened), not run in the game. D6c Camera is not built. See [What is built](#what-is-built).**
+**Status: agreed by the owner on 2026-11-18, all seven questions as recommended. D6a Weather is built (EDGEdirector 0.0.28, the game app 0.5.0): passed by script in VS Code, not run in the game. D6b Audio is built (EDGEdirector 0.0.33, the game app 0.7.0, 2026-11-26): passed by script in VS Code the same day (nobody listened), not run in the game. D6c Camera is not built. See [What is built](#what-is-built).**
 
 D6 is the sixth phase of the [design](design.html). Audio, camera and weather tracks get real clips, show in the preview, and play in the game through the player D5 built. A mod a player installs is D7.
 
@@ -16,7 +16,7 @@ A scene with two actors, a line of sound, three shots and a change to rain plays
 
 | Fact | From | Consequence |
 |---|---|---|
-| The player package plays a cue sheet on timers, and EDGEdir sends it one with **Play in Game** | [D5](d5-play-in-game.html), built; not run in the game yet | D6 adds kinds of cue to the same sheet and the same player |
+| The player package plays a cue sheet on timers, and EDGEdirector sends it one with **Play in Game** | [D5](d5-play-in-game.html), built; not run in the game yet | D6 adds kinds of cue to the same sheet and the same player |
 | `world.setWeather(state, { blend, priority })` holds a weather state until it is given back; the game's own cycle leaves it alone meanwhile. A state is a name from the world's own list (19 in the tested world) or a `WeatherPresets` record | REDnode, **passed in the game on 2026-11-18** (0.67.0) | The weather clip is one cue to set and one to give back |
 | The change came over a couple of seconds, though a blend of 10 s was asked for | The same test | The clip's blend may not be the time the game takes. A note says so, and the in-game test looks at it |
 | `world.resetWeather()` blends back over 10 s to the weather from before REDnode's first hold, then lets the game's cycle go on. A package that stops, or is ended, has its weather given back the same way by REDnode itself | REDnode 0.67.2, passed in the game on 2026-11-18 | "The weather comes back after" is REDnode's own doing, also when the player is ended with no notice. The weather part needs REDnode 0.67.2 or later |
@@ -55,8 +55,8 @@ Each part is a document rule, a piece of the editor, a kind of cue, and a step i
 | A file clip | `"sound": { "file": "audio/<name>.wav" }` with `in`, `volume`, `fadeIn`, `fadeOut` and `category` (effects, dialogue or music: the game's volume slider it follows). The file is copied into the scene's own folder on the Desk when it is added, so the scene still plays when the first file moves |
 | On the lane | The file's waveform, read once in the page. The clip's length is the sound's; dragging an edge trims it, and stops at the file's ends |
 | In the preview | The page plays the file with the playhead, in time with the actors, through the browser's audio. Scrubbing is silent |
-| In the game | EDGEdir puts the scene's files beside the request, in `%LOCALAPPDATA%\EDGEdir\play\audio\`. The player copies each into its own data folder (REDnode plays only from there or the package's folder) and plays it at its cue with `audio.play`. Stop fades every sound out |
-| A game sound | `"sound": { "event": "<name>" }`. Picked from EDGEwave's list when EDGEwave is installed, else typed. It has no length EDGEdir can know, so the clip's length is the modder's; at its end the event is stopped |
+| In the game | EDGEdirector puts the scene's files beside the request, in `%LOCALAPPDATA%\EDGEdirector\play\audio\`. The player copies each into its own data folder (REDnode plays only from there or the package's folder) and plays it at its cue with `audio.play`. Stop fades every sound out |
+| A game sound | `"sound": { "event": "<name>" }`. Picked from EDGEwave's list when EDGEwave is installed, else typed. It has no length EDGEdirector can know, so the clip's length is the modder's; at its end the event is stopped |
 | A game sound in the preview | Not in time: the clip has a **Hear** button that plays one recording through EDGEwave. During preview play it is silent, and the lane says so |
 | In the world | Flat: every sound is heard as if at V. Sound on an actor or at a place waits for REDnode (the design's requests) |
 | EDGEwave's mixes | Left for later (question A3): a mix has to be rendered to a file first, and EDGEwave has no call for that yet |
@@ -80,14 +80,14 @@ Each part is a document rule, a piece of the editor, a kind of cue, and a step i
 | Thing | Plan |
 |---|---|
 | The sheet | Stays `cues: 1`, with new lists beside `cast` and `timeline`: `weather`, `sounds`, `shots`. A player that does not know a list leaves it out |
-| The player | EDGEdir Player 0.2.0 with the weather, 0.3.0 with sounds, 0.4.0 with shots. EDGEdir asks to replace an older player in the game, as D5 built it |
+| The player | EDGEdir Player 0.2.0 with the weather, 0.3.0 with sounds, 0.4.0 with shots. EDGEdirector asks to replace an older player in the game, as D5 built it |
 | A scene with no actors | Plays in the game when it has any weather, sound or shot. D5 refused it |
 | The stand-in | `tools/player-standin.mjs` prints the new calls, so each part's hand test in VS Code needs no game |
 | In the game inspector | The **In the game** section says the notes above for a selected weather, audio or camera clip |
 
 ## What is built
 
-**D6a Weather, EDGEdir 0.0.28 with EDGEdirector 0.5.0 (2026-11-18). Not run in VS Code or in the game; its hand test ([Tests](testing.html), "D6a Weather") has not run, and the owner's is Test H.**
+**D6a Weather, EDGEdirector 0.0.28 with the game app 0.5.0 (2026-11-18). Not run in VS Code or in the game; its hand test ([Tests](testing.html), "D6a Weather") has not run, and the owner's is Test H.**
 
 | Part | Where | What it does |
 |---|---|---|
@@ -96,7 +96,7 @@ Each part is a document rule, a piece of the editor, a kind of cue, and a step i
 | The cues | `weatherCues` in `src/weather.ts`; `sheet.weather` and `playable` in `src/cues.ts` | A state at each clip's start, and the weather given back where a clip ends with no other starting there (W1). Notes of kind `weather` on each clip: the blend is the game's, the weather goes back at the end, a blend longer than its clip, a clip with no weather. A scene with weather and no actors has something to play |
 | The list | The `WeatherHost` in `src/editor.ts`, built in `src/extension.ts` | The game's presets, read once through REDbridge (`tweakdb.records`, type `WeatherPreset`: 15 in game 2.5) when a scene with a weather track opens. Nothing is kept in the repo. Without the game's files the inspector takes a typed name |
 | The inspector and the lane | `webview/editor.ts` | Weather (a list, plain names such as Heavy clouds) and Blend (s) for a weather clip; the lane shows the weather's name on the clip |
-| The preview | `webview/preview.ts`, `media/editor.css` | The viewport's line starts with "Weather:" and the name while the playhead is in a weather clip, and the view is tinted: grey for rain, fog and cloud, warm for sun, sand for dust and toxic rain. `edgedirPreview.state().weather` has the name |
+| The preview | `webview/preview.ts`, `media/editor.css` | The viewport's line starts with "Weather:" and the name while the playhead is in a weather clip, and the view is tinted: grey for rain, fog and cloud, warm for sun, sand for dust and toxic rain. `edgedirectorPreview.state().weather` has the name |
 | The player | `director/play.mjs` (`weatherAt`, in `begin` and `clear`) | The state of the starting moment is set at once, the later cues on timers with the actors' cues; Stop, a failure and a new play give a held weather back. A weather the game refuses is said in the play's notes and the play goes on. A scene with nobody needs no V |
 | In the Director | `director/floor.ts` | The strip shows the weather's name on its clips, lit as played |
 
@@ -105,12 +105,12 @@ How it differs from the plan:
 | Plan | Built |
 |---|---|
 | "Stays `cues: 1`, with new lists; a player that does not know a list leaves it out" | As planned for `weather`. A player before 0.5.0 refuses a scene with weather and no actors as having nobody to play |
-| EDGEdirector 0.2.0 with the weather | The Director's numbers moved on with DR1 to DR3: the weather is in 0.5.0, which also asks for REDnode 0.67.2 |
+| The game app 0.2.0 with the weather | The Director's numbers moved on with DR1 to DR3: the weather is in 0.5.0, which also asks for REDnode 0.67.2 |
 | A note when two weather clips touch with a blend longer than the first clip | The note is on any clip whose blend is longer than the clip itself |
 
 Unverified until the game: everything in the game, as for all of the Director. That a `WeatherPresets` record's path is taken as REDnode's docs say; what the game does when a second state is set while the first is still blending.
 
-**D6b Audio, EDGEdir 0.0.33 with EDGEdirector 0.7.0 (2026-11-26). Not run in VS Code or in the game; its hand test ([Tests](testing.html), "D6b Audio") has not run, and the owner's is Test I.** The page's side was looked at in a plain browser with `tools/page-harness.mjs` and a made-up tone (the file read and measured, its waveform drawn, the inspector, play from a moment), and the player's side against the stand-in.
+**D6b Audio, EDGEdirector 0.0.33 with the game app 0.7.0 (2026-11-26). Not run in VS Code or in the game; its hand test ([Tests](testing.html), "D6b Audio") has not run, and the owner's is Test I.** The page's side was looked at in a plain browser with `tools/page-harness.mjs` and a made-up tone (the file read and measured, its waveform drawn, the inspector, play from a moment), and the player's side against the stand-in.
 
 | Part | Where | What it does |
 |---|---|---|
@@ -118,7 +118,7 @@ Unverified until the game: everything in the game, as for all of the Director. T
 | Trim and split | `fitSound` in `src/sound.ts`, called by `trimClip` and `splitClip` in `src/doc.ts` | A start edge dragged in moves the point the clip starts in the file; both edges stop at the file's ends. A split cuts the file too, and each part keeps the fade at its own outer end. A game sound's clip is as long as it is dragged |
 | The scene's files | `src/soundFiles.ts` (`keepSound`, `soundPath`) | A file added is copied into `audio` beside the scene's file: on the Desk that is inside the scene's own item folder, which Rename and Delete take whole (A1). The same file added again is used as it is; another file of the same name gets a number. A name that climbs out of the scene's folder is not played |
 | Adding | The `SoundHost` in `src/editor.ts`, built in `src/extension.ts`; page messages `sound` and `measured` | **Add Sound File** and **Add Game Sound** in the toolbar and the track's inspector, and a double-click on an audio lane. The host copies the file and asks the page how long it is (`measure`); the page reads sound, the host does not. A game sound is picked from EDGEwave's `soundEvents` as the modder types, with the list's length for one that does not loop; without EDGEwave it is typed. **Hear** plays one recording through EDGEwave's `playEvent` |
-| The lane | `webview/sound.ts`, `webview/editor.ts` | A file's clip shows the part of the file it plays as a waveform, read once in the page (`window.edgedirSound.state()` says what is read, for scripted rounds). A game sound's clip is hatched and says it is silent here |
+| The lane | `webview/sound.ts`, `webview/editor.ts` | A file's clip shows the part of the file it plays as a waveform, read once in the page (`window.edgedirectorSound.state()` says what is read, for scripted rounds). A game sound's clip is hatched and says it is silent here |
 | The preview | `webview/sound.ts` (`play`, `stop`) | Play sounds every file's clip with the playhead, through the browser's audio, from the right point of the file, with the volume and the fades. Dragging the playhead is silent; a key that moves it, a loop and an edit during play start the sounds again from there |
 | The cues | `soundCues` in `src/sound.ts`; `sheet.sounds` and `playable` in `src/cues.ts` | Each clip with a sound, on a track that is not muted, from `t` to `end`. Notes of kind `sound`: a file is heard flat and follows a slider, and falls behind after a game menu; a game sound is not heard in the preview's play and the game does not say when it does not know the name; a clip with no sound. A scene with sounds and nobody has something to play |
 | Where the files go | `soundsFor` in `src/play.ts`; `request.sounds`; `fetchSound` in `director/sounds.ts` | The request names each file by where it is on this PC. The Director copies it into its own data folder (`pkg.dataDir\sounds`), named for where it came from, and again only when the file changed |
@@ -131,9 +131,9 @@ How D6b differs from the plan:
 | Plan | Built |
 |---|---|
 | The category is effects, dialogue or music | The same three, written `sfx`, `dialogue`, `music` as REDnode names them |
-| EDGEdir puts the scene's files beside the request, in `%LOCALAPPDATA%\EDGEdir\play\audio\` | No second copy: the request names each file where it is, in the scene's folder, and the Director copies it from there into its data folder. The Director can then play a scene's sounds with VS Code closed, from the Desk |
-| A game sound "has no length EDGEdir can know" | EDGEwave's list gives a length for a sound that does not loop: the clip gets it when the sound is picked there. It is still the modder's to change |
-| EDGEdirector 0.3.0 with sounds | 0.7.0: the Director's numbers moved on with DR1 to DR3 |
+| EDGEdirector puts the scene's files beside the request, in `%LOCALAPPDATA%\EDGEdirector\play\audio\` | No second copy: the request names each file where it is, in the scene's folder, and the Director copies it from there into its data folder. The Director can then play a scene's sounds with VS Code closed, from the Desk |
+| A game sound "has no length EDGEdirector can know" | EDGEwave's list gives a length for a sound that does not loop: the clip gets it when the sound is picked there. It is still the modder's to change |
+| The game app 0.3.0 with sounds | 0.7.0: the Director's numbers moved on with DR1 to DR3 |
 | The lane says a game sound is not heard in the preview's play | The clip is hatched and its second line reads "game sound, silent here"; the inspector says it too |
 
 Not built in D6b: the start point as a number in the inspector (drag the start edge), a sound file dropped onto a lane, tidying files no clip uses any more out of the `audio` folder (Undo may want them back), and copying a scene's sounds with it to a project or the Library (D7).

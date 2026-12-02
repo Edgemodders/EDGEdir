@@ -4,7 +4,7 @@ title: D1 Timeline
 
 # <span class="y">D1</span> Timeline
 
-**Status: built on 2026-11-16 (EDGEdir 0.0.2), waiting for the owner's hand test** ([Tests](testing.html#d1-timeline)). The plan was agreed with the owner the same day.
+**Status: built on 2026-11-16 (EDGEdirector 0.0.2), waiting for the owner's hand test** ([Tests](testing.html#d1-timeline)). The plan was agreed with the owner the same day.
 
 D1 is the first phase of the [design](design.html): the scene document, its editor, New Scene and the Desk. It needs no other tool: no REDcode, no REDnode, no game. Clips are plain blocks with a name and a typed-in length. Real animations come in D2, the 3D preview in D3.
 
@@ -13,7 +13,7 @@ D1 is the first phase of the [design](design.html): the scene document, its edit
 | Part | Where |
 |---|---|
 | The scene document and every edit, as pure functions | `src/doc.ts`, `test/doc.test.ts` (16 tests) |
-| The custom editor `edgedir.scene` for `*.edgedir`, and the whole-document edit loop | `src/editor.ts` |
+| The custom editor `edgedirector.scene` for `*.edgedir`, and the whole-document edit loop | `src/editor.ts` |
 | The page: lanes, clip editing, transport, inspector | `webview/editor.ts`, `media/editor.css` |
 | The Desk's folders | `src/desk.ts`, `test/desk.test.ts` (4 tests) |
 | The Desk view, with Recent | `src/deskView.ts` |
@@ -39,7 +39,7 @@ Each step is one or more small commits, with its unit tests. The hand test comes
 | Step | Builds | Checked by |
 |---|---|---|
 | **D1.1 Document** | `src/doc.ts`: the types, `parseDoc` (with clear errors and a version check), `formatDoc`, and the edits as pure functions: add, remove, rename and reorder tracks; add, move, trim, split and remove clips; the no-overlap rule on a track; snap to frames and to clip edges | Unit tests |
-| **D1.2 Editor shell** | The custom editor (`edgedir.scene`), the page built by esbuild, the whole-document edit loop, unsaved work kept over a window reload, a plain message when the file is not a scene | F5: a scene opens, a text edit beside it shows in the page |
+| **D1.2 Editor shell** | The custom editor (`edgedirector.scene`), the page built by esbuild, the whole-document edit loop, unsaved work kept over a window reload, a plain message when the file is not a scene | F5: a scene opens, a text edit beside it shows in the page |
 | **D1.3 Lanes** | Canvas: the ruler in seconds and frames, lanes with name, kind, mute and lock, clips as blocks, the playhead; zoom (Ctrl+wheel) and scroll; Add Track with a kind | F5 |
 | **D1.4 Clip editing** | Add a clip; drag to move, along a lane and to another lane of the same kind; drag an edge to trim; snap, held off with Alt; select one or several; delete, copy, paste, split at the playhead; reorder lanes by dragging | F5, and the pure edits' unit tests |
 | **D1.5 Transport and inspector** | Play, stop, loop, previous and next edge, the time shown as seconds and frames; the playhead runs on the real clock. The inspector edits the selected clip's or track's fields | F5 |
@@ -52,7 +52,7 @@ The shape in the design, with these D1 limits:
 
 | Field | In D1 |
 |---|---|
-| `edgedir`, `name`, `fps` | Written and read. `fps` is 30 and not shown yet |
+| `edgedirector`, `name`, `fps` | Written and read. `fps` is 30 and not shown yet |
 | `anchor`, `set` | Written with their defaults, not shown |
 | Track: `id`, `kind`, `name`, `mute`, `lock`, `clips` | All edited in the editor |
 | Actor track: `actor`, `mark` | Kept if present, not shown (D2) |
@@ -69,7 +69,7 @@ Copied, not imported, with a note of the source version in each file: the editor
 
 | Thing | Place |
 |---|---|
-| Desk | `%LOCALAPPDATA%\EDGEdir\desk\<name>.act.asset\`, with the scene at `source/raw/edgedir/<name>.edgedir` |
+| Desk | `%LOCALAPPDATA%\EDGEdirector\desk\<name>.act.asset\`, with the scene at `source/raw/edgedir/<name>.edgedir` |
 | Recent | The extension's global state, 20 at most |
 | A scene anywhere else | Any `.edgedir` file opens in the editor, wherever it is |
 
@@ -85,7 +85,7 @@ The steps to run are in [Tests](testing.html#d1-timeline). The plan's outline wa
 
 | Step | Do | Expect |
 |---|---|---|
-| 1 | F5, open EDGEdir, **New Scene**, name it | The scene opens with empty lanes; the Desk lists it |
+| 1 | F5, open EDGEdirector, **New Scene**, name it | The scene opens with empty lanes; the Desk lists it |
 | 2 | Add an actor track, an audio track and a camera track | Three lanes, each with its kind |
 | 3 | Add two clips to the actor track; drag one; trim the other by its edge | Clips move and trim, snap to frames and to each other, and never overlap |
 | 4 | Zoom and scroll the lanes; press play | The ruler follows; the playhead runs and stops at the end, or loops |

@@ -21,7 +21,7 @@ export interface PreviewSource {
   clip(want: ClipWant): Promise<PreviewFile>;
 }
 
-export const ViewType = "edgedir.scene";
+export const ViewType = "edgedirector.scene";
 
 /** What the page sends. */
 type FromPage =
@@ -327,7 +327,7 @@ export class SceneEditorProvider implements vscode.CustomTextEditorProvider {
           return;
         }
         case "restored":
-          void vscode.window.showInformationMessage("EDGEdir put back this scene's unsaved changes from before the window reloaded.");
+          void vscode.window.showInformationMessage("EDGEdirector put back this scene's unsaved changes from before the window reloaded.");
           return;
         case "openText":
           // Beside the scene, so a broken file can be fixed with the editor's message in view.
@@ -369,7 +369,7 @@ export class SceneEditorProvider implements vscode.CustomTextEditorProvider {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src 'nonce-${nonce}'; connect-src ${webview.cspSource};">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="${css}">
-<title>EDGEdir scene</title>
+<title>EDGEdirector scene</title>
 </head>
 <body>
 ${PageBody}
@@ -402,7 +402,7 @@ export const PageBody = `<header>
     <button class="icon" id="next" title="To the next clip edge (End: to the end)">${icon('<path d="M11 3h2v10h-2zM3 3v10l7-5z"/>')}</button>
     <button class="icon" id="loop" title="Loop the scene">${icon('<path d="M4 4h7V2l3 3-3 3V6H5v3H4zM12 12H5v2l-3-3 3-3v2h6V7h1z"/>')}</button>
   </span>
-  <button id="gamePlay" title="Play the scene in the running game, from its start, on people spawned for it. Needs REDnode and EDGEdir's player in the game">Play in Game</button>
+  <button id="gamePlay" title="Play the scene in the running game, from its start, on people spawned for it. Needs REDnode and EDGEdirector's player in the game">Play in Game</button>
   <span class="mono" id="time" title="The playhead: time, and frame">0:00.000</span>
   <span class="sep"></span>
   <button id="addTrack" title="Add a track to the scene">Add Track</button>

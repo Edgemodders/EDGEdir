@@ -1,4 +1,4 @@
-// Sets (D5a): an EDGEbuilder scene is the stage an EDGEdir scene plays on. This file reads one
+// Sets (D5a): an EDGEbuilder scene is the stage an EDGEdirector scene plays on. This file reads one
 // (EDGEbuilder's scene format 1 and 2) and keeps the link between a scene and its set, as pure
 // functions: no VS Code, no page, no files. docs/design.md, "Sets: the stage from EDGEbuilder".
 import { EditError, nextTrackId, type Actor, type Mark, type SceneDoc, type Track } from "./doc";

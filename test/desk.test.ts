@@ -7,7 +7,7 @@ import * as path from "node:path";
 import { deskSceneOf, fileName, listDesk, newScene, renameScene } from "../src/desk";
 import { parseDoc } from "../src/doc";
 
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-desk-"));
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-desk-"));
 
 test("a new scene is a Library-shaped item with an empty document", () => {
   const base = temp();

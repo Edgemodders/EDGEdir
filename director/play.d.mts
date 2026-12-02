@@ -1,4 +1,4 @@
-// Types for play.mjs, for EDGEdir's own unit tests.
+// Types for play.mjs, for EDGEdirector's own unit tests.
 export const SET: string;
 export function slug(text: unknown, max?: number): string;
 export function placements(sheet: unknown, stage: unknown, v: { x: number; y: number; z: number; fx: number; fy: number } | null): Record<string, { position: { x: number; y: number; z: number }; yaw: number }>;

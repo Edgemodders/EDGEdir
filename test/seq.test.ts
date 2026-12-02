@@ -33,7 +33,7 @@ import {
 import { bodyWant, flat, joinOf, poseAt } from "../src/pose";
 import { formatSeq, isSeqFile, newSeq, parseSeq, readScene, runLength, sceneAsSeq, seqAsScene, SeqTrack, writeScene } from "../src/seq";
 
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-seq-"));
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-seq-"));
 const W = "base\\made_up\\woman.rig";
 const M = "base\\made_up\\man.rig";
 const anim = (name: string, seconds: number, rig = W) => ({ set: "base\\made_up\\a.anims", name, rig, seconds });
@@ -69,8 +69,8 @@ test("a sequence goes to text and back, and reads as a scene with one lane and a
   assert.equal(parseDoc(writeScene("x.edgedir", edited, "")).tracks.length, 1);
 
   assert.throws(() => parseSeq("{"), /Not valid JSON/);
-  assert.throws(() => parseSeq('{"edgedir":1,"tracks":[]}'), /Not an EDGEdir sequence/);
-  assert.throws(() => parseSeq('{"edgeseq":2,"clips":[]}'), /newer EDGEdir/);
+  assert.throws(() => parseSeq('{"edgedir":1,"tracks":[]}'), /Not an EDGEdirector sequence/);
+  assert.throws(() => parseSeq('{"edgeseq":2,"clips":[]}'), /newer EDGEdirector/);
   assert.throws(() => parseSeq('{"edgeseq":1}'), /clips are missing/);
   assert.throws(() => parseSeq(JSON.stringify({ edgeseq: 1, clips: [{ id: "c1", kind: "sequence", start: 0, length: 1 }] })), /cannot hold another sequence/);
   assert.throws(() => parseSeq(JSON.stringify({ edgeseq: 1, clips: [{ id: "c1", kind: "anim", start: -1, length: 1 }] })), /no start/);

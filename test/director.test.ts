@@ -102,7 +102,7 @@ test("going to a moment keeps the cast: everybody jumps to that moment's clip an
 });
 
 test("the Director lists the Desk's scenes and reads one as the editor would", () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-floor-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-floor-"));
   try {
     const desk = path.join(root, "desk");
     const playDir = path.join(root, "play");
@@ -120,7 +120,7 @@ test("the Director lists the Desk's scenes and reads one as the editor would", (
     newSequence("Greeting", newSeq("Greeting", "w.rig"), desk);
     assert.deepEqual(scenes(desk).map((s) => s.name).sort(), ["Empty", "Talk"]);
 
-    // With no word from EDGEdir, the roots are empty or the Library's own; with one, they are EDGEdir's.
+    // With no word from EDGEdirector, the roots are empty or the Library's own; with one, they are EDGEdirector's.
     assert.equal(rootsOf(playDir).project, undefined);
     writeRoots({ library, project: path.join(root, "project") }, playDir);
     const roots = rootsOf(playDir);
@@ -169,8 +169,8 @@ test("a mark and a place in the world turn into each other, in each kind of fram
   assert.throws(() => frameOf({ anchor: { mode: "player" } }, undefined, null), /load a save/);
 });
 
-test("Adjust changes the scene's file with EDGEdir's own edits, and moves the people in the game", async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-adjust-"));
+test("Adjust changes the scene's file with EDGEdirector's own edits, and moves the people in the game", async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-adjust-"));
   try {
     const desk = path.join(root, "desk");
     const playDir = path.join(root, "play");
@@ -251,7 +251,7 @@ test("Adjust changes the scene's file with EDGEdir's own edits, and moves the pe
     writeUnsaved([talk.file], playDir, Date.now() - 60000);
     await stage.handle({ type: "nudge", track: id, forward: 1 });
     assert.deepEqual([last().error, markOf(onDisk(), id).y], [undefined, 2]);
-    // An edit EDGEdir refuses is said in its words, and nothing is written.
+    // An edit EDGEdirector refuses is said in its words, and nothing is written.
     await stage.handle({ type: "mark", track: id, x: 5000 });
     assert.match(last().error ?? "", /within 1000 m/);
   } finally {
@@ -304,7 +304,7 @@ test("a pin file reads as REDnode writes it; a mark and the scene's place follow
 });
 
 test("the Director drops a scene's pins where V stands, into the scene's own pin file, and draws them", async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-pins-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-pins-"));
   try {
     const desk = path.join(root, "desk");
     const playDir = path.join(root, "play");
@@ -388,7 +388,7 @@ test("the Director drops a scene's pins where V stands, into the scene's own pin
 });
 
 test("the pin files a scene can choose: its own, the player's in the game, the project's", () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-pinfiles-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-pinfiles-"));
   try {
     const scene = path.join(root, "desk", "Talk.act.asset", "source", "Talk.edgedir");
     const game = path.join(root, "rednode", "pins");

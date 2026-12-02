@@ -6,7 +6,7 @@
 // A mark or the scene's place that follows a pin keeps its numbers too, with the pin's title
 // beside them (`at.pin`, `anchor.pin`): everything that reads a mark reads the numbers, and
 // `follow` brings them up to the pins. A change to the numbers by hand lets go of the pin.
-// Pure: no files, no VS Code. docs/design.md, "Pins"; docs/edge-director.md, DR3.
+// Pure: no files, no VS Code. docs/design.md, "Pins"; docs/game-app.md, DR3.
 import { EditError, markOf, type Mark, type SceneDoc, type Track } from "./doc";
 import { fromOf, setOf } from "./set";
 

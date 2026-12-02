@@ -40,8 +40,8 @@ const page = {
   outfile: "dist/editor.js",
 };
 
-// EDGEdirector, EDGEdir's app in the game (director/): its Node mod and its window's page, with
-// EDGEdir's own scene code bundled in. `rednode` stays outside: the REDnode host gives it to both.
+// EDGEdirector's app in the game (director/): its Node mod and its window's page, with
+// EDGEdirector's own scene code bundled in. `rednode` stays outside: the REDnode host gives it to both.
 // The package is dist/director, zipped as its own release file by tools/release/director-zip.mjs.
 const directorVersion = JSON.parse(fs.readFileSync("director/rednode-app.json", "utf8")).version;
 const directorMod = {

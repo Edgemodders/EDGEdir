@@ -1,5 +1,5 @@
 // Copied from REDcode (MIT), extensions/redcode/src/gameFinder.ts at commit 6d62625, unchanged below this header.
-// EDGEdir keeps a copy until the EDGE tools share it as a package, as EDGEquest and EDGEmat do.
+// EDGEdirector keeps a copy until the EDGE tools share it as a package, as EDGEquest and EDGEmat do.
 
 // Finds Cyberpunk 2077 installs on this machine, for a first run with redcode.gamePath empty: Steam
 // (every library in libraryfolders.vdf), GOG (its registry key) and the Epic launcher's manifests,

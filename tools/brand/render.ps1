@@ -26,7 +26,7 @@ $chrome = @(
 if (-not $chrome) { throw 'Chrome or Edge not found.' }
 
 $url = 'file:///' + ($src -replace '\\', '/')
-$profileDir = Join-Path $env:TEMP 'edgedir-brand-chrome'
+$profileDir = Join-Path $env:TEMP 'edgedirector-brand-chrome'
 
 function Render($query, $file, $width, $height, $scale) {
     $target = Join-Path $out $file

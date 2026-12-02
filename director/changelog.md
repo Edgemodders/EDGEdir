@@ -1,23 +1,24 @@
-# EDGEdirector changelog
+# EDGEdirector's game app: changelog
 
-What changed in each release of EDGEdirector, EDGEdir's app in the game. It has its own version, and its zip is on each EDGEdir release beside the extension.
+What changed in each release of EDGEdirector's app in the game. It has its own version, and its zip is on each EDGEdirector release beside the extension.
 
-Kept as EDGEdir's own changelog is: a line under **Unreleased** with each change a player would notice; before a release, raise `version` in `director/rednode-app.json` and rename **Unreleased** to `## <version> (<date>)`. The release's zip is not built while anything is left under Unreleased.
+Kept as EDGEdirector's own changelog is: a line under **Unreleased** with each change a player would notice; before a release, raise `version` in `director/rednode-app.json` and rename **Unreleased** to `## <version> (<date>)`. The release's zip is not built while anything is left under Unreleased.
 
 ## Unreleased
 
 **Changed**
 
+- The whole tool is named EDGEdirector now (it was EDGEdir): the VS Code extension and this app are its two parts. The app's name, id and folder in the game stay as they are. Its Desk and the folder it hears VS Code through are in `%LOCALAPPDATA%\EDGEdirector` (they were in `%LOCALAPPDATA%\EDGEdir`). Its release file is `EDGEdirector-app-<version>.zip`.
 - The app's name is **EDGEdirector**, one word like the other EDGE tools (it was "EDGE Director"). Its id and its folder in the game are `edgedirector` (they were `edge-director`): remove an old `edge-director` folder from REDnode's apps, then switch EDGEdirector on and allow its permissions once more.
 
 **New**
 
 - Sound: a scene's audio tracks are heard in the game. A sound file plays at its clip's start, from the point the clip starts in the file, with the clip's volume and fades, and follows the game's sound effects, dialogue or music volume. One of the game's own sounds is posted at its clip's start and stopped at its end. Every sound is heard flat, as if at V. Pause, Stop and a new moment stop the sounds; Resume and the new moment start them again from where the scene stands. Not yet tested in the game.
 
-- EDGEdirector: a window in the game for EDGEdir's scenes. It lists the scenes on EDGEdir's Desk; open one to see its tracks and clips on a strip, with what the game will not play as the preview shows.
+- A window in the game for EDGEdirector's scenes. It lists the scenes on the Desk; open one to see its tracks and clips on a strip, with what the game will not play as the preview shows.
 - Play, Stop and Start Again in the game, with VS Code open or closed. Drag the playhead on the strip to start from any moment, or to send the cast there while the scene plays. Loop plays the scene again at its end.
 - Cast: each actor in the game with the clip they play and how far they are from V. **Go There** puts V in front of an actor; choosing an actor marks them in the world with a pin.
-- EDGEdir's **Play in Game** in VS Code plays through EDGEdirector, and its window shows that play too.
+- **Play in Game** in VS Code plays through the game app, and its window shows that play too.
 - Adjust: click an actor's name on the strip, then **Move to V** puts their mark where V stands, facing as V faces; Left, Right, Forward and Back move it 10 cm, and Turn turns it 15 degrees. An actor in the game moves at once. Each change is saved to the scene's file, and the scene open in VS Code follows.
 - **The Scene Is Here** keeps the scene at the spot it plays at, instead of in front of V wherever V is; **In Front of V** undoes it.
 - A scene with unsaved changes in VS Code plays in the game and cannot be changed there, so neither tool overwrites the other.

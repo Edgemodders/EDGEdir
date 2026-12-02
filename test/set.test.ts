@@ -107,7 +107,7 @@ test("the scene follows its set: a moved person, one gone, one new", () => {
 });
 
 test("sets are found in the Library and the open project, as EDGEbuilder walks them", () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-sets-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-sets-"));
   const put = (file: string, text: string) => {
     fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
     fs.writeFileSync(path.join(root, file), text);

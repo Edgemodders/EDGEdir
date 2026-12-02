@@ -11,7 +11,7 @@ export const slug = (text, max = 40) =>
     .slice(0, max) || "x";
 
 /** The name the set is loaded under, so Stop can unload it. */
-export const SET = "edgedir-set";
+export const SET = "edgedirector-set";
 
 const norm = (deg) => ((deg % 360) + 360) % 360;
 /** The turn that faces along a direction: a turn of 0 faces north. */
@@ -72,7 +72,7 @@ export function sceneFor(stage, sheet) {
 
 /** What is wrong with a request, in words; undefined when it can be played. */
 export function refusal(sheet) {
-  if (!sheet || sheet.cues !== 1) return "This is not a cue sheet this player knows (cues: 1). Update EDGEdir or its player.";
+  if (!sheet || sheet.cues !== 1) return "This is not a cue sheet this player knows (cues: 1). Update EDGEdirector or its player.";
   if (!Array.isArray(sheet.cast) || (!sheet.cast.length && !sheet.weather?.length && !sheet.sounds?.length)) return "The scene has nobody to play: no actor track has a clip the game can play.";
   for (const m of sheet.cast) {
     if (!m.record || !m.rig || !m.clips?.length) return `"${m.name ?? m.track}" has no character, rig or clips.`;

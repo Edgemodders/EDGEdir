@@ -34,7 +34,7 @@ export interface Snapshot {
   view?: SceneView;
   /** The file of the scene that is in the game, when one is. */
   playing?: string;
-  /** Who sent the scene that is in the game: this window, or EDGEdir in VS Code. */
+  /** Who sent the scene that is in the game: this window, or EDGEdirector in VS Code. */
   from?: "director" | "editor";
   play: PlayNow;
   cast: CastNow[];

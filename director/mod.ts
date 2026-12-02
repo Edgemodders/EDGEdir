@@ -1,9 +1,9 @@
-// EDGEdirector: EDGEdir's app in the game. This is its Node mod: it plays scenes (play.mjs has the
+// EDGEdirector's app in the game. This is its Node mod: it plays scenes (play.mjs has the
 // steps), reads the Desk (floor.ts), and does what the window asks (stage.ts). The window is
 // index.html with page/main.ts; the two talk over REDnode's `channel` (protocol.ts).
-// EDGEdir in VS Code reaches it through a folder in the player's own Windows profile (inbox.mjs):
+// EDGEdirector in VS Code reaches it through a folder in the player's own Windows profile (inbox.mjs):
 // only the player's own programs can write it, and no port is opened. When REDnode has the editor
-// channel's service call (REDnode #48), EDGEdir calls service.mjs instead.
+// channel's service call (REDnode #48), EDGEdirector calls service.mjs instead.
 import { api, audio, channel, game, pkg, world } from "rednode";
 import * as fs from "node:fs";
 import { deskDir } from "../src/desk";
@@ -47,9 +47,9 @@ const player = new Player({
       const value = trial.get(key)!;
       // As the game's own scripts call it: no ease in or out ("None"), and no end (-1). Without the
       // curve names the hold came on slowly: a short hold was never seen, and Pause lagged.
-      await person.SetIndividualTimeDilation("EDGEDirector", value, -1, "None", "None");
+      await person.SetIndividualTimeDilation("EDGEdirector", value, -1, "None", "None");
       const reads = await person.GetTimeDilationValue().catch(() => "?");
-      const has = await person.HasIndividualTimeDilation("EDGEDirector").catch(() => "?");
+      const has = await person.HasIndividualTimeDilation("EDGEdirector").catch(() => "?");
       console.log(`EDGEdirector: held ${key} at ${value}; the game reads ${reads}, has its own dilation: ${has}`);
     } else {
       await person.UnsetIndividualTimeDilation("None");
@@ -78,10 +78,10 @@ stage = new Stage({
 const floor = stage;
 
 // service.mjs runs in this mod and reaches the same player.
-(globalThis as { edgedirPlayer?: unknown }).edgedirPlayer = player;
+(globalThis as { edgedirectorPlayer?: unknown }).edgedirectorPlayer = player;
 world.onRespawn((before, after) => player.respawned(before, after));
 channel.on<PageMessage>((m) => void floor.handle(m));
-// EDGEdir's Play in Game and Stop in Game come through the folder.
+// EDGEdirector's Play in Game and Stop in Game come through the folder.
 watchInbox({ play: (request: { do?: string; file?: string }) => floor.fromEditor(request), stop: () => floor.fromEditor({ do: "stop" }) }, version);
 
 // The Desk and the open scene's file are looked at again every few seconds, and the cast's
@@ -100,4 +100,4 @@ setInterval(() => {
 }, 2000);
 
 fs.mkdirSync(playDir(), { recursive: true });
-console.log(`EDGEdirector ${version} ready; the Desk is ${deskDir()}, and EDGEdir is heard in ${playDir()}`);
+console.log(`EDGEdirector ${version} ready; the Desk is ${deskDir()}, and VS Code is heard in ${playDir()}`);

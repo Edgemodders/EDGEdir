@@ -40,13 +40,13 @@ export class AnimationsView implements vscode.TreeDataProvider<AnimItem> {
 
   setSearch(text: string): void {
     this.search = text.trim();
-    void vscode.commands.executeCommand("setContext", "edgedir.animSearch", !!this.search);
+    void vscode.commands.executeCommand("setContext", "edgedirector.animSearch", !!this.search);
     this.changed.fire();
   }
 
   setFilter(which: "fits" | "carried", on: boolean): void {
     this[which] = on;
-    void vscode.commands.executeCommand("setContext", `edgedir.anim${which === "fits" ? "Fits" : "Carried"}`, on);
+    void vscode.commands.executeCommand("setContext", `edgedirector.anim${which === "fits" ? "Fits" : "Carried"}`, on);
     this.changed.fire();
   }
 
@@ -180,7 +180,7 @@ export class AnimationsView implements vscode.TreeDataProvider<AnimItem> {
         const t = new vscode.TreeItem(a.title);
         t.description = [`${a.seconds.toFixed(2)} s`, a.rig ? rigName(a.rig) : "", a.loop ? "loops" : "", a.rootMotion ? "moves" : "", a.file ? "" : "its file is missing"].filter(Boolean).join(" · ");
         t.tooltip = new vscode.MarkdownString(
-          [`**${a.title}**${a.name !== a.title ? ` (${a.name})` : ""}`, `A made animation, ${a.source === "project" ? "in the open project" : "in the Library"}`, `${a.seconds.toFixed(3)} s at ${Math.round(a.fps)} frames a second`, `Rig: ${a.rig ? rigName(a.rig) : "not given"}`, `\`${a.where}\``, "EDGEdir does not play made animations in the game yet."].join("\n\n"),
+          [`**${a.title}**${a.name !== a.title ? ` (${a.name})` : ""}`, `A made animation, ${a.source === "project" ? "in the open project" : "in the Library"}`, `${a.seconds.toFixed(3)} s at ${Math.round(a.fps)} frames a second`, `Rig: ${a.rig ? rigName(a.rig) : "not given"}`, `\`${a.where}\``, "EDGEdirector does not play made animations in the game yet."].join("\n\n"),
         );
         t.iconPath = new vscode.ThemeIcon(a.file ? "wand" : "warning");
         t.contextValue = "animClip";

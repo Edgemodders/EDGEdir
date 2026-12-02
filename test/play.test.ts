@@ -1,4 +1,4 @@
-// D5c and D5d: the player's steps against a stand-in world (director/play.mjs), and the folder EDGEdir
+// D5c and D5d: the player's steps against a stand-in world (director/play.mjs), and the folder EDGEdirector
 // reaches it through (src/play.ts). Made-up names and places; nothing is read from the game.
 import { test } from "node:test";
 import * as assert from "node:assert/strict";
@@ -132,8 +132,8 @@ test("a scene on a set loads the set without its directed people; a failure says
   assert.match((await new Player({ world, player: async () => V }).play({ id: "x", sheet: { cues: 1, cast: [] } })).error ?? "", /nobody to play/);
 });
 
-test("EDGEdir reaches the player through a folder, and copies the player into the game", () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedir-play-"));
+test("EDGEdirector reaches the player through a folder, and copies the player into the game", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "edgedirector-play-"));
   try {
     const dir = path.join(root, "play");
     // A request is written whole, with an id and its time.
@@ -154,7 +154,7 @@ test("EDGEdir reaches the player through a folder, and copies the player into th
     assert.deepEqual(lineOf({ state: "failed", text: "Bo could not be spawned" }), { text: "Not played: Bo could not be spawned", bad: true });
     assert.deepEqual(lineOf({ state: "spawning", text: "Spawning 2 people" }), { text: "Spawning 2 people", bad: false });
 
-    // The Director EDGEdir needs is the one in this repo's director folder.
+    // The Director EDGEdirector needs is the one in this repo's director folder.
     const source = path.resolve("director");
     const shipped = playerVersion(source)!;
     assert.equal(shipped, DirectorVersion);
@@ -172,7 +172,7 @@ test("EDGEdir reaches the player through a folder, and copies the player into th
     const manifest = path.join(to, "rednode-app.json");
     fs.writeFileSync(manifest, JSON.stringify({ ...JSON.parse(fs.readFileSync(manifest, "utf8")), version: "0.0.1" }));
     assert.equal(installState(shipped, gamePath), "older");
-    assert.throws(() => install(path.join(root, "nothing"), gamePath), /No built EDGEdirector/);
+    assert.throws(() => install(path.join(root, "nothing"), gamePath), /No built game app/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
