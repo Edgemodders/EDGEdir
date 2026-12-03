@@ -15,6 +15,7 @@ Last updated 2026-12-02.
 | Test | Kind | Phase | Last run | Result |
 |---|---|---|---|---|
 | [Type check, build and unit tests](#type-check-build-and-unit-tests) | Automated, also on GitHub (Check) | Scaffold, D1, D2 | 2026-11-26 | Pass, 97 tests |
+| [The rename](#the-rename) | Hand, in VS Code and a browser, with a stand-in for the game; two steps with the game's files and REDbridge | The rename, 0.0.37 | | Not run yet (11 steps) |
 | [D6b Audio](#d6b-audio) | Hand, in VS Code, and a stand-in for the game | D6b | 2026-11-26 | By script: round 1, 14 of 14 (0.0.33, the game app 0.7.0); nobody listened. Round 2: its four small fixes pass on 0.0.34 with the game app 0.7.1 |
 | [The owner's tests, A to J](#the-owners-tests) | By hand, the owner: A to D in VS Code, E to I in the game, J the camera spike in the game | D1 to D5, DR1 to DR3, D6a, D6b | 2026-11-20 | Test E partly run: E1, E2, E3 and E5 pass, in the game for the first time. The rest not run |
 | [D6a Weather](#d6a-weather) | Hand, in VS Code with the game's files, and a stand-in for the game | D6a | 2026-11-21 | By script: round 1, 8 of 11 (0.0.29); the fixes of 0.0.30 passed their rerun. 0.0.31's small changes and 0.0.32's fixes passed by script; the game path warning's own text was read on 2026-11-26 |
@@ -56,6 +57,7 @@ Every hand test (D1, D2, D3) has passed a round run by script in another session
 - **DR1, DR2, DR3 Pins, DR3 Pins in the editor and D6a Weather** have each passed by script (2026-11-21): their rounds on 0.0.29, and the fixes of 0.0.30 with the game app 0.6.1 in a rerun. D5d's step 3 passed in both its cases; Open the Download itself was not pressed.
 - **0.0.31's three small changes** ran by script on 2026-11-25: the last weather clip's sentence passes; the warning for an `edgedirector.gamePath` that is no game folder passes with its path misprinted; the weather list coming by itself missed. 0.0.32's fix for the list passed its rerun. The corrected warning's own text was read in the Notifications centre on 2026-11-26, backslashes in place.
 - **D6b Audio** passed its round by script on 2026-11-26 (14 of 14 on 0.0.33; nobody listened, so that sound is heard is the owner's to say). The four small fixes of 0.0.34 with the game app 0.7.1 from its notes passed their rerun the same day. The owner's Test I (9 steps, in the editor and the game) has not run.
+- **The rename** (0.0.37 with the game app 0.7.3, 2026-12-02): its check of 11 steps, [The rename](#the-rename), has not run.
 - **The owner's Tests A to D** (the spot tests S1 to S12): none run yet.
 - The fix of 0.0.8 (a change the inspector refuses puts its box back) passed in D3's round.
 
@@ -289,6 +291,30 @@ D6b's 9 tests (`test/sound.test.ts`) check a sound clip's rules (a file's clip a
 D6a's 3 tests (`test/weather.test.ts`) check a weather clip's state and blend and the one weather track, the cues (a state at each clip's start, the weather given back where no clip follows, the notes, a scene with weather alone), and the player (states set on time, given back at a clip's end and at Stop, the state of the moment a play starts from, a weather the game refuses).
 
 DR1's, DR2's and DR3's 8 tests (`test/director.test.ts`) check a play that starts from a moment (each actor in that moment's clip, the time counted from the scene's start), going to a moment and Start Again with the cast kept, the loop, a mark and a place in the world turned into each other in each kind of frame, Adjust (a change to the file made with EDGEdirector's own edits and the person moved in the game, the scene's place, what VS Code has unsaved played and not changed, an edit refused in EDGEdirector's words), pins (a pin file read and written as REDnode's, a mark and the scene's place that follow a pin when it moves, a pin dropped where V stands into the scene's own file, drawn, dropped again with the actor in the game moved, moved by another hand, removed; the pin files a scene can choose), and the Desk as the Director reads it: the scenes listed without sequences, a scene as a strip with its notes and its cue sheet, a scene with nobody, and a scene whose set is gone and found again.
+
+## The rename
+
+EDGEdirector 0.0.37 with the game app 0.7.3 (2026-12-02), at `85ad5f3`. A check that the tool's rename from EDGEdir broke nothing and left no old name on show. It is not a rerun of the phases' tests: each step takes one path through a part that the rename touched. No game runs. Steps 5 and 6 need the game's files and REDbridge 0.14.0 or later (`edgedirector.bridgePath`); the rest need neither.
+
+**Before you start:** `npm run build`. A scratch `LOCALAPPDATA` with **no** `EDGEdir` and no `EDGEdirector` folder in it, shared by the stand-in and a trial VS Code window (F5, **Run EDGEdirector**) whose profile has no EDGEdir extension. In the profile's settings, `edgedirector.gamePath` and `edgedirector.bridgePath` for steps 5 and 6. A scene file from before the rename (any `.edgedir` saved by 0.0.36 or earlier, with an actor and two animation clips).
+
+| Step | Do | Expect |
+|---|---|---|
+| 1 | Open the Extensions view and find the development extension; open the activity bar's container | The extension is **EDGEdirector**, id `edgemodders.edgedirector`, version 0.0.37. The container's title is EDGEdirector, with the views Desk, Sets, Library and Animations |
+| 2 | Open the Command Palette and type `EDGEdirector` | The tool's commands, each under the category EDGEdirector. Typing `EDGEdir:` finds no command of an old category. **Copy the Development Game App into the Game** is among them (do not run it) |
+| 3 | Open Settings and search `edgedirector` | `edgedirector.gamePath`, `edgedirector.bridgePath` and `edgedirector.dotnetRoot`, their texts naming EDGEdirector. No `edgedir.*` setting |
+| 4 | In the Desk: **New Scene**, name it `Renamed`; add an actor track and a clip; save | The scene opens in the scene editor (the tab is not plain text). On disk: `%LOCALAPPDATA%\EDGEdirector\desk\Renamed\` with the scene at `source\raw\edgedir\Renamed.edgedir`, whose text begins with `"edgedir": 1`. No `%LOCALAPPDATA%\EDGEdir` folder was made |
+| 5 | With the game's files: **Read the Game**, then on the track **Choose Actor...**, pick a character | The Animations view fills. The picker lists the characters. The caches are under `%LOCALAPPDATA%\EDGEdirector\cache`. The log (**Show Log**) is the channel EDGEdirector and names no EDGEdir |
+| 6 | Add an animation to the track with **Add to Track**; look at the preview | The clip lands on the lane and the body plays it in the preview. `window.edgedirectorPreview.state()` answers in the page; `window.edgedirPreview` is undefined |
+| 7 | Copy the scene file from before the rename into the Desk as an item (or open it with **File: Open**) | It opens in the scene editor as before, its tracks and clips in place. Saving it keeps `"edgedir": 1` and the ending `.edgedir` |
+| 8 | Start the stand-in (`node dist/director-standin.mjs`) on the same `LOCALAPPDATA`; open `http://127.0.0.1:4173/` | The page's title is EDGEdirector and its version reads 0.7.3. **Scenes** lists `Renamed`: the stand-in read the Desk in `%LOCALAPPDATA%\EDGEdirector\desk`. `window.edgedirector.state()` answers |
+| 9 | In VS Code, with a scene of two actors open, click **Play in Game** | No question about the game app. VS Code's line reads Playing in the game; the stand-in prints the play. `request.json`, `state.json` and `alive.json` are in `%LOCALAPPDATA%\EDGEdirector\play`. **Stop in Game** stops it |
+| 10 | Stop the stand-in. Set `edgedirector.gamePath` to a scratch folder with an empty `bin\x64\Cyberpunk2077.exe`; click **Play in Game** | The message says EDGEdirector's app in the game is not there and offers **Open the Download** (do not press it). Its text names "EDGEdirector's app in the game" and "this extension", and no "EDGEdir " or "Director" by itself |
+| 11 | `node tools/release/director-zip.mjs --draft`; read `package.json`'s name | The zip is `dist/EDGEdirector-app-0.7.3-draft.zip` with the app at `red4ext/plugins/REDnode/apps/edgedirector/`. The extension's package name is `edgedirector` |
+
+| Round | Date | Steps | Result |
+|---|---|---|---|
+| | | | Not run yet |
 
 ## D1 Timeline
 
