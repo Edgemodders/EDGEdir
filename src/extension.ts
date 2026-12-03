@@ -368,7 +368,7 @@ export function activate(context: vscode.ExtensionContext): EDGEdirectorApi {
   // The Director may play a scene with unsaved changes here, and may not change it (DR2).
   let unsavedWas = "";
   const tellUnsaved = () => {
-    const files = vscode.workspace.textDocuments.filter((d) => d.isDirty && d.uri.scheme === "file" && /\.(edgedirector|edgeseq)$/i.test(d.uri.fsPath)).map((d) => d.uri.fsPath);
+    const files = vscode.workspace.textDocuments.filter((d) => d.isDirty && d.uri.scheme === "file" && /\.(edgedir|edgeseq)$/i.test(d.uri.fsPath)).map((d) => d.uri.fsPath);
     const now = JSON.stringify(files);
     // An empty list is written once; a list with scenes again and again, so it never looks old.
     if (!files.length && now === unsavedWas) return;
