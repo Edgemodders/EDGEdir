@@ -80,7 +80,7 @@ What the owner tests by hand, in lettered sections: **Test A**, **Test B** and s
 
 Tests A to D are the spot tests S1 to S12 and S15, one short test for each major feature; each names the full test it is drawn from, which has the detail. S13 and S14 (play in game, EDGEdirector) are Test E now.
 
-**Before Tests A to D:** the game installed (not running) and REDbridge 0.14.0 or later (REDcode's **Install REDbridge** fetches the latest, 0.15.0 on 2026-11-18). Open the EDGEdirector folder in VS Code, run `npm run build`, press F5 (**Run EDGEdirector**). The first **Read the Game** takes a few minutes, once.
+**Before Tests A to D:** the game installed (not running) and REDbridge 0.14.0 or later (REDcode's **Install REDbridge** fetches the latest, 0.15.0 on 2026-11-18). Open the EDGEdirector folder in VS Code, run `npm run build`, press F5 (**Run EDGEdirector**). The first **Read the Game** takes a few minutes, once. On the owner's PC EDGEdirector 0.0.38 is installed in VS Code since 2026-12-04, so there the build and F5 are not needed: open the **EDGEdirector** icon in the activity bar of any window.
 
 ### Test A: The editor
 
@@ -133,13 +133,13 @@ Tests A to D are the spot tests S1 to S12 and S15, one short test for each major
 
 ### Test E: EDGEdirector in the game: play
 
-EDGEdirector 0.0.29 with the game app 0.6.0. The in-game test of D5c, D5d and DR1, run with EDGEdirector's window. It answers D5's questions G1 to G7. Say what you see at each step; the Director's own record of the play is `%LOCALAPPDATA%\EDGEdirector\play\state.json` (each jump's lateness in ms is under `late`).
+Written for EDGEdirector 0.0.29 with the game app 0.6.0; run it on the current build (0.0.38 with the game app 0.7.3 on 2026-12-04). The in-game test of D5c, D5d and DR1, run with EDGEdirector's window. It answers D5's questions G1 to G7. Say what you see at each step; the Director's own record of the play is `%LOCALAPPDATA%\EDGEdirector\play\state.json` (each jump's lateness in ms is under `late`).
 
-**Before Tests E to I:** REDnode 0.67.2 or later with REDbridge and Codeware. EDGEdirector in the game: in the EDGEdirector folder run `npm run build`, then `npm run director-zip -- --draft`, and install `dist/EDGEdirector-0.6.0-draft.zip` with EDGEdeck or Vortex. The game running with a save loaded, V standing somewhere open, outside combat. On the Desk, the scene of Test C, saved: two actors (two different people of the game, not V), each with two animation clips joined by a transition, and one of them with a sequence block; the first actor at Right -1 and the second at Right 1, both Turn 180.
+**Before Tests E to I:** REDnode 0.67.2 or later with REDbridge and Codeware. EDGEdirector in the game: in the EDGEdirector folder run `npm run build`, then `npm run director-zip -- --draft`, and install `dist/EDGEdirector-app-<version>-draft.zip` with EDGEdeck or Vortex. On the owner's PC the game app 0.7.3 is in the game since 2026-12-04 (`red4ext\plugins\REDnode\apps\edgedirector`, copied by Claude at the owner's word), so there nothing is installed first; the scene "Test E" on the Desk (Judy and Panam, each with two clips and a transition, no sequence block) serves where the scene of Test C is asked for. The game running with a save loaded, V standing somewhere open, outside combat. On the Desk, the scene of Test C, saved: two actors (two different people of the game, not V), each with two animation clips joined by a transition, and one of them with a sequence block; the first actor at Right -1 and the second at Right 1, both Turn 180.
 
 | Step | Do | Expect, and say |
 |---|---|---|
-| E1 | In the game press F10, open the Mod Manager, switch **EDGEdirector** on, allow **bridge** and **archives**, and pin it to the launcher | Its window opens at the right. **Scenes** lists the Desk's scenes, the last changed first. The line at the bottom reads Ready and the game app 0.6.0 |
+| E1 | In the game press F10, open the Mod Manager, switch **EDGEdirector** on, allow **bridge** and **archives**, and pin it to the launcher | Its window opens at the right. **Scenes** lists the Desk's scenes, the last changed first. The line at the bottom reads Ready and the game app's version (0.7.3 on 2026-12-04) |
 | E2 | Click the scene of Test C | Its name, "in front of V", a strip with a lane for each track and the clips' names, and under **In the game** what the game will not match. Say how the window sits over the game, and whether its size suits watching a scene |
 | E3 | Press **Play** | The line reads Writing 2 workspots (the first time about half a minute), Spawning, Starting the cast, Playing. Two people stand about 3 m in front of V and play. **G1:** are they at their marks, and in time with each other and with the playhead on the strip? **G7:** how long from the click to the first movement? |
 | E4 | The same play, at its start | **G2:** does either person show a T pose before the scene starts? |
@@ -174,7 +174,7 @@ What round 1 found, and what was done:
 
 EDGEdirector 0.0.26 with the game app 0.4.0. The in-game test of DR2. Go on from Test E, with its scene open in EDGEdirector's window, and the same scene open and saved in VS Code beside the game.
 
-**Known before the first run (REDnode's scene spike, 2026-11-27):** `world.move` moves nobody who is playing a workspot. So in F2, F3 and F10 expect the actor to stay where they are while the scene plays; the numbers and the scene's file still change, and the next Play has them. F7 (moved while stopped) is not touched by this. The player is to be changed to stop, move and play again once REDnode has tried that route.
+**Known before the first run (REDnode's scene spike, 2026-11-27):** `world.move` moves nobody who is playing a workspot. So in F2, F3 and F10 expect the actor to stay where they are while the scene plays; the numbers and the scene's file still change, and the next Play has them. F7 (moved while stopped) is not touched by this. The player is to be changed to stop, move and play again once REDnode has tried that route. REDnode tried it on 2026-11-30: the person stayed in place after the stop too, so Adjust on a playing actor waits for a move from REDnode that holds.
 
 | Step | Do | Expect, and say |
 |---|---|---|
@@ -185,7 +185,7 @@ EDGEdirector 0.0.26 with the game app 0.4.0. The in-game test of DR2. Go on from
 | F5 | In the game press **The Scene Is Here** | Nobody moves. The header reads "at" with three numbers, and **In Front of V** appears beside it |
 | F6 | Press **Stop**, walk V 20 m away, press **Play** | The scene plays at the spot it had, not in front of V. **Go There** on an actor brings V to it |
 | F7 | Stopped, walk V to a new spot, choose an actor and press **Move to V**; then **Play** | The mark changes with nobody in the game, and the actor then plays at that spot |
-| F8 | In VS Code move a clip and do not save. Look at the Director | Within a few seconds a yellow box says the scene has unsaved changes in VS Code; the Adjust buttons and The Scene Is Here are off; **Play** still plays, with the unsaved change |
+| F8 | In VS Code move a clip and do not save. Look at the Director | Within a few seconds a yellow box says the scene has unsaved changes in VS Code; the Adjust buttons and The Scene Is Here are off; **Play** still plays, with the scene as it was last saved (the box says so) |
 | F9 | Save in VS Code | The yellow box goes within a few seconds and the buttons are on again |
 | F10 | While it plays press **In Front of V** | The cast moves to stand in front of V, and the header reads "in front of V" |
 
@@ -196,7 +196,7 @@ EDGEdirector 0.0.26 with the game app 0.4.0. The in-game test of DR2. Go on from
 
 ### Test G: EDGEdirector in the game: pins
 
-EDGEdirector 0.0.26 with the game app 0.4.0. The in-game test of DR3's first part. Go on from Test F, with the scene open in EDGEdirector's window and nothing playing.
+EDGEdirector 0.0.26 with the game app 0.4.0. The in-game test of DR3's first part. Go on from Test F, with the scene open in EDGEdirector's window and nothing playing. Test F's known limit holds here too: in G6 expect the playing actor to stay until the next Play.
 
 | Step | Do | Expect, and say |
 |---|---|---|
@@ -254,7 +254,7 @@ EDGEdirector 0.0.33 with the game app 0.7.0. D6b, in the editor and then in the 
 
 ### Test J: The camera spike
 
-EDGEdirector camera spike 0.1.0 (`spikes/camera-spike`, a small REDnode package of its own; not EDGEdirector, and not part of a release). It comes before D6c Camera is built, and answers what the plan asks: does the view cut cleanly, what does the lens do at a cut, what can V do during a shot, and what is V's view when the package is ended with its camera on. It does not need Tests E to I first. Needs REDnode 0.70.0 or later. Claude copies the package into the game when you ask; then open **EDGEdirector camera spike (D6c)** from REDnode's list. Load a save on open ground, with room around V. Each button writes what it did to the window's log; the answers wanted are what you see.
+EDGEdirector camera spike 0.1.0 (`spikes/camera-spike`, a small REDnode package of its own; not EDGEdirector, and not part of a release). It comes before D6c Camera is built, and answers what the plan asks: does the view cut cleanly, what does the lens do at a cut, what can V do during a shot, and what is V's view when the package is ended with its camera on. It does not need Tests E to I first. Needs REDnode 0.70.0 or later. Claude copies the package into the game when you ask (in the owner's game since 2026-12-04, as `apps\edgedirector-camera-spike`); then open **EDGEdirector camera spike (D6c)** from REDnode's list. Load a save on open ground, with room around V. Each button writes what it did to the window's log; the answers wanted are what you see.
 
 | Step | Do | Say |
 |---|---|---|
